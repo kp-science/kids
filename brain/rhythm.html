@@ -69,6 +69,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .res .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 [hidden]{display:none!important}
 @media (max-width:560px){.stage{border-radius:0;margin:0 -14px}}
+/* ตอนเล่น: แตะนอกกรอบเกมก็นับ จอต้องไม่เลื่อนหรือซูม */
+body:has(#play:not([hidden])){touch-action:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -77,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <main class="wrap">
   <section id="menu">
-    <div class="hero"><h1>🎵 แตะให้ตรงจังหวะ</h1><p>แผ่นโน้ตตกลงมา แตะที่แผ่นได้เลยตอนไหนก็ได้ก่อนมันหลุดจอ ตามลำดับที่ตกลงมา เพลงจะดังจากนิ้วของหนู · เส้นยาวให้กดค้างไว้<br>เพลงวนเร็วขึ้นเรื่อย ๆ อยู่ได้ 1 นาที ⭐ · 2 นาที ⭐⭐ · 3 นาที ⭐⭐⭐ · 4 นาที 👑</p></div>
+    <div class="hero"><h1>🎵 แตะให้ตรงจังหวะ</h1><p>แผ่นโน้ตตกลงมา แตะตรงไหนของจอก็ได้ก่อนมันหลุดจอ แตะ 1 ที ได้ 1 แผ่น เพลงจะดังจากนิ้วของหนู · เส้นยาวให้กดค้างไว้<br>เพลงวนเร็วขึ้นเรื่อย ๆ อยู่ได้ 1 นาที ⭐ · 2 นาที ⭐⭐ · 3 นาที ⭐⭐⭐ · 4 นาที 👑</p></div>
     <div class="speeds" id="cats"></div>
     <div class="speeds" id="speeds"></div>
     <div class="speeds"><button type="button" id="band">🥁 ดนตรีประกอบ: เปิด</button><button type="button" id="anyBtn">👆 แตะตรงไหนก็ได้</button><button type="button" id="fxBtn">✨ เสียงเอฟเฟกต์: เปิด</button><button type="button" id="calBtn">🎯 ตั้งจังหวะนิ้ว</button></div>
@@ -496,7 +498,7 @@ $('#calGo').onclick = async () => {
   }, (st + 12*gap - a.currentTime)*1000 + 400);
 };
 $('#pad').addEventListener('pointerdown', e => { e.preventDefault(); const p = $('#pad'); p.classList.add('hit'); setTimeout(() => p.classList.remove('hit'), 90); if(calRun) calRun.taps.push(ac().currentTime); });
-$('#anyBtn').onclick = () => { anyTap = !anyTap; try{ localStorage.setItem('kids-rhythm-any', anyTap ? '1' : '0'); }catch(e){} say(anyTap ? 'แตะตรงไหนก็ได้' : 'แตะให้ตรงช่อง'); renderMenu(); };
+$('#anyBtn').onclick = () => { anyTap = !anyTap; try{ localStorage.setItem('kids-rhythm-any2', anyTap ? '1' : '0'); }catch(e){} say(anyTap ? 'แตะตรงไหนก็ได้' : 'แตะให้ตรงช่อง'); renderMenu(); };
 $('#fxBtn').onclick = () => { fxOn = !fxOn; try{ localStorage.setItem('kids-rhythm-fx', fxOn ? '1' : '0'); }catch(e){} if(fxOn) hitFx('perf'); renderMenu(); };
 $('#band').onclick = () => { backing = !backing; try{ localStorage.setItem('kids-rhythm-band', backing ? '1' : '0'); }catch(e){} say(backing ? 'เปิดดนตรีประกอบ' : 'ปิดดนตรีประกอบ'); renderMenu(); };
 /* เพลงจากไอแพด: เล่นในเครื่องนี้เท่านั้น ไม่ส่งไฟล์ไปไหน */
@@ -514,7 +516,7 @@ const press = new Set(), fx = [], pops = [];
 function size(){ const r = $('#stage').getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio||1); W = r.width; H = r.height; cv.width = W*DPR; cv.height = H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); }
 new ResizeObserver(() => { if(!$('#play').hidden) size(); }).observe($('#stage'));
 const laneW = () => W / LANES;
-/* โหมดแตะตรงไหนก็ได้ = แผ่นโน้ตยาวเต็มช่อง (แบบเปียโนไทล์) แตะที่ตัวแผ่นได้ตลอดทางที่มันตกลงมา */
+/* โหมดแตะตรงไหนก็ได้ = แผ่นโน้ตยาวเต็มช่อง (แบบเปียโนไทล์) แตะจุดไหนของจอก็ได้ตั้งแต่แผ่นโผล่มา */
 const TGAP = 14, tileW = () => laneW() - TGAP, tileH = () => Math.min(laneW()*1.3, H*.26, 220);
 const hitY = () => anyTap ? H - tileH()/2 - 4 : H - 112;
 /* ความยาวแผ่น = ยาวตามเสียงที่ลาก (กดค้าง) แต่ไม่สั้นกว่าแผ่นปกติ · เว้นช่องนิดก่อนแผ่นถัดไป */
@@ -610,23 +612,19 @@ function levelUp(k){
   const a = ac(), at = a.currentTime; [72, 76, 79, 84].forEach((m,i) => tone(m, at + i*.09, .3, .15));
 }
 
-/* แตะตรงไหนก็ได้ (ค่าเริ่มต้น) = นับให้โน้ตที่ใกล้จังหวะที่สุดทุกเลน · ปิดแล้วต้องแตะให้ตรงเลน */
+/* แตะตรงไหนก็ได้ (ค่าเริ่มต้น) = ทั้งหน้าจอเป็นปุ่มเดียว นับให้แผ่นถัดไปเสมอ · ปิดแล้วต้องแตะให้ตรงเลน */
 let anyTap = true;
-try{ anyTap = localStorage.getItem('kids-rhythm-any') !== '0'; }catch(e){}
-function hitLane(l, px, py){
+try{ anyTap = localStorage.getItem('kids-rhythm-any2') !== '0'; }catch(e){}
+function hitLane(l){
   if(!G || demo) return l;
   const t = now(), sp = SPEEDS[spI];
   let best = null;
   if(anyTap){
-    /* แตะที่แผ่นโน้ตได้ทุกที่ที่มันตกลงมา ไม่ต้องรอถึงข้างล่าง แต่ต้องตามลำดับ: นับเฉพาะแผ่นแรกที่ยังไม่ได้แตะ
-       แตะพื้นที่ว่างหรือแผ่นที่มาทีหลัง = ไม่นับ · คีย์บอร์ด (ไม่มีตำแหน่ง) = แผ่นแรกที่เห็นบนจอ */
+    /* นิ้วแตะจุดไหนของจอก็ได้ = ได้แผ่นแรก (ตามลำดับที่ตกลงมา) ที่ยังไม่ได้แตะ และเห็นบนจอแล้ว */
     G.notes.forEach(n => { if(!n.judged && (!best || n.t < best.t)) best = n; });
     if(best){
-      const y = hitY() - (best.t - t)*(hitY() + 30)/sp.fall, PAD = 24;
-      const x0 = best.lane*laneW() + TGAP/2, inX = px==null || (px >= x0 - PAD && px <= x0 + tileW() + PAD);
-      const bot = y + tileH()/2, top = bot - tileLen(best, (hitY() + 30)/sp.fall);   /* แผ่นยาว: แตะตรงไหนของแผ่นก็ได้ */
-      const inY = py==null || (py >= top - PAD && py <= bot + PAD);
-      if(y < 0 || !inX || !inY) best = null; else best.py = y;
+      const y = hitY() - (best.t - t)*(hitY() + 30)/sp.fall;
+      if(y < 0) best = null; else best.py = y;
     }
   } else G.notes.forEach(n => { if(!n.judged && n.lane===l && Math.abs(n.t - t) <= sp.good && (!best || Math.abs(n.t-t) < Math.abs(best.t-t))) best = n; });
   if(best) l = best.lane;   /* ไฟติดที่เลนของโน้ตที่โดน */
@@ -654,11 +652,12 @@ function releaseLane(l){
 }
 /* แตะได้หลายนิ้วพร้อมกัน · คอมพิวเตอร์ใช้ปุ่ม D F J K */
 const ptr = new Map();
-$('#stage').addEventListener('pointerdown', e => {
-  if(e.target.closest('.hud .x, .res')) return;
+/* รับทั้งหน้าจอ รวมขอบนอกกรอบเกม เว้นแค่ปุ่มกับลิงก์ */
+addEventListener('pointerdown', e => {
+  if(!G || $('#play').hidden || $('#res').classList.contains('show') || e.target.closest('button, a')) return;
   e.preventDefault(); const r = $('#stage').getBoundingClientRect();
   const l = Math.max(0, Math.min(LANES-1, Math.floor((e.clientX - r.left) / (r.width/LANES))));
-  ptr.set(e.pointerId, hitLane(l, e.clientX - r.left, e.clientY - r.top));
+  ptr.set(e.pointerId, hitLane(l));
 });
 const up = e => { if(ptr.has(e.pointerId)){ releaseLane(ptr.get(e.pointerId)); ptr.delete(e.pointerId); } };
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
