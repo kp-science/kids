@@ -4,7 +4,7 @@
    วิธีทำงาน: เปิดเว็บครั้งแรกตอนมีเน็ต → เก็บทุกไฟล์ไว้ในเครื่อง → ครั้งต่อไปเปิดจากในเครื่อง
    พออัปเดตเว็บ เลขรุ่นจะเปลี่ยน ตัวนี้จะโหลดชุดใหม่มาเก็บแล้วลบชุดเก่าทิ้ง
    ============================================================ */
-const VERSION = '2026-12-22-ae17fb50';
+const VERSION = '2026-12-22-f35cc1a0';
 const CACHE = 'kids-' + VERSION;
 const ASSETS = [
   "./",
@@ -19,6 +19,7 @@ const ASSETS = [
   "brain/treasure.html",
   "chinese/pinyin-drill.html",
   "common/chalk.js",
+  "common/clips.js",
   "common/lesson.css",
   "common/lesson.js",
   "common/progress.js",
@@ -86,6 +87,36 @@ const ASSETS = [
   "img/cards/stem_sink-float_html.webp",
   "img/cards/thai_p1-review_html.webp",
   "img/cards/thai_reading-reflect_html.webp",
+  "img/clips/01.webp",
+  "img/clips/02.webp",
+  "img/clips/03.webp",
+  "img/clips/04.webp",
+  "img/clips/05.webp",
+  "img/clips/06.webp",
+  "img/clips/07.webp",
+  "img/clips/08.webp",
+  "img/clips/09.webp",
+  "img/clips/10.webp",
+  "img/clips/11.webp",
+  "img/clips/12.webp",
+  "img/clips/13.webp",
+  "img/clips/14.webp",
+  "img/clips/15.webp",
+  "img/clips/16.webp",
+  "img/clips/17.webp",
+  "img/clips/18.webp",
+  "img/clips/19.webp",
+  "img/clips/20.webp",
+  "img/clips/21.webp",
+  "img/clips/22.webp",
+  "img/clips/23.webp",
+  "img/clips/24.webp",
+  "img/clips/25.webp",
+  "img/clips/26.webp",
+  "img/clips/27.webp",
+  "img/clips/28.webp",
+  "img/clips/29.webp",
+  "img/clips/30.webp",
   "img/kid-full.webp",
   "img/kid.webp",
   "img/sci/bird.webp",
