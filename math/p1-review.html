@@ -784,7 +784,10 @@ function checkOrder(id){
   mark(id,ok);
 }
 
-openSub(0);
+/* ลิงก์จากหน้ารวมเปิดชุดได้ตรง ๆ เช่น #s2 */
+function openHash(){ var m=/^#s(\d+)$/.exec(location.hash), j=m?+m[1]-1:-1; if(D[0].pages[j]) openSet(0,j); else openSub(0); }
+window.addEventListener('hashchange',openHash);
+openHash();
 </script>
 <script src="../common/progress.js"></script>
 </body></html>

@@ -353,6 +353,10 @@ function loadOrder() {
   }
 }
 try { var sc = localStorage.getItem('kids-math-p1t1-chap'); if (sc !== null && MATHGEN.TITLES[+sc]) chap = +sc; } catch (e) {}
+/* ลิงก์จากหน้ารวมเปิดบทได้ตรง ๆ เช่น #c3 */
+function chapOfHash() { var m = /^#c([1-7])$/.exec(location.hash); return m ? +m[1] - 1 : -1; }
+if (chapOfHash() >= 0) { chap = chapOfHash(); saveChap(); }
+window.addEventListener('hashchange', function () { var i = chapOfHash(); if (i >= 0 && i !== chap) { chap = i; saveChap(); render(); window.scrollTo({ top: 0 }); } });
 function saveChap() { try { localStorage.setItem('kids-math-p1t1-chap', chap); } catch (e) {} }
 try { $('#autoread').checked = localStorage.getItem('kids-math-p1t1-read') === '1'; } catch (e) {}
 $('#autoread').onchange = function (e) { try { localStorage.setItem('kids-math-p1t1-read', e.target.checked ? '1' : '0'); } catch (err) {} };
@@ -388,7 +392,7 @@ function renderTabs() {
     '" style="--tc:' + PC[i][1] + '">บทที่ ' + (i + 1) + '</button>';
   $('#tabs').innerHTML = h;
   $('#tabs').querySelectorAll('button').forEach(function (b) {
-    b.onclick = function () { chap = +b.getAttribute('data-i'); saveChap(); render(); window.scrollTo({ top: 0 }); };
+    b.onclick = function () { chap = +b.getAttribute('data-i'); saveChap(); history.replaceState(null, '', '#c' + (chap + 1)); render(); window.scrollTo({ top: 0 }); };
   });
 }
 

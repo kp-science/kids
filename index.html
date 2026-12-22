@@ -139,7 +139,19 @@ footer .parent{display:inline-block;margin-top:6px;color:var(--muted);text-decor
 /* หน่วยในแฟ้มวิชา: เรียงเป็นขั้น 1 2 3 */
 .unit{background:#fff;border-radius:26px;padding:14px 14px 16px;margin-bottom:16px;box-shadow:0 10px 26px rgba(42,36,64,.08)}
 .unit.exam{background:#FFF8E6}
-.bookh{font-family:'Mali',sans-serif;font-size:1.25rem;line-height:1.4;margin:6px 4px 12px}
+/* หน้าวิชาแบบเล่ม: แท็บเล่ม + บทที่กางได้ */
+.bktabs{display:flex;gap:8px;margin:4px 0 14px}
+.bktabs button{flex:1;min-width:0;min-height:62px;border:none;border-radius:20px;background:#fff;color:var(--ink);font:700 1.05rem/1.25 'Mali',sans-serif;padding:6px 4px;box-shadow:0 5px 14px rgba(42,36,64,.08);cursor:pointer}
+.bktabs button i{display:block;font-style:normal;font-size:1.25rem}
+.bktabs button.on{background:var(--cd);color:#fff}
+.unit.chap{padding:8px 12px;margin-bottom:10px}
+.unit.chap .uh{width:100%;min-height:56px;margin:0;border:none;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.unit.chap .ui{font:700 1.35rem 'Mali',sans-serif;color:var(--cd)}
+.unit.chap .un{flex:1;min-width:0}.unit.chap .un b{display:block;font-family:'Mali',sans-serif;font-size:1.12rem;line-height:1.35;color:var(--cd)}
+.unit.chap .uv{font-size:1.7rem;color:var(--cd);transition:transform .15s}
+.unit.chap .uh[aria-expanded=true] .uv{transform:rotate(90deg)}
+.unit.chap .srow:last-child{margin-bottom:6px}
+@media(max-width:480px){.bktabs{gap:6px}.bktabs button{font-size:.88rem;border-radius:16px}}
 .unit .uh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .unit .ui{width:46px;height:46px;border-radius:16px;background:var(--cl);display:grid;place-items:center;font-size:1.6rem;flex:none}
 .unit h3{font-family:'Mali',sans-serif;font-size:1.2rem;color:var(--cd);line-height:1.25}
@@ -386,13 +398,33 @@ const MATERIALS = [
   { t:'ผ่านบท 10 ข้อ', g:'คณิตศาสตร์', sub:'บทที่ 10 จำนวนนับ 21 ถึง 100', step:4, stn:'ผ่านบท', url:'math/ch10.html#pass', icon:'🏅',
     d:'คละทุกเรื่อง ถูก 8 ข้อขึ้นไปถือว่าผ่านบท', tags:['ป.1','เล่ม 2'] },
 
-  { t:'ทบทวนก่อนสอบ ป.1', g:'คณิตศาสตร์', sub:'ทบทวนและข้อสอบรายบท คณิต', step:2, url:'math/p1-review.html', icon:'+',
-    d:'จำนวนนับ 1 ถึง 20 และ 0 · การบวกและการลบ ผลลัพธ์ไม่เกิน 10 · การบวกและการลบ จำนวนไม่เกิน 20 · โจทย์ปัญหาการบวกและการลบ · แผนภูมิรูปภาพ · การวัดน้ำหนัก',
-    tags:['ป.1','6 ชุด','ตรวจคำตอบทันที'] },
-
-  { t:'ข้อสอบ ป.1 เทอม 1', g:'คณิตศาสตร์', sub:'ทบทวนและข้อสอบรายบท คณิต', step:3, url:'math/p1-term1-exam.html', icon:'📐',
-    d:'ครบทั้ง 7 บทตามหนังสือเรียน · จำนวนนับ 1-10 และ 0 · บวกไม่เกิน 10 · ลบตัวตั้งไม่ถึง 10 · จำนวนนับ 11-20 · บวกลบไม่เกิน 20 · แผนภูมิรูปภาพ · การวัดน้ำหนัก · กดสุ่มแล้วได้โจทย์ชุดใหม่ ไม่ซ้ำเดิม',
-    tags:['ป.1','7 บท','โจทย์ออกใหม่ทุกครั้ง'] },
+  /* คณิต เล่ม 1: sub = ชื่อบท (อยู่ใน SUBGROUPS) · also = บทที่สองที่ให้โผล่ด้วย */
+  { t:'ข้อสอบ บทที่ 1', g:'คณิตศาสตร์', sub:'บทที่ 1 จำนวนนับ 1 ถึง 10 และ 0', step:3, url:'math/p1-term1-exam.html#c1', icon:'📝',
+    d:'จำนวนนับ 1 ถึง 10 และ 0 · กดสุ่มแล้วได้โจทย์ชุดใหม่', tags:['ป.1','เล่ม 1','โจทย์ออกใหม่ทุกครั้ง'] },
+  { t:'แบบฝึก บวก ลบ ผลลัพธ์ไม่เกิน 10', g:'คณิตศาสตร์', sub:'บทที่ 2 การบวก ผลบวกไม่เกิน 10', also:'บทที่ 3 การลบ ตัวตั้งไม่เกิน 10', step:2, url:'math/p1-review.html#s2', icon:'➕',
+    d:'ใช้ได้ทั้งบทที่ 2 การบวก และบทที่ 3 การลบ', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ข้อสอบ บทที่ 2', g:'คณิตศาสตร์', sub:'บทที่ 2 การบวก ผลบวกไม่เกิน 10', step:3, url:'math/p1-term1-exam.html#c2', icon:'📝',
+    d:'การบวก ผลบวกไม่เกิน 10 · กดสุ่มแล้วได้โจทย์ชุดใหม่', tags:['ป.1','เล่ม 1','โจทย์ออกใหม่ทุกครั้ง'] },
+  { t:'ข้อสอบ บทที่ 3', g:'คณิตศาสตร์', sub:'บทที่ 3 การลบ ตัวตั้งไม่เกิน 10', step:3, url:'math/p1-term1-exam.html#c3', icon:'📝',
+    d:'การลบ ตัวตั้งไม่เกิน 10 · กดสุ่มแล้วได้โจทย์ชุดใหม่', tags:['ป.1','เล่ม 1','โจทย์ออกใหม่ทุกครั้ง'] },
+  { t:'แบบฝึก จำนวนนับ 1 ถึง 20 และ 0', g:'คณิตศาสตร์', sub:'บทที่ 4 จำนวนนับ 11 ถึง 20', step:2, url:'math/p1-review.html#s1', icon:'🔢',
+    d:'ใบทบทวน ชุดที่ 1', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ข้อสอบ บทที่ 4', g:'คณิตศาสตร์', sub:'บทที่ 4 จำนวนนับ 11 ถึง 20', step:3, url:'math/p1-term1-exam.html#c4', icon:'📝',
+    d:'จำนวนนับ 11 ถึง 20 · กดสุ่มแล้วได้โจทย์ชุดใหม่', tags:['ป.1','เล่ม 1','โจทย์ออกใหม่ทุกครั้ง'] },
+  { t:'แบบฝึก บวก ลบ ไม่เกิน 20', g:'คณิตศาสตร์', sub:'บทที่ 5 บวก ลบ ไม่เกิน 20', step:2, url:'math/p1-review.html#s3', icon:'➕',
+    d:'ใบทบทวน ชุดที่ 3', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'แบบฝึก โจทย์ปัญหาการบวกและการลบ', g:'คณิตศาสตร์', sub:'บทที่ 5 บวก ลบ ไม่เกิน 20', step:2, url:'math/p1-review.html#s4', icon:'💭',
+    d:'ใบทบทวน ชุดที่ 4', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ข้อสอบ บทที่ 5', g:'คณิตศาสตร์', sub:'บทที่ 5 บวก ลบ ไม่เกิน 20', step:3, url:'math/p1-term1-exam.html#c5', icon:'📝',
+    d:'บวก ลบ ไม่เกิน 20 · กดสุ่มแล้วได้โจทย์ชุดใหม่', tags:['ป.1','เล่ม 1','โจทย์ออกใหม่ทุกครั้ง'] },
+  { t:'แบบฝึก แผนภูมิรูปภาพ', g:'คณิตศาสตร์', sub:'บทที่ 6 แผนภูมิรูปภาพ', step:2, url:'math/p1-review.html#s5', icon:'📊',
+    d:'ใบทบทวน ชุดที่ 5', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ข้อสอบ บทที่ 6', g:'คณิตศาสตร์', sub:'บทที่ 6 แผนภูมิรูปภาพ', step:3, url:'math/p1-term1-exam.html#c6', icon:'📝',
+    d:'แผนภูมิรูปภาพ · กดสุ่มแล้วได้โจทย์ชุดใหม่', tags:['ป.1','เล่ม 1','โจทย์ออกใหม่ทุกครั้ง'] },
+  { t:'แบบฝึก การวัดน้ำหนัก', g:'คณิตศาสตร์', sub:'บทที่ 7 การวัดน้ำหนัก', step:2, url:'math/p1-review.html#s6', icon:'⚖️',
+    d:'ใบทบทวน ชุดที่ 6', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ข้อสอบ บทที่ 7', g:'คณิตศาสตร์', sub:'บทที่ 7 การวัดน้ำหนัก', step:3, url:'math/p1-term1-exam.html#c7', icon:'📝',
+    d:'การวัดน้ำหนัก · กดสุ่มแล้วได้โจทย์ชุดใหม่', tags:['ป.1','เล่ม 1','โจทย์ออกใหม่ทุกครั้ง'] },
 
   { t:'ชุดที่ 1 เริ่มต้น ⭐', g:'คณิตศาสตร์', sub:'ข้อสอบเตรียมสอบ คณิต', url:'math/exam-prep.html#l1', icon:'1️⃣',
     d:'ครบทุกเรื่องเรื่องละ 4 ข้อ · บวก ลบ จากภาพ นับต่อ อ่านแผนภูมิรูปภาพ อ่านตาชั่ง หนัก–เบา · เริ่มชุดนี้ก่อน',
@@ -410,21 +442,30 @@ const MATERIALS = [
     d:'ชุดใหญ่ที่สุด เน้นข้อปานกลางถึงยาก ครบ 5 เรื่อง เรื่องละ 6 ข้อ · ทำเมื่อชุด 1–4 ได้ 3 ดาวแล้ว',
     tags:['ป.1','30 ข้อ','ปานกลาง–ยาก','โจทย์ออกใหม่ทุกครั้ง'] },
 
-  { t:'สรุปเนื้อหา หน่วยที่ 1', g:'วิทยาศาสตร์', sub:'หน่วยที่ 1 ตัวเรา พืช และสัตว์', step:1, url:'science/unit1-body.html#sum', icon:'📖',
+  { t:'สรุปเนื้อหา บทที่ 1 และ 2', g:'วิทยาศาสตร์', sub:'บทที่ 1 ตัวเรา', also:'บทที่ 2 พืชและสัตว์', step:1, url:'science/unit1-body.html#sum', icon:'📖',
     d:'อ่านก่อนเริ่ม · อวัยวะภายนอก–ภายในและหน้าที่ · ประสาทสัมผัสทั้ง 5 · การดูแลรักษาอวัยวะ · ส่วนต่าง ๆ ของพืชและสัตว์ · กด 🔊 ให้อ่านให้ฟังได้',
     tags:['ป.1','อ่านสรุป','อ่านออกเสียงได้'] },
-  { t:'แบบฝึก บทที่ 1 ตัวเรา', g:'วิทยาศาสตร์', sub:'หน่วยที่ 1 ตัวเรา พืช และสัตว์', step:2, url:'science/unit1-body.html#c1', icon:'🧒',
+  { t:'แบบฝึก บทที่ 1 ตัวเรา', g:'วิทยาศาสตร์', sub:'บทที่ 1 ตัวเรา', step:2, url:'science/unit1-body.html#c1', icon:'🧒',
     d:'อวัยวะภายนอก · อวัยวะภายใน · ประสาทสัมผัสทั้ง 5 และการดูแลรักษา · แตะตอบแล้วรู้ผลทันที มีคำอธิบายเฉลย',
     tags:['ป.1','24 ข้อ','ตรวจคำตอบทันที'] },
-  { t:'แบบฝึก บทที่ 2 พืชและสัตว์น่ารู้', g:'วิทยาศาสตร์', sub:'หน่วยที่ 1 ตัวเรา พืช และสัตว์', step:2, url:'science/unit1-body.html#c2', icon:'🐘',
+  { t:'แบบฝึก บทที่ 2 พืชและสัตว์น่ารู้', g:'วิทยาศาสตร์', sub:'บทที่ 2 พืชและสัตว์', step:2, url:'science/unit1-body.html#c2', icon:'🐘',
     d:'ส่วนต่าง ๆ ของพืช · ส่วนต่าง ๆ ของสัตว์และหน้าที่ · ปีก ครีบ กระดอง งวง งา เขา · ปูเสฉวน (จากหนังสือหน้า 30–41)',
     tags:['ป.1','31 ข้อ','มีภาพจริง'] },
-  { t:'แบบฝึกภาพ พืชและสัตว์', g:'วิทยาศาสตร์', sub:'หน่วยที่ 1 ตัวเรา พืช และสัตว์', step:2, url:'science/plants-animals-test.html', icon:'🐢',
+  { t:'แบบฝึกภาพ พืชและสัตว์', g:'วิทยาศาสตร์', sub:'บทที่ 2 พืชและสัตว์', step:2, url:'science/plants-animals-test.html', icon:'🐢',
     d:'ส่วนต่าง ๆ ของพืช ราก กระบองเพชร และส่วนต่าง ๆ ของสัตว์ · ชุดภาพ 40 ข้อ และชุด 20 ข้อ',
     tags:['ป.1','60 ข้อ','อ่านโจทย์ให้ฟัง'] },
-  { t:'ใบทบทวน 6 ชุด', g:'วิทยาศาสตร์', sub:'หน่วยที่ 1 ตัวเรา พืช และสัตว์', step:3, url:'science/p1-review.html', icon:'🌱',
-    d:'อวัยวะภายนอกของเรา · อวัยวะภายในของเรา · ประสาทสัมผัสทั้ง 5 · การดูแลรักษาอวัยวะ · พืชและสัตว์น่ารู้ · ทบทวนรวม',
-    tags:['ป.1','6 ชุด','ตรวจคำตอบทันที'] },
+  { t:'ใบทบทวน อวัยวะภายนอก', g:'วิทยาศาสตร์', sub:'บทที่ 1 ตัวเรา', step:2, url:'science/p1-review.html#s1', icon:'👀',
+    d:'ใบทบทวน ชุดที่ 1', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ใบทบทวน อวัยวะภายใน', g:'วิทยาศาสตร์', sub:'บทที่ 1 ตัวเรา', step:2, url:'science/p1-review.html#s2', icon:'🫀',
+    d:'ใบทบทวน ชุดที่ 2', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ใบทบทวน ประสาทสัมผัสทั้ง 5', g:'วิทยาศาสตร์', sub:'บทที่ 1 ตัวเรา', step:2, url:'science/p1-review.html#s3', icon:'🖐️',
+    d:'ใบทบทวน ชุดที่ 3', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ใบทบทวน การดูแลรักษาอวัยวะ', g:'วิทยาศาสตร์', sub:'บทที่ 1 ตัวเรา', step:2, url:'science/p1-review.html#s4', icon:'🧼',
+    d:'ใบทบทวน ชุดที่ 4', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ใบทบทวน พืชและสัตว์น่ารู้', g:'วิทยาศาสตร์', sub:'บทที่ 2 พืชและสัตว์', step:2, url:'science/p1-review.html#s5', icon:'🌱',
+    d:'ใบทบทวน ชุดที่ 5', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
+  { t:'ทบทวนรวม บทที่ 1 และ 2', g:'วิทยาศาสตร์', sub:'บทที่ 2 พืชและสัตว์', step:3, url:'science/p1-review.html#s6', icon:'🌟',
+    d:'ตัวเรา พืช และสัตว์ รวมในชุดเดียว', tags:['ป.1','เล่ม 1','ตรวจคำตอบทันที'] },
 
   { t:'ชุดที่ 1 เริ่มต้น ⭐', g:'วิทยาศาสตร์', sub:'ข้อสอบเตรียมสอบ วิทย์', url:'science/exam-prep.html#l1', icon:'1️⃣',
     d:'ถามตรง ๆ อวัยวะไหนอยู่ภายนอก–ภายใน ทำหน้าที่อะไร รับรู้อะไร ดูแลอย่างไร · เริ่มชุดนี้ก่อน',
@@ -569,13 +610,21 @@ const gradeOf = x => x.grade || 'ป.1';
 const STEPS = { 1:'อ่านสรุป', 2:'ฝึก', 3:'ทดสอบ' };
 /* หมวดย่อยในแฟ้ม (ใส่ sub:'ชื่อหมวด' ในรายการ) */
 const SUBGROUPS = {
-  'หน่วยที่ 1 ตัวเรา พืช และสัตว์': { c:'#95E08A', d:'#23843B', l:'#E3F7DF', e:'📘' },
+  /* วิทย์และคณิต: book = เล่ม · ชื่อขึ้นต้นด้วย บทที่ N (เรียงตามเลขบท) */
+  'บทที่ 1 ตัวเรา': { book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
+  'บทที่ 2 พืชและสัตว์': { book:'เล่ม 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE' },
   'ข้อสอบเตรียมสอบ วิทย์': { exam:true, c:'#9FD8F5', d:'#1F6FA8', l:'#E3F4FC', e:'📝', note:'5 ชุด เรียงจากง่ายไปยาก ทำชุด 1 ก่อน' },
   'หน่วยที่ 1 พระพุทธศาสนา': { c:'#F7C8A0', d:'#A5541F', l:'#FFF1E5', e:'🪷' },
   'หน้าที่พลเมือง เศรษฐศาสตร์ สิ่งแวดล้อม': { c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🏫' },
   'ข้อสอบเตรียมสอบ สังคม': { exam:true, c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'📝', note:'4 ชุด เรียงจากง่ายไปยาก ทำชุด 1 ก่อน' },
+  'บทที่ 1 จำนวนนับ 1 ถึง 10 และ 0': { book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
+  'บทที่ 2 การบวก ผลบวกไม่เกิน 10': { book:'เล่ม 1', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF' },
+  'บทที่ 3 การลบ ตัวตั้งไม่เกิน 10': { book:'เล่ม 1', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC' },
+  'บทที่ 4 จำนวนนับ 11 ถึง 20': { book:'เล่ม 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE' },
+  'บทที่ 5 บวก ลบ ไม่เกิน 20': { book:'เล่ม 1', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF' },
+  'บทที่ 6 แผนภูมิรูปภาพ': { book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
+  'บทที่ 7 การวัดน้ำหนัก': { book:'เล่ม 1', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF' },
   'บทที่ 10 จำนวนนับ 21 ถึง 100': { book:'เล่ม 2', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🔟' },
-  'ทบทวนและข้อสอบรายบท คณิต': { c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'📐' },
   'ข้อสอบเตรียมสอบ คณิต': { exam:true, c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🧮', note:'5 ชุด เรียงจากง่ายไปยาก ทุกชุดครบทุกเรื่อง ทำชุด 1 ก่อน' },
   'เกมฝึกสมอง': { c:'#8EE0D2', d:'#1F7A70', l:'#DDF6F2', e:'🧠', note:'เริ่มต้นตรงนี้ เล่นง่าย สนุก' },
   'เกมท้าทาย':  { c:'#FFB38A', d:'#B4551C', l:'#FFF2EA', e:'🔥', note:'ยากขึ้นอีกขั้น ต้องคิดหลายชั้น' },
@@ -661,7 +710,7 @@ function card(x, showSub){
   const level = (x.tags||[]).find(t => /^ป\.\d/.test(t));
   const tags = (x.tags||[]).filter(t => t!==level);
   const inner =
-    '<div class="top'+(live?' shot':'')+'">'+(live?'<img src="'+shotOf(x.url)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(showSub?'<span class="subj">'+s.e+' '+esc(x.g)+'</span>':'')+(level?'<span class="level">'+esc(level)+'</span>':'')+'<div class="sticker">'+esc(x.icon||s.e)+'</div></div>'+
+    '<div class="top'+(live?' shot':'')+'">'+(live?'<img src="'+shotOf(x.url)+'" data-b="'+shotOf(x.url.split('#')[0])+'" alt="" loading="lazy" onerror="const b=this.dataset.b;if(b){this.dataset.b=\'\';this.src=b}else this.remove()">':'')+(showSub?'<span class="subj">'+s.e+' '+esc(x.g)+'</span>':'')+(level?'<span class="level">'+esc(level)+'</span>':'')+'<div class="sticker">'+esc(x.icon||s.e)+'</div></div>'+
     '<div class="body"><h3>'+esc(x.t)+'</h3>'+
     '<p>'+esc(x.d||'')+'</p>'+
     (tags.length ? '<div class="tags">'+tags.map(t => '<span>'+esc(t)+'</span>').join('')+'</div>' : '')+
@@ -704,6 +753,44 @@ function unitBox(g, name, items){
       return '<a class="srow" href="'+esc(x.url)+'"><span class="num">'+n+'</span><span class="sic">'+esc(x.icon||sg.e)+'</span>'+
         '<span class="st">'+(exam?'':'<small>'+esc(x.stn||STEPS[n])+'</small>')+esc(x.t)+'</span><span class="sgo">เริ่ม ▶</span></a>';
     }).join('')+'</section>';
+}
+/* วิชาที่มีหนังสือ (SUBGROUPS ใส่ book): แท็บ เล่ม 1 · เล่ม 2 · ข้อสอบรวม · เสริม → แตะบทเพื่อกางขั้น
+   จำแท็บและบทล่าสุดไว้ต่อวิชา (kids-shelf) กลับมาจะเปิดที่เดิม */
+let shelf = {}; try{ shelf = JSON.parse(localStorage.getItem('kids-shelf')) || {}; }catch(e){}
+const chapNo = n => +(/บทที่ (\d+)/.exec(n)||[0,0])[1];
+function bookPage(g, items, want){
+  const names = [...new Set(items.map(x => x.sub).filter(Boolean))], info = n => SUBGROUPS[n] || {};
+  const books = [...new Set(names.map(n => info(n).book).filter(Boolean))].sort();
+  const exams = names.filter(n => info(n).exam), extra = items.filter(x => !x.sub);
+  const tabs = books.map((b,i) => [b, ['📗','📘','📙'][i%3]]);
+  if(exams.length) tabs.push(['ข้อสอบรวม','📝']);
+  if(extra.length) tabs.push(['เสริม','🎵']);
+  const st = shelf[g] = shelf[g] || {};
+  if(want){ st.tab = info(want).book || 'ข้อสอบรวม'; if(info(want).book) st.ch = want; }
+  if(!tabs.some(t => t[0]===st.tab)) st.tab = tabs[0][0];
+  const save = () => { try{ localStorage.setItem('kids-shelf', JSON.stringify(shelf)); }catch(e){} };
+  const box = document.createElement('div'); $('#list').querySelector('.group').append(box);
+  const chapter = (n, on) => {
+    const list = items.filter(x => x.sub===n || x.also===n).sort((a,b) => (a.step||2)-(b.step||2));
+    return '<section class="unit chap" data-unit="'+esc(n)+'" style="'+vars(info(n))+'">'+
+      '<button type="button" class="uh" aria-expanded="'+on+'"><span class="ui">'+chapNo(n)+'</span><span class="un"><b>'+esc(n.replace(/^บทที่ \d+ /,''))+'</b><small>บทที่ '+chapNo(n)+' · '+list.length+' อย่าง</small></span><span class="uv" aria-hidden="true">›</span></button>'+
+      (on ? list.map((x,i) => '<a class="srow" href="'+esc(x.url)+'"><span class="num">'+(i+1)+'</span><span class="sic">'+esc(x.icon||'')+'</span><span class="st"><small>'+esc(x.stn||STEPS[x.step||2])+'</small>'+esc(x.t)+'</span><span class="sgo">เริ่ม ▶</span></a>').join('') : '')+'</section>';
+  };
+  function draw(){
+    save();
+    const chs = names.filter(n => info(n).book===st.tab).sort((a,b) => chapNo(a)-chapNo(b));
+    if(chs.length && st.ch!==null && !chs.includes(st.ch)) st.ch = chs[0];
+    box.innerHTML = '<div class="bktabs">'+tabs.map(([t,e]) => '<button type="button" class="'+(t===st.tab?'on':'')+'" aria-pressed="'+(t===st.tab)+'"><i>'+e+'</i>'+t+'</button>').join('')+'</div>'+
+      (chs.length ? chs.map(n => chapter(n, n===st.ch)).join('')
+       : st.tab==='เสริม' ? '<div class="grid">'+extra.map(x => card(x)).join('')+'</div>'
+       : exams.map(n => unitBox(g, n, items.filter(x => x.sub===n))).join(''));
+    box.querySelectorAll('.bktabs button').forEach((b,i) => b.onclick = () => { st.tab = tabs[i][0]; st.ch = undefined; draw(); });
+    box.querySelectorAll('.chap').forEach(c => c.querySelector('.uh').onclick = () => {
+      const n = c.dataset.unit; st.ch = st.ch===n ? null : n; draw();
+      const now = [...box.querySelectorAll('.chap')].find(x => x.dataset.unit===n); now.querySelector('.uh').focus({preventScroll:true}); now.scrollIntoView({block:'nearest'});
+    });
+  }
+  draw();
 }
 /* ภารกิจวันนี้ + ดาว + สติกเกอร์ (แสดงเฉพาะหน้าแรก) */
 function renderToday(show){
@@ -752,7 +839,8 @@ function render(){
   /* ในแฟ้ม: ถ้ามีแฟ้มย่อย แสดงแฟ้มย่อยก่อน · เปิดแฟ้มย่อยแล้วค่อยเห็นการ์ด */
   const s = sub(filter), items = SHOWN().filter(x => x.g===filter);
   const subs = [...new Set(items.map(x => x.sub).filter(Boolean))];
-  if(subf){
+  const hasBook = subs.some(n => (SUBGROUPS[n]||{}).book);
+  if(subf && !hasBook){
     const sg = SUBGROUPS[subf] || s, list = items.filter(x => x.sub===subf);
     $('#list').innerHTML = '<section class="group" style="'+vars(sg)+'"><div class="crumb">'+
         '<button type="button" class="backbtn" id="back">‹ '+esc(filter)+'</button>'+
@@ -765,18 +853,16 @@ function render(){
   /* ห้องเรียน: หน่วยก่อน · สื่อที่ไม่อยู่ในหน่วย · ชุดเตรียมสอบไว้ท้าย */
   if(!inPlay(filter)){
     const isExam = n => !!(SUBGROUPS[n]||{}).exam;
-    const bookOf = n => (SUBGROUPS[n]||{}).book;   /* เล่ม → บท → ขั้น */
-    const books = [...new Set(subs.map(bookOf).filter(Boolean))].sort();
     const box = n => unitBox(filter, n, items.filter(x => x.sub===n));
     $('#list').innerHTML = '<section class="group" style="'+vars(s)+'"><div class="crumb">'+
         '<button type="button" class="backbtn" id="back">‹ หน้าแรก</button>'+
         '<div class="ghead"><span class="gi">'+s.e+'</span><h2>'+esc(filter)+' '+esc(grade)+'</h2></div></div>'+
-      books.map(k => '<h3 class="bookh">📗 '+esc(filter)+' '+esc(k)+'</h3>'+subs.filter(n => bookOf(n)===k).map(box).join('')).join('')+
-      (books.length ? '<h3 class="bookh">📚 ทบทวนและเรื่องอื่น ๆ</h3>' : '')+
-      subs.filter(n => !isExam(n) && !bookOf(n)).map(box).join('')+
+      (hasBook ? '' : 
+      subs.filter(n => !isExam(n)).map(box).join('')+
       (loose.length ? '<div class="grid" style="margin-bottom:16px">'+loose.map(x => card(x)).join('')+'</div>' : '')+
-      subs.filter(isExam).map(box).join('')+'</section>';
+      subs.filter(isExam).map(box).join(''))+'</section>';
     $('#back').onclick = () => openFolder('all');
+    if(hasBook){ bookPage(filter, items, subf); subf = null; return; }
     if(subf){ const u = [...document.querySelectorAll('[data-unit]')].find(e => e.dataset.unit===subf); if(u) u.scrollIntoView({block:'start'}); subf = null; }
     return;
   }
