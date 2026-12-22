@@ -45,7 +45,10 @@
     ch14:{1:[20],2:[20],3:[20],4:[20],5:[21],6:[22],7:[22],8:[21],9:[21]},
     u3c1:{1:[23],2:[23],3:[24],4:[24],5:[25],6:[25]}, u3c2:{1:[26],2:[26],3:[27],4:[27]}, u4c1:{1:[28],2:[28],3:[28]}, u4c2:{1:[29],2:[29],3:[30]}
   };
-  const page = MAP[(location.pathname.split('/').pop()||'').replace('.html','')], list = document.querySelector('#list'); if(!page || !list) return;
+  /* เรื่องที่เอาคลิปของเรื่องก่อนมาให้ดูซ้ำ ติดป้าย "ทบทวน" */
+  const AGAIN = { ch8:[3] };
+  const key = (location.pathname.split('/').pop()||'').replace('.html','');
+  const page = MAP[key], list = document.querySelector('#list'); if(!page || !list) return;
   const css = document.createElement('style');
   css.textContent = '.clip{background:#fff;border-radius:24px;padding:12px;margin:0 0 14px;box-shadow:0 6px 18px rgba(58,51,80,.08)}'+
     '.clip .scr{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:16px;overflow:hidden;background:#FFFBF4;cursor:pointer}'+
@@ -53,14 +56,15 @@
     '.clip .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#C0587A;box-shadow:0 6px 18px rgba(58,51,80,.3)}'+
     '.clip .pl::after{content:"";position:absolute;left:33px;top:24px;border:18px solid transparent;border-left:28px solid #fff;border-right:0}'+
     ".clip p{font:700 1.1rem/1.5 'Mali',sans-serif;margin:10px 6px 2px}.clip small{font-weight:400;color:#6E6785;margin-left:8px}"+
+    '.clip em{font-style:normal;font-size:.9rem;background:#FFF5DC;color:#8A5A15;border-radius:999px;padding:3px 12px;margin-right:8px}'+
     '@media(min-width:700px){.clip{max-width:640px;margin-left:auto;margin-right:auto}}';
   document.head.append(css);
   const T = s => s<60 ? s+' วินาที' : Math.floor(s/60)+' นาที'+(s%60 ? ' '+s%60+' วินาที' : '');
-  function card(n){
+  function card(n, again){
     const [id,name,sec] = V[n], box = document.createElement('div'); box.className = 'clip';
     const note = document.createElement('p');
     const cover = () => { const b = document.createElement('button'); b.type = 'button'; b.className = 'scr'; b.setAttribute('aria-label','ดูคลิป '+name);
-      b.innerHTML = '<img alt="" src="../img/clips/'+String(n).padStart(2,'0')+'.webp"><span class="pl"></span>'; b.onclick = play; box.replaceChildren(b, note); note.innerHTML = '🎬 '+name+'<small>'+T(sec)+'</small>'; };
+      b.innerHTML = '<img alt="" src="../img/clips/'+String(n).padStart(2,'0')+'.webp"><span class="pl"></span>'; b.onclick = play; box.replaceChildren(b, note); note.innerHTML = (again ? '<em>ทบทวน</em>' : '')+'🎬 '+name+'<small>'+T(sec)+'</small>'; };
     function play(){
       if(!navigator.onLine){ note.textContent = 'ดูคลิปต้องต่ออินเทอร์เน็ตก่อนนะ'; return; }
       const s = document.createElement('div'), f = document.createElement('iframe'); s.className = 'scr';
@@ -78,7 +82,7 @@
   function put(){
     if(!document.querySelector('#tabs button:nth-child(2).on') || list.querySelector('.clip')) return;
     const nums = [...list.querySelectorAll('.nums button')], i = nums.findIndex(b => b.classList.contains('on')), at = list.querySelector('.tname'); if(i<0 || !at) return;
-    at.parentElement.after(...(page[i+1]||[]).map(card));
+    at.parentElement.after(...(page[i+1]||[]).map(n => card(n, (AGAIN[key]||[]).includes(i+1))));
   }
   new MutationObserver(put).observe(list, { childList:true }); put();
 })();
