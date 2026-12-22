@@ -165,7 +165,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 .qfig svg.sticks{max-width:100%;height:auto}
 .again{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 12px}
 :focus-visible{outline:3px solid #3E7DB5;outline-offset:2px}
+/* แถบเลขเรื่องย่อย */
+.nums{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-bottom:10px}
+.nums button{position:relative;border:none;border-radius:14px;min-height:50px;min-width:0;padding:0;font:700 .98rem 'Mali',sans-serif;box-shadow:0 4px 12px rgba(58,51,80,.08);background:#FFF0F4}
+.nums button:nth-child(5n+2){background:#EAF4FF}.nums button:nth-child(5n+3){background:#FFF5DC}.nums button:nth-child(5n+4){background:#E9F7EE}.nums button:nth-child(5n+5){background:#F4EEFF}
+.nums button.on{background:var(--ac);color:#fff}
+.nums i{position:absolute;top:-5px;right:-3px;width:20px;height:20px;border-radius:50%;background:#2F9E5B;color:#fff;font:700 .72rem/20px sans-serif}
+.tname{font-family:'Mali',sans-serif;font-size:1.3rem;line-height:1.4;margin:4px 4px 12px}.tname span{color:var(--ac);margin-right:10px}
+/* ข้อเติมช่อง */
+.slot{display:inline-grid;place-items:center;vertical-align:middle;min-width:66px;height:54px;padding:0 8px;border:2.5px dashed #C9BFD8;border-radius:16px;background:#fff;font:700 1.4rem/1.2 'Mali',sans-serif;color:#2A6698}
+.slot.wide{min-width:126px;font-size:1.1rem}
+.slot.at{border-color:#D2693C;background:#FFF8E8}
+.slot.right{border:2.5px solid #9EDDB2;background:#EFFAF2;color:#25724A}
+.slot.wrong{border:2.5px solid #FFCBB3;background:#FFF5EF;color:#25724A;grid-auto-flow:column;gap:7px}.slot s{color:#B0603C;font-size:.72em}
+.bank{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:12px}
+.tile{border:none;border-radius:16px;min-width:64px;min-height:54px;padding:4px 14px;background:#FFF5DC;font:700 1.35rem/1.3 'Mali',sans-serif;box-shadow:0 4px 12px rgba(58,51,80,.12)}
+.tile:nth-child(3n+2){background:#EAF4FF}.tile:nth-child(3n){background:#F4EEFF}
+.tile.used{opacity:.25;box-shadow:none}.tile:active{transform:scale(.96)}
+.ck{text-align:center;margin-top:12px}.ck .btn{min-height:50px;padding:9px 28px}.ck .btn.off{background:#EBE6F0;color:var(--mute);box-shadow:none}
+.q.done .bank,.q.done .ck{display:none}
+.pv{margin:10px auto 0;border-collapse:separate;border-spacing:6px}
+.pv th{background:var(--pl);color:var(--pcd);border-radius:12px;padding:6px 14px;font-size:.95rem}.pv td{text-align:center;padding:2px}
+.lines{display:inline-grid;gap:10px;margin-top:8px;font:700 1.3rem/1.5 'Mali',sans-serif;text-align:left}
+.hund{display:inline-grid;grid-auto-columns:70px;grid-auto-rows:58px;gap:4px}
+.hund>*{display:grid;place-items:center;border-radius:12px;background:var(--pl);font:700 1.35rem 'Mali',sans-serif}.hund b{background:none}
+.hund .slot{min-width:0;width:100%;height:100%;padding:0 2px}
+.hchart{display:inline-grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(100%,420px)}
+.hchart i{font-style:normal;font-size:.9rem;font-weight:700;background:#F7F4FA;border-radius:6px;padding:3px 0;color:var(--mute)}.hchart .h{background:#FFD98A;color:var(--ink)}
 @media (max-width:480px){
+  .nums{grid-template-columns:repeat(6,1fr)}.tname{font-size:1.15rem}
+  .slot{min-width:50px;height:50px;font-size:1.2rem;padding:0 4px}.slot.wide{min-width:94px;font-size:.98rem}
+  .hund{grid-auto-columns:52px;grid-auto-rows:50px}.hchart i{font-size:.75rem}.pv{border-spacing:3px}.pv th{padding:5px 6px;font-size:.78rem}
   body{font-size:17px}.hero h1{font-size:1.32rem}
   .tabs{gap:6px}.tabs button{font-size:.88rem;border-radius:16px}
   .board{border-width:6px;border-radius:14px}.panel{padding:10px}
