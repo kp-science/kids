@@ -4,7 +4,7 @@
    วิธีทำงาน: เปิดเว็บครั้งแรกตอนมีเน็ต → เก็บทุกไฟล์ไว้ในเครื่อง → ครั้งต่อไปเปิดจากในเครื่อง
    พออัปเดตเว็บ เลขรุ่นจะเปลี่ยน ตัวนี้จะโหลดชุดใหม่มาเก็บแล้วลบชุดเก่าทิ้ง
    ============================================================ */
-const VERSION = '2026-12-22-1a730d08';
+const VERSION = '2026-12-22-f440fc64';
 const CACHE = 'kids-' + VERSION;
 const ASSETS = [
   "./",
@@ -103,12 +103,35 @@ const ASSETS = [
   "math/ch10-gen.js",
   "math/ch10-sims.js",
   "math/ch10.html",
+  "math/ch11-gen.js",
+  "math/ch11-sims.js",
+  "math/ch11.css",
+  "math/ch11.html",
   "math/ch12-gen.js",
   "math/ch12-sims.js",
   "math/ch12.html",
+  "math/ch13-gen.js",
+  "math/ch13-sims.js",
+  "math/ch13.css",
+  "math/ch13.html",
+  "math/ch14-gen.js",
+  "math/ch14-sims.js",
+  "math/ch14.css",
+  "math/ch14.html",
+  "math/ch8-gen.js",
+  "math/ch8-sims.js",
+  "math/ch8.css",
+  "math/ch8.html",
+  "math/ch9-gen.js",
+  "math/ch9-shapes.js",
+  "math/ch9-sims.js",
+  "math/ch9.css",
+  "math/ch9.html",
   "math/column.css",
   "math/exam-prep-gen.js",
   "math/exam-prep.html",
+  "math/kit.css",
+  "math/kit.js",
   "math/p1-review.html",
   "math/p1-term1-exam.html",
   "math/p1-term1-gen.js",

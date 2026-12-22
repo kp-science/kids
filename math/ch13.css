@@ -1,0 +1,4 @@
+/* บทที่ 13 */
+.nums{grid-template-columns:repeat(5,1fr)}
+.vadd .cut td:nth-child(2),.vadd .cut td:nth-child(3){color:#8A7CA8;background:linear-gradient(to top right,transparent 47.5%,#E0563F 47.5% 51%,transparent 51%) center/34px 34px no-repeat}
+.vadd .cy .slot{min-width:54px}

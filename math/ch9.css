@@ -1,0 +1,18 @@
+/* บทที่ 9 รูปเรขาคณิต */
+.nums{grid-template-columns:repeat(6,1fr)}
+.cap9{display:inline-flex;flex-direction:column;align-items:center}.cap9 small{font:600 .9rem/1.35 'Noto Sans Thai Looped',sans-serif;color:var(--ink)}
+.pair9{display:flex;justify-content:center;gap:14px}.pair9>div{flex:1;max-width:220px;background:var(--pl);border-radius:20px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px}
+.pair9 .slot.wide{min-width:0;width:100%;font-size:1rem}
+.pat{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:var(--pl);border-radius:20px;padding:12px 8px}
+.pat b{width:52px;height:52px;border-radius:14px;border:3px dashed var(--pc);background:#fff;display:grid;place-items:center;font:700 1.5rem 'Mali',sans-serif;color:var(--pcd)}
+.pat .slot{min-width:56px;width:56px;height:56px;padding:0}
+.pat.cnt span{display:flex;flex-direction:column;align-items:center}.pat.cnt small{font-weight:700;color:var(--pcd)}
+.pat.bead{background-image:linear-gradient(#C9A27A,#C9A27A);background-size:92% 4px;background-repeat:no-repeat;background-position:center}
+.u9{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.slot svg,.tile svg{display:block}.slot s svg{width:22px;height:22px}
+.opt .shapes{background:none;padding:0;gap:4px}
+@media (max-width:480px){.pat{gap:5px;padding:10px 4px}.pat svg{width:36px;height:36px}.pat b{width:40px;height:40px}.pat .slot{min-width:42px;width:42px;height:44px}.pat .slot svg{width:32px;height:32px}.cap9 small{font-size:.8rem}.pair9{gap:8px}.pair9 .slot.wide{font-size:.86rem;padding:0 2px}}
+.opts.list:has(.cap9){grid-template-columns:repeat(3,1fr)}
+.opts.list:has(.cap9) .opt{flex-direction:column;justify-content:center;text-align:center;padding:12px 4px;position:relative}
+.opts.list:has(.cap9) .opt .lt{position:absolute;top:6px;left:8px}
+.opts.list:has(.cap9) .optwrap{flex-direction:column}

@@ -82,8 +82,13 @@
     { id:'socu',    e:'🏫', tag:'test',   text:'ทำแบบฝึกสังคม หน้าที่พลเมือง/เศรษฐศาสตร์/สิ่งแวดล้อม 1 ชุด', url:'social/citizen-econ-env.html', done:ev => ev.some(x=>x.page==='social-cee') },
     { id:'socex',   e:'📝', tag:'test',   text:'ทำข้อสอบเตรียมสอบสังคมให้จบ 1 ชุด', url:'social/exam-prep.html', done:ev => ev.some(x=>x.page==='social-exam') },
     { id:'mathex',  e:'📐', tag:'test',   text:'สุ่มข้อสอบคณิต ป.1 เทอม 1 มาทำให้จบ 1 บท',   url:'math/p1-term1-exam.html',          done:ev => ev.some(x=>x.page==='math-p1-term1') },
+    { id:'math8',   e:'🥇', tag:'test',   text:'ทำแบบฝึกคณิตบทที่ 8 ตำแหน่งและอันดับที่ ให้จบ 1 ชุด', url:'math/ch8.html#drill', done:ev => ev.some(x=>x.kind==='test' && x.page==='math-ch8') },
+    { id:'math9',   e:'🔷', tag:'test',   text:'ทำแบบฝึกคณิตบทที่ 9 รูปเรขาคณิต ให้จบ 1 ชุด', url:'math/ch9.html#drill', done:ev => ev.some(x=>x.kind==='test' && x.page==='math-ch9') },
     { id:'math10',  e:'🔟', tag:'test',   text:'ทำแบบฝึกคณิตบทที่ 10 จำนวนนับ 21 ถึง 100 ให้จบ 1 ชุด', url:'math/ch10.html#drill', done:ev => ev.some(x=>x.kind==='test' && x.page==='math-ch10') },
+    { id:'math11',  e:'📏', tag:'test',   text:'ทำแบบฝึกคณิตบทที่ 11 การวัดความยาว ให้จบ 1 ชุด', url:'math/ch11.html#drill', done:ev => ev.some(x=>x.kind==='test' && x.page==='math-ch11') },
     { id:'math12',  e:'➕', tag:'test',   text:'ทำแบบฝึกคณิตบทที่ 12 การบวก ผลบวกไม่เกิน 100 ให้จบ 1 ชุด', url:'math/ch12.html#drill', done:ev => ev.some(x=>x.kind==='test' && x.page==='math-ch12') },
+    { id:'math13',  e:'➖', tag:'test',   text:'ทำแบบฝึกคณิตบทที่ 13 การลบ ตัวตั้งไม่เกิน 100 ให้จบ 1 ชุด', url:'math/ch13.html#drill', done:ev => ev.some(x=>x.kind==='test' && x.page==='math-ch13') },
+    { id:'math14',  e:'🧩', tag:'test',   text:'ทำแบบฝึกคณิตบทที่ 14 โจทย์ปัญหาการบวกและการลบ ให้จบ 1 ชุด', url:'math/ch14.html#drill', done:ev => ev.some(x=>x.kind==='test' && x.page==='math-ch14') },
     { id:'mathprep', e:'🧮', tag:'test',   text:'ทำข้อสอบเตรียมสอบคณิตให้จบ 1 ชุด',        url:'math/exam-prep.html',              done:ev => ev.some(x=>x.page==='math-exam') },
   ];
   /* สื่อสาย "ลงมือทำ" ที่ไม่ใช่เกมฝึกสมอง */
