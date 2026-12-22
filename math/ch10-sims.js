@@ -16,16 +16,16 @@
     function start(){
       clearTimeout(timer); const t = R(2,4); let o; do o = R(1,8); while(o===t); n = t*10+o;
       sticks = [...Array(n)].map((_,i) => ({ x:62+(i%12)*79+rs(i+n)*22-11, y:198+Math.floor(i/12)*92+rs(i*2+n)*12-6, r:rs(i*5+n)*.5-.25 }));
-      bun = 0; loop = []; hot = []; busy = asking = solved = false; g.tell('ใช้นิ้ววาดวงล้อมไม้ให้ได้ 10 แท่งพอดี');
+      bun = 0; loop = []; hot = []; busy = asking = solved = false; g.tell('ล้อมไม้ให้ได้มัดละ 10 แท่ง', 'ใช้นิ้ววาดวงรอบไม้ หรือกดปุ่ม ช่วยล้อมให้', '10 แท่ง');
       g.acts.replaceChildren(L.button('ช่วยล้อมให้','',() => { if(!busy && !asking) tie(sticks.slice(0,10)); }), L.button('โจทย์ใหม่','',start)); draw();
     }
     function tie(list){
       busy = true; hot = list; draw();
       timer = setTimeout(() => { sticks = sticks.filter(s => !list.includes(s)); bun++; loop = []; hot = []; busy = false;
-        if(sticks.length>=10){ draw(); g.tell('ได้ 1 มัด คือ 10 แท่ง ตอนนี้มี '+bun+' มัดแล้ว ล้อมต่อได้อีก'); } else ask(); }, 650);
+        if(sticks.length>=10){ draw(); g.tell('ถูกแล้ว 1 มัด คือ 10 แท่ง ตอนนี้มี '+bun+' มัดแล้ว ล้อมต่อได้อีก'); } else ask(); }, 650);
     }
     function ask(){
-      asking = true; const o = sticks.length; sticks.forEach((s,i) => { s.x = 500+(i-(o-1)/2)*70; s.y = 300; }); draw(); g.tell('มี '+bun+' มัด กับอีก '+o+' แท่ง รวมเป็นเท่าไร');
+      asking = true; const o = sticks.length; sticks.forEach((s,i) => { s.x = 500+(i-(o-1)/2)*70; s.y = 300; }); draw(); g.tell('มี '+bun+' มัด กับอีก '+o+' แท่ง รวมเป็นกี่แท่ง', 'กดปุ่มตัวเลขที่เป็นคำตอบ', 'รวมเป็นกี่แท่ง');
       g.acts.replaceChildren(...L.shuffle([n, o*10+bun, n+10]).map(v => { const e = L.button(v,'num',() => {
         if(solved) return;
         if(v===n){ solved = true; e.classList.add('right'); draw(); g.tell('ถูกแล้ว '+bun+' มัด คือ '+bun*10+' กับอีก '+o+' เป็น '+n); L.done('bundle','มัดสิบ'); g.acts.append(L.button('โจทย์ใหม่','main',start)); }
@@ -63,7 +63,7 @@
     });
     function start(){
       do{ from = R(21,90); goal = R(21,100); }while(least(goal-from)<3 || least(goal-from)>8 || Math.abs(goal-from)<11);
-      at = from; steps = 0; trail = [at]; won = false; again.className = ''; g.tell('เริ่มที่ '+from+' เดินไปให้ถึง '+goal+' ใช้ก้าวให้น้อยที่สุด'); draw();
+      at = from; steps = 0; trail = [at]; won = false; again.className = ''; g.tell('เดินจาก '+from+' ไปให้ถึง '+goal, 'กดปุ่มลูกศรด้านล่าง ใช้ก้าวให้น้อยที่สุด', String(goal)); draw();
     }
     function move(d){
       if(won) return; const to = at+d;

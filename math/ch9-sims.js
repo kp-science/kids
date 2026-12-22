@@ -46,7 +46,7 @@
     const draw = () => b.draw(c => { c.line(20,300,980,300,{ w:3, a:.5 }); SOL.forEach((n,i) => { solid(c,i,X(i),415,68); c.text(i?n:'ทรงสี่เหลี่ยม', X(i), 530, { size:34, c:KC[i] }); if(!i) c.text('มุมฉาก', X(0), 568, { size:34, c:KC[0] }); });
       if(hit!=null) c.rect(X(hit)-115,318,230,268,{ c:state==='ok'?COL.Y:COL.R, w:6 });
       if(at<q.length){ obj(c,q[at],500,150,92); c.text(THINGS[q[at]][0], 655, 165, { size:46, align:'left' }); c.text((at+1)+' / '+q.length, 90, 60, { size:40, c:COL.O }); } else c.text('จับคู่ครบแล้ว', 500, 180, { size:80, c:COL.Y }); });
-    const say = () => g.tell(at<q.length ? THINGS[q[at]][0]+'มีรูปร่างคล้ายทรงใด แตะทรงด้านล่าง' : 'ครบ 6 ชิ้นแล้ว ลองหาของในบ้านที่คล้ายแต่ละทรง');
+    const say = () => at<q.length ? g.tell(THINGS[q[at]][0]+'มีรูปร่างคล้ายทรงใด', 'แตะทรงที่คล้ายกันในแถวล่าง', THINGS[q[at]][0]) : g.tell('ครบ 6 ชิ้นแล้ว ลองหาของในบ้านที่คล้ายแต่ละทรง');
     function start(){ clearTimeout(timer); timer = 0; q = some([0,1,2,3,4,5,6,7],6); at = 0; hit = null; state = ''; again.className = ''; say(); draw(); }
     g.cv.onpointerdown = e => { if(at>=q.length || timer) return; const [x,y] = b.pos(e); if(y<300) return; const i = Math.min(3,Math.floor(x/250)), w = THINGS[q[at]][1]; hit = i;
       if(i!==w){ state = 'no'; draw(); g.tell(['ทรงนี้มีหน้าเรียบเป็นรูปสี่เหลี่ยม','ทรงนี้กลมทั้งลูก','ทรงนี้มีหน้าวงกลมสองข้าง','ทรงนี้มียอดแหลม'][i]+' ลองเทียบกับ'+THINGS[q[at]][0]+'อีกครั้ง'); return; }
@@ -63,10 +63,10 @@
       const m = i<2 ? (mode==='corner'?got.length:P.length) : mode==='end'?0:'?', s = i<2 ? (mode==='side'?got.length:mode==='end'?P.length:0) : mode==='end'?0:'?';
       c.text('มุม', 790, 130, { size:52, c:COL.O }); c.text(String(m), 790, 235, { size:100, c:COL.O }); c.text('ด้าน', 790, 350, { size:52, c:COL.B }); c.text(String(s), 790, 455, { size:100, c:COL.B }); if(mode==='end') c.text(FLAT[i], 790, 555, { size:50, c:COL.Y }); });
     function start(){ if(!bag.length) bag = round++ ? some([0,1,0,1,2,3],6) : [0,1,2]; i = bag.shift(); P = i<2 ? pts(i,370,300,i?190:215,pick([0,0,15,-20,35]),R(0,1)) : []; got = []; mode = i<2?'corner':'round';
-      g.tell(i<2 ? 'แตะที่มุมทุกมุมของรูปนี้' : 'รูปนี้มีมุมหรือด้านตรงไหม ลองมองรอบขอบ'); g.acts.replaceChildren(...(i<2?[]:[L.button('ไม่มีมุม ไม่มีด้าน','main',() => end()), L.button('มี 1 ด้าน','',() => g.tell('ขอบโค้งตลอด ด้านต้องเป็นเส้นตรง'))]), L.button('รูปใหม่','',start)); draw(); }
-    function end(){ mode = 'end'; draw(); solved++; g.tell(i<2 ? FLAT[i]+'มี '+P.length+' มุม '+P.length+' ด้าน' : FLAT[i]+'ขอบโค้งตลอด ไม่มีมุมและไม่มีด้าน'); if(solved>=3) L.done('side','แตะมุมและด้าน'); g.acts.replaceChildren(L.button('รูปต่อไป','main',start)); }
+      i<2 ? g.tell('รูปนี้มีกี่มุม', 'แตะที่มุมให้ครบทุกมุม', 'กี่มุม') : g.tell('รูปนี้มีมุมหรือด้านไหม', 'มองรอบขอบของรูป แล้วกดปุ่มตอบด้านล่าง'); g.acts.replaceChildren(...(i<2?[]:[L.button('ไม่มีมุม ไม่มีด้าน','main',() => end()), L.button('มี 1 ด้าน','',() => g.tell('ขอบโค้งตลอด ด้านต้องเป็นเส้นตรง'))]), L.button('รูปใหม่','',start)); draw(); }
+    function end(){ mode = 'end'; draw(); solved++; g.tell(i<2 ? 'ถูกแล้ว '+FLAT[i]+'มี '+P.length+' มุม '+P.length+' ด้าน' : 'ถูกแล้ว '+FLAT[i]+'ขอบโค้งตลอด ไม่มีมุมและไม่มีด้าน'); if(solved>=3) L.done('side','แตะมุมและด้าน'); g.acts.replaceChildren(L.button('รูปต่อไป','main',start)); }
     g.cv.onpointerdown = e => { if(i>1 || mode==='end') return; const p = b.pos(e), T = P.map((a,k) => mode==='corner'?a:mid(k)), k = T.map((t,j) => [Math.hypot(t[0]-p[0],t[1]-p[1]),j]).sort((a,d) => a[0]-d[0])[0]; if(k[0]>85){ g.tell(mode==='corner'?'มุมคือจุดที่ด้านสองด้านมาเจอกัน':'ด้านคือเส้นตรงระหว่างมุม แตะตรงกลางเส้น'); return; } if(got.includes(k[1])){ g.tell('นับจุดนี้ไปแล้ว หาจุดอื่น'); return; }
-      got.push(k[1]); if(got.length===P.length){ if(mode==='corner'){ mode = 'side'; got = []; g.tell('มี '+P.length+' มุม ต่อไปแตะที่ด้านทุกด้าน'); } else return end(); } else g.tell('นับได้ '+got.length+' '+(mode==='corner'?'มุม':'ด้าน')); draw(); };
+      got.push(k[1]); if(got.length===P.length){ if(mode==='corner'){ mode = 'side'; got = []; g.tell('รูปนี้มีกี่ด้าน', 'แตะที่เส้นให้ครบทุกด้าน', 'กี่ด้าน'); g.tell('ถูกแล้ว มี '+P.length+' มุม ต่อไปแตะที่เส้นให้ครบทุกด้าน'); } else return end(); } else g.tell('นับได้ '+got.length+' '+(mode==='corner'?'มุม':'ด้าน')); draw(); };
     start(); window.__sim = { get s(){ return { i, mode, P, mids:P.map((_,k) => mid(k)), got, solved }; } }; return b.stop;
   }
 
@@ -77,10 +77,10 @@
     const g = L.stage(box, 'ต่อแบบรูปซ้ำ แตะรูปที่ต้องวางต่อจากแถวด้านล่าง', true), b = CHALK.board(g.cv); let u, row, ch, round = 0, t, shake; const X = i => 95+i*116;
     const draw = () => b.draw(c => { for(let i=0;i<8;i++) c.rect(X(i)-52,95,104,120,{ w:3, a:i===row.length?1:.4, c:i===row.length?COL.Y:COL.W }); row.forEach((k,i) => one(c,u[k],X(i),155,40)); c.line(20,300,980,300,{ w:3, a:.5 });
       ch.forEach((v,i) => { one(c,v,200+i*300,440,78); if(shake===i) cross(c,200+i*300,440,40); }); });
-    function start(){ t = ['shape','color','size'][round++%3]; u = unit(t); row = [0,1,0,1]; shake = null; const o = t==='size' ? { k:until(() => R(0,3), k => k!==u[0].k), c:u[0].c } : { k:until(() => R(0,3), k => !u.some(v => v.k===k)), c:u[0].c }; ch = mix([u[0],u[1],o]); again.className = ''; g.tell('ดูว่าอะไรซ้ำกัน แล้วแตะรูปต่อไปในแถวล่าง'); draw(); }
+    function start(){ t = ['shape','color','size'][round++%3]; u = unit(t); row = [0,1,0,1]; shake = null; const o = t==='size' ? { k:until(() => R(0,3), k => k!==u[0].k), c:u[0].c } : { k:until(() => R(0,3), k => !u.some(v => v.k===k)), c:u[0].c }; ch = mix([u[0],u[1],o]); again.className = ''; g.tell('รูปต่อไปคือรูปใด', 'ดูแถวบนว่าอะไรซ้ำกัน แล้วแตะรูปในแถวล่าง'); draw(); }
     g.cv.onpointerdown = e => { if(row.length>=8) return; const [x,y] = b.pos(e); if(y<300) return; const i = Math.min(2,Math.max(0,Math.floor((x-50)/300))), w = u[row.length%2];
       if(ch[i]!==w){ shake = i; draw(); g.tell('ยังไม่ใช่ ดูรูปสุดท้ายในแถว แล้วดูว่าก่อนหน้านี้อะไรตามมา'); return; }
-      shake = null; row.push(row.length%2); if(row.length===8){ g.tell('ครบแล้ว ชุดละ 2 รูป ซ้ำกัน 4 ชุด เปลี่ยนที่'+{ shape:'รูปร่าง', color:'สี', size:'ขนาด' }[t]); L.done('pattern','สร้างแบบรูปซ้ำ'); again.className = 'main'; } else g.tell('ถูกแล้ว รูปที่ '+(row.length+1)+' คือรูปใด'); draw(); };
+      shake = null; row.push(row.length%2); if(row.length===8){ g.tell('ครบแล้ว ชุดละ 2 รูป ซ้ำกัน 4 ชุด เปลี่ยนที่'+{ shape:'รูปร่าง', color:'สี', size:'ขนาด' }[t]); L.done('pattern','สร้างแบบรูปซ้ำ'); again.className = 'main'; } else g.tell('ถูกแล้ว ต่อไปรูปที่ '+(row.length+1)+' แตะในแถวล่าง'); draw(); };
     const again = L.button('แบบรูปใหม่','',start); g.acts.append(again); start(); window.__sim = { get s(){ return { n:row.length, x:200+300*ch.indexOf(u[row.length%2]) }; } }; return b.stop;
   }
 

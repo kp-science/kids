@@ -81,7 +81,7 @@
     a.forEach(([k,t,col,tint],i) => { const x = 20+w*(i+.5), q = K.sub(p,i+(o.t?.6:0),n+(o.t?.6:0)); draw(c,k,x,y,s,q,tint?col:undefined); if(t) t.split('|').forEach((z,j) => c.text(z, x, y+s+72+j*48, { size:o.z||[0,54,50,42,36,30][n], c:col||COL.W, p:q })); }); };
 
   /* คำถามท้ายซิม: opts[0] ถูก */
-  S.ask = (g, L, q, opts, hint, ok) => { g.tell(q); g.acts.replaceChildren(...mix(opts).map(t => L.button(t,'pick',() => t===opts[0] ? ok() : g.tell(hint)))); };
+  S.ask = (g, L, q, opts, hint, ok) => { g.tell(q, 'กดปุ่มคำตอบด้านล่าง'); g.acts.replaceChildren(...mix(opts).map(t => L.button(t,'pick',() => t===opts[0] ? ok() : g.tell(hint)))); };
 
   /* ซิมจัดกลุ่ม: rounds [{ t, bins:[ชื่อ], pool:[{k,n,b,why}], n }] แตะกลุ่มที่ถูกให้สิ่งที่อยู่ด้านบน */
   S.bins = (id, title, rounds, end) => (box, L) => {
@@ -91,7 +91,7 @@
       rd().bins.forEach((t,i) => { c.rect(i*w+14,300,w-28,280,{ c:hit===i?(bad?COL.R:COL.Y):COL.W, w:hit===i?8:5 }); c.text(t, (i+.5)*w, 352, { size:n>3?32:n>2?36:44, c:COL.Y });
         const got = q.slice(0,at).filter(x => x.b===i), per = Math.max(2,Math.floor((w-40)/86)); got.forEach((x,j) => draw(c, x.k, (i+.5)*w+((j%per)-(Math.min(per,got.length)-1)/2)*84, 420+Math.floor(j/per)*90, 32)); });
       if(at<q.length){ draw(c, q[at].k, 330, 150, 88); c.text(q[at].n, 470, 168, { size:q[at].n.length>13?38:50, align:'left' }); c.text((at+1)+' / '+q.length, 90, 60, { size:38, c:COL.O }); } else c.text('จัดกลุ่มครบแล้ว', 500, 180, { size:72, c:COL.Y }); });
-    const say = () => g.tell(at<q.length ? rd().t+' '+q[at].n+' อยู่กลุ่มใด' : (r<rounds.length-1 ? 'ครบแล้ว ต่อไปลองจัดกลุ่มอีกแบบ' : end));
+    const say = () => at<q.length ? g.tell(q[at].n+' อยู่กลุ่มใด', rd().t+' แล้วแตะกลุ่มด้านล่าง', 'กลุ่มใด') : g.tell(r<rounds.length-1 ? 'ครบแล้ว ต่อไปลองจัดกลุ่มอีกแบบ' : 'ครบแล้ว '+end);
     function load(i){ clearTimeout(timer); timer = 0; r = i; at = 0; hit = null; bad = false; const bs = rd().bins.length, all = mix(rd().pool), must = [...Array(bs)].map((_,k) => all.find(x => x.b===k)); q = mix(must.concat(all.filter(x => !must.includes(x)).slice(0,rd().n-bs))); g.acts.replaceChildren(L.button('เริ่มใหม่','',() => load(0))); say(); paint(); }
     g.cv.onpointerdown = e => { if(at>=q.length || timer) return; const [x,y] = b.pos(e); if(y<290) return; hit = Math.min(rd().bins.length-1,Math.max(0,Math.floor(x/W())));
       if(hit!==q[at].b){ bad = true; paint(); g.tell('ยังไม่ใช่ '+(q[at].hint||q[at].why)); return; }
@@ -104,7 +104,7 @@
     const g = L.stage(box, title, true), b = CHALK.board(g.cv); let at = 0, st = 'ask', busy = false;
     const it = () => items[at];
     const load = i => { at = i; st = 'ask'; busy = false; b.draw(c => it().d(c,0)); S.ask(g, L, it().q, it().o, it().h, run); };
-    const run = () => { busy = true; st = 'done'; g.acts.replaceChildren(); g.tell(it().say); b.play(it().ms||1800, (c,p) => it().d(c,p), () => { busy = false; const last = at===items.length-1; if(last){ L.done(id,title); g.tell(it().say+' '+end); } g.acts.replaceChildren(L.button(last?'เล่นใหม่':'ต่อไป ›','main',() => load(last?0:at+1))); }); };
+    const run = () => { busy = true; st = 'done'; g.acts.replaceChildren(); g.tell('ถูกแล้ว '+it().say); b.play(it().ms||1800, (c,p) => it().d(c,p), () => { busy = false; const last = at===items.length-1; if(last){ L.done(id,title); g.tell('ถูกแล้ว '+it().say+' '+end); } g.acts.replaceChildren(L.button(last?'เล่นใหม่':'ต่อไป ›','main',() => load(last?0:at+1))); }); };
     load(0); window.__sim = { get s(){ return { kind:'quiz', at, n:items.length, st, busy, ans:it().o[0] }; } };
     return () => b.stop();
   };
@@ -112,9 +112,9 @@
   S.tap = (id, title, rounds, end) => (box, L) => {
     const g = L.stage(box, title, true), b = CHALK.board(g.cv); let r = 0, on, st = 'ask';
     const rd = () => rounds[r], paint = (c,p=0) => { rd().bg(c,p); rd().spots.forEach((s,i) => { s.d(c,s.x,s.y,on[i]); if(on[i]) c.ellipse(s.x,s.y,s.r,s.r,{ c:COL.Y, w:7 }); }); };
-    const load = i => { r = i; on = rd().spots.map(() => false); st = 'ask'; b.draw(c => paint(c)); g.tell(rd().q); g.acts.replaceChildren(L.button('ตรวจคำตอบ','main',check)); };
-    const check = () => { const w = rd().spots.findIndex((s,i) => on[i]!==!!s.ok); if(w>=0){ g.tell(rd().spots[w].why); return; } st = 'done'; g.tell(rd().say); g.acts.replaceChildren();
-      b.play(1600, paint, () => { const last = r===rounds.length-1; if(last){ L.done(id,title); g.tell(rd().say+' '+end); } g.acts.replaceChildren(L.button(last?'เล่นใหม่':'ต่อไป ›','main',() => load(last?0:r+1))); }); };
+    const load = i => { r = i; on = rd().spots.map(() => false); st = 'ask'; b.draw(c => paint(c)); g.tell(rd().q, rd().how||'แตะเลือกบนกระดาน แล้วกดปุ่ม ตรวจคำตอบ'); g.acts.replaceChildren(L.button('ตรวจคำตอบ','main',check)); };
+    const check = () => { const w = rd().spots.findIndex((s,i) => on[i]!==!!s.ok); if(w>=0){ g.tell(rd().spots[w].why); return; } st = 'done'; g.tell('ถูกแล้ว '+rd().say); g.acts.replaceChildren();
+      b.play(1600, paint, () => { const last = r===rounds.length-1; if(last){ L.done(id,title); g.tell('ถูกแล้ว '+rd().say+' '+end); } g.acts.replaceChildren(L.button(last?'เล่นใหม่':'ต่อไป ›','main',() => load(last?0:r+1))); }); };
     g.cv.onpointerdown = e => { if(st!=='ask') return; const [x,y] = b.pos(e), i = rd().spots.findIndex(s => Math.hypot(s.x-x,s.y-y)<s.r+14); if(i<0) return; on[i] = !on[i]; b.draw(c => paint(c)); };
     load(0); window.__sim = { get s(){ return { kind:'tap', r, n:rounds.length, st, spots:rd().spots.map((s,i) => [s.x,s.y,!!s.ok,on[i]]) }; } };
     return () => b.stop();

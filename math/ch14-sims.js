@@ -19,7 +19,7 @@
       [[x+m/2,y+64,COL.B],[x+m+(w-m)/2,y+64,COL.Y],[500,y-52,COL.R]].forEach(([X,Y,q],i) => { const v = val(i); c.text(at===4&&v==='?'?String(o.x):String(v===''?(i===hot?'…':''):v),X,Y,{ size:54, c:q }); }); c.text(o.n[0],x+m/2,y+136,{ size:36, c:COL.B }); c.text(o.n[1],x+m+(w-m)/2,y+136,{ size:36, c:COL.Y });
       if(at>=3) line(c,o.c+' = '+(at===4?o.x:'?'),572,1,at===4?COL.Y:COL.W,64); });
     function start(){ k = (k+1)%4; o = TALE[k](...until(() => [R(12,58),R(6,38)], v => v[0]>v[1] && v[0]+v[1]<=100)); at = 0; ask(); }
-    function ask(){ draw(); if(at<3){ const i = ORD[at]; g.tell(i===2?'จำนวนทั้งหมดคือเท่าไร ถ้าโจทย์ยังไม่บอกให้เลือก ?':nm(i)+' คือเท่าไร ถ้าโจทย์ยังไม่บอกให้เลือก ?'); } else if(at===3) g.tell('แผนภาพครบแล้ว '+o.c+' ได้เท่าไร');
+    function ask(){ draw(); if(at<3){ const i = ORD[at]; g.tell((i===2?'จำนวนทั้งหมด':nm(i))+' คือเท่าไร', 'อ่านเรื่องบนกระดาน แล้วกดปุ่มจำนวน ถ้าเรื่องยังไม่บอก ให้กด ?', i===2?'จำนวนทั้งหมด':nm(i)); } else if(at===3) g.tell(o.c+' ได้เท่าไร', 'แผนภาพครบแล้ว คิดแล้วกดปุ่มคำตอบ', 'เท่าไร');
       const list = at<3 ? L.shuffle(o.v.slice()) : L.shuffle([...new Set([o.x,o.x+10,o.x>10?o.x-10:o.x+1])]);
       g.acts.replaceChildren(...list.map(v => { const e = L.button(String(v),'num',() => { if(at>3) return; const want = at<3?o.v[ORD[at]]:o.x; if(v!==want){ bad++; e.classList.add('wrong'); g.tell(at===3?'ลองคิด '+o.c+' อีกครั้ง':ORD[at]===2?'ทั้งหมดคือส่วนที่รวมทุกอย่างไว้ อ่านเรื่องอีกครั้ง':'อ่านเรื่องอีกครั้ง ดูว่า '+nm(ORD[at])+' โจทย์บอกไว้ไหม'); return; } at++; if(at===4){ draw(); g.tell('ถูกแล้ว '+o.c+' = '+o.x); L.done('bar','วางแผนภาพแถบ'); g.acts.replaceChildren(L.button('เรื่องใหม่','main',start)); } else ask(); }); return e; })); }
     start(); window.__sim = { get s(){ return { at, want:at<3?o.v[ORD[at]]:o.x, bad }; } }; return b.stop;
@@ -33,9 +33,9 @@
       KIT.who(c,n1,75,268); KIT.who(c,n2,75,368); c.text(n1,X-20,322,{ size:44, align:'right', c:COL.B }); c.rect(X,270,W,76,{ c:COL.B, w:6, f:tone(COL.B,1.35) }); c.text(String(v1),X+W/2,326,{ size:52, c:COL.B }); c.text(n2,X-20,422,{ size:44, align:'right', c:COL.Y }); c.rect(X,370,m,76,{ c:COL.Y, w:6, f:tone(COL.Y,1.35) }); c.text(String(v2),X+m/2,426,{ size:52, c:COL.Y }); c.line(X+m+8,408,X+W-6,408,{ c:COL.R, w:6 }); c.text(String(d),X+m+(W-m)/2,462,{ size:48, c:COL.R });
       line(c,a+' '+(st==='op'?'…':op)+' '+d+' = '+(st==='end'?ans:'?'),560,1,st==='end'?COL.Y:COL.W,76); });
     const btn = (list, want, no, ok) => g.acts.replaceChildren(...list.map(v => { const e = L.button(v,typeof v==='number'?'num':'',() => { if(v!==want){ e.classList.add('wrong'); g.tell(no); } else ok(); }); return e; }));
-    function start(){ [p,q] = some(NAMES,2); more = round++%2===1; op = more?'−':'+'; [a,d] = until(() => [R(18,70),R(5,28)], v => v[0]-v[1]>6 && v[0]+v[1]<=100); ans = more?a-d:a+d; st = 'who'; draw(); g.tell('ใครมีสติกเกอร์มากกว่ากัน'); btn([p,q],more?p:q,'อ่านใหม่ช้า ๆ '+p+'มี'+(more?'มากกว่า':'น้อยกว่า')+q,second); }
-    function second(){ st = 'op'; draw(); g.tell((more?p:q)+'มีมากกว่า แถบจึงยาวกว่า หาจำนวนของ'+q+'ต้องบวกหรือลบ'); btn(['บวก','ลบ'],more?'ลบ':'บวก',q+'ต้องมี'+(more?'น้อยกว่า ':'มากกว่า ')+a+' ดูที่แถบอีกครั้ง',third); }
-    function third(){ st = 'num'; draw(); g.tell(a+' '+op+' '+d+' ได้เท่าไร'); btn(L.shuffle([ans,more?a+d:a-d,ans+1]),ans,q+'ต้องมี'+(more?'น้อยกว่า ':'มากกว่า ')+a,() => { st = 'end'; draw(); g.tell(q+'มี '+ans+' ดวง ตรวจแล้ว'+q+'มี'+(more?'น้อยกว่า':'มากกว่า')+p+' '+d+' ดวงจริง'); if(round>=2) L.done('who','ใครมากกว่า'); g.acts.replaceChildren(L.button('เรื่องใหม่','main',start)); }); }
+    function start(){ [p,q] = some(NAMES,2); more = round++%2===1; op = more?'−':'+'; [a,d] = until(() => [R(18,70),R(5,28)], v => v[0]-v[1]>6 && v[0]+v[1]<=100); ans = more?a-d:a+d; st = 'who'; draw(); g.tell('ใครมีสติกเกอร์มากกว่ากัน', 'อ่านเรื่องบนกระดาน แล้วกดปุ่มชื่อ', 'มากกว่ากัน'); btn([p,q],more?p:q,'อ่านใหม่ช้า ๆ '+p+'มี'+(more?'มากกว่า':'น้อยกว่า')+q,second); }
+    function second(){ st = 'op'; draw(); g.tell('หาจำนวนของ'+q+' ต้องบวกหรือลบ', (more?p:q)+'มีมากกว่า แถบจึงยาวกว่า ดูแถบแล้วกดปุ่ม', 'บวกหรือลบ'); btn(['บวก','ลบ'],more?'ลบ':'บวก',q+'ต้องมี'+(more?'น้อยกว่า ':'มากกว่า ')+a+' ดูที่แถบอีกครั้ง',third); }
+    function third(){ st = 'num'; draw(); g.tell(a+' '+op+' '+d+' ได้เท่าไร', 'กดปุ่มตัวเลขที่เป็นคำตอบ', 'เท่าไร'); btn(L.shuffle([ans,more?a+d:a-d,ans+1]),ans,q+'ต้องมี'+(more?'น้อยกว่า ':'มากกว่า ')+a,() => { st = 'end'; draw(); g.tell('ถูกแล้ว '+q+'มี '+ans+' ดวง ตรวจแล้ว'+q+'มี'+(more?'น้อยกว่า':'มากกว่า')+p+' '+d+' ดวงจริง'); if(round>=2) L.done('who','ใครมากกว่า'); g.acts.replaceChildren(L.button('เรื่องใหม่','main',start)); }); }
     start(); window.__sim = { get s(){ return { st, want:st==='who'?(more?p:q):st==='op'?(more?'ลบ':'บวก'):ans, round }; } }; return b.stop;
   }
 
@@ -45,7 +45,7 @@
     const MK = [(a,d) => ({ l:['มีนก '+(a+d)+' ตัว บินไปบางส่วน','เหลือ '+a+' ตัว','บินไปกี่ตัว'], e:[a+d,'−',null], r:a, x:d, f:v => a+d-v }), (a,d) => ({ l:['มีแสตมป์อยู่จำนวนหนึ่ง','ให้เพื่อนไป '+d+' ดวง เหลือ '+a+' ดวง','เดิมมีกี่ดวง'], e:[null,'−',d], r:a, x:a+d, f:v => v-d }), (a,d) => ({ l:['มีเงิน '+a+' บาท','ของเล่นราคา '+(a+d)+' บาท','ต้องเก็บอีกกี่บาท'], e:[a,'+',null], r:a+d, x:d, f:v => a+v })];
     const draw = () => b.draw(c => { lines(c,o.l); const xs = [250,390,530], y = 370; o.e.forEach((v,i) => { if(v===null){ c.rect(xs[i]-65,y-75,130,100,{ c:won?COL.Y:COL.O, w:6 }); c.text(String(x),xs[i],y,{ size:72, c:won?COL.Y:COL.O }); } else c.text(String(v),xs[i],y,{ size:80 }); }); c.text('=',650,y,{ size:80 }); c.text(String(o.r),760,y,{ size:80 });
       const v = o.f(x); line(c,won?'เป็นจริงแล้ว':v<0?'ตัวตั้งน้อยเกินไป':'ตอนนี้ได้ '+v+' ต้องได้ '+o.r,510,1,won?COL.Y:COL.B,60); });
-    function start(){ k = (k+1)%3; o = MK[k](...until(() => [R(12,58),R(8,36)], v => v[0]!==v[1] && v[0]+v[1]<=95)); x = Math.max(5,Math.min(95,o.x+pick([-1,1])*(10*R(1,2)+R(1,4)))); won = false; g.tell('แตะปุ่มเพื่อเพิ่มหรือลดจำนวนในกล่อง จนได้ตรงกัน'); g.acts.replaceChildren(...[-10,-1,1,10].map(d => { const e = L.button((d<0?'− ':'+ ')+Math.abs(d),'num',() => go(d)); e.dataset.d = d; return e; })); draw(); }
+    function start(){ k = (k+1)%3; o = MK[k](...until(() => [R(12,58),R(8,36)], v => v[0]!==v[1] && v[0]+v[1]<=95)); x = Math.max(5,Math.min(95,o.x+pick([-1,1])*(10*R(1,2)+R(1,4)))); won = false; g.tell('ในกล่องต้องเป็นจำนวนใด', 'กดปุ่ม + และ − เปลี่ยนจำนวนในกล่อง จนได้ตรงตามเรื่อง', 'จำนวนใด'); g.acts.replaceChildren(...[-10,-1,1,10].map(d => { const e = L.button((d<0?'− ':'+ ')+Math.abs(d),'num',() => go(d)); e.dataset.d = d; return e; })); draw(); }
     function go(d){ if(won) return; const n = x+d; if(n<0 || n>100){ g.tell('จำนวนในกล่องอยู่ระหว่าง 0 ถึง 100'); return; } x = n; if(x===o.x){ won = true; g.tell('ถูกแล้ว ในกล่องคือ '+x+' แทนกลับแล้วได้ '+o.r+' ตรงตามโจทย์'); L.done('try','แทนค่าแล้วตรวจ'); g.acts.replaceChildren(L.button('เรื่องใหม่','main',start)); } else g.tell(o.f(x)===o.r?'':'แทน '+x+(o.f(x)<0?' แล้วลบไม่ได้':' ได้ '+o.f(x)+(o.f(x)>o.r?' มากไป':' น้อยไป'))); draw(); }
     start(); window.__sim = { get s(){ return { x, want:o.x, won }; } }; return b.stop;
   }
@@ -90,6 +90,14 @@
       ['ของเดิมคือส่วนรวม 24 + 18 = 42 ดวง',1300,(c,p) => { bars(c,18,24,42,.43,190,1,'ให้ไป','เหลือ'); E(c,'24 + 18 = 42',p); }],
       ['มีปลาอยู่จำนวนหนึ่ง ซื้อเพิ่ม 9 ตัว รวมเป็น 31 ตัว เดิมมี 31 − 9 = 22 ตัว',2000,(c,p) => { bars(c,'?',9,31,.68,190,clamp(p*1.4),'เดิม','เพิ่ม'); line(c,'31 − 9 = 22',520,sub(p,2,3),COL.Y,92); }],
       tell('ตรวจความสมเหตุสมผล ให้ไปแล้วเหลือ 24 ดวง ของเดิมต้องมากกว่า 24 และแทนกลับได้จริง',['ของเดิมต้องมากกว่า 24','42 มากกว่า 24 ใช้ได้','42 − 18 = 24 เป็นจริง'],[COL.O,COL.B,COL.Y])]),
+    mk('14.10','การสร้างโจทย์ปัญหาจากภาพ','ดูภาพว่ามีอะไรบ้าง อย่างละเท่าไร แล้วเลือกคำถาม ถ้าถามทั้งหมดให้บวก ถ้าถามว่าต่างกันเท่าไรให้ลบ',[
+      tell('ดูภาพ มีลูกบอล 32 ลูก ลูกโป่ง 15 ลูก นี่คือสิ่งที่โจทย์บอก',['ลูกบอล 32 ลูก','ลูกโป่ง 15 ลูก'],[COL.O,COL.B],[['ball',350,95],['balloon',650,110]]),
+      ...pair('ถามว่า มีทั้งหมดกี่ลูก ได้โจทย์การบวก','โจทย์ข้อนี้ตอบ 32 + 15 = 47 ลูก',(c,v,p) => bars(c,32,15,v,.66,190,p,'ลูกบอล','ลูกโป่ง'),'32 + 15',47),
+      ...pair('ภาพเดิม เปลี่ยนคำถามเป็น ลูกบอลมากกว่าลูกโป่งกี่ลูก ได้โจทย์การลบ','โจทย์ข้อนี้ตอบ 32 − 15 = 17 ลูก',(c,v,p) => cbars(c,'ลูกบอล',32,'ลูกโป่ง',15,v,.5,110,p),'32 − 15',17)]),
+    mk('14.11','การสร้างโจทย์ปัญหาจากประโยคสัญลักษณ์','ดูเครื่องหมายก่อน บวกคือรวมกันหรือเพิ่มขึ้น ลบคือเอาออกหรือหาส่วนต่าง แล้วแต่งเรื่องให้ใช้จำนวนครบ',[
+      tell('มีประโยค 45 + 20 = □ เครื่องหมายบวก ต้องแต่งเรื่องที่รวมกันหรือเพิ่มขึ้น',['45 + 20 = □','มีเงิน 45 บาท','แม่ให้อีก 20 บาท','มีเงินทั้งหมดกี่บาท'],[COL.Y,COL.W,COL.W,COL.O]),
+      tell('มีประโยค 45 − 20 = □ เครื่องหมายลบ ต้องแต่งเรื่องที่เอาออกหรือหาส่วนต่าง',['45 − 20 = □','มีเงิน 45 บาท','ซื้อขนม 20 บาท','เหลือเงินกี่บาท'],[COL.Y,COL.W,COL.W,COL.O]),
+      tell('ตรวจโจทย์ที่แต่ง จำนวนตรงไหม เรื่องตรงกับเครื่องหมายไหม มีคำถามแล้วหรือยัง',['จำนวนตรงกัน','เรื่องตรงกับเครื่องหมาย','มีคำถาม'],[COL.B,COL.B,COL.B])]),
   ];
 
   addEventListener('DOMContentLoaded', () => LESSON.start({

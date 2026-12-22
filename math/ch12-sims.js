@@ -20,7 +20,7 @@
       clearTimeout(timer); const carry = round++%3!==2;                      /* ทุกข้อที่สามไม่ต้องมัด ให้คิดเองว่าครบสิบไหม */
       [a,n] = until(() => [R(12,48), R(3,39)], ([x,y]) => O(x)>0 && O(y)>0 && (carry ? O(x)+O(y)>=11 : O(x)+O(y)<10));
       tens = T(a)+T(n); inbox = 0; state = 'pick'; loose = [...Array(O(a)+O(n))].map((_,i) => ({ c:i<O(a)?COL.B:COL.W })); lay();
-      g.tell(a+' + '+n+' ไม้เดี่ยวรวมกันแล้ว ครบ 10 แท่งไหม แตะไม้ใส่กล่องได้เลย');
+      g.tell(a+' + '+n+' ไม้เดี่ยวรวมกันครบ 10 แท่งไหม', 'แตะไม้เดี่ยวทีละแท่งใส่กล่อง ถ้าไม่ครบ กดปุ่ม ไม่ครบสิบ', 'ครบ 10 แท่งไหม');
       g.acts.replaceChildren(L.button('ไม่ครบสิบ มัดไม่ได้','',nope), L.button('โจทย์ใหม่','',start)); draw();
     }
     function nope(){
@@ -34,7 +34,7 @@
       timer = setTimeout(() => { lay(); ask(); }, 900);
     }
     function ask(){
-      state = 'ask'; draw(); const s = a+n, u = O(s); g.tell('ตอนนี้มี '+tens+' มัด กับ '+u+' แท่ง '+a+' + '+n+' เท่ากับเท่าไร');
+      state = 'ask'; draw(); const s = a+n, u = O(s); g.tell(a+' + '+n+' เท่ากับเท่าไร', 'มี '+tens+' มัด กับ '+u+' แท่ง กดปุ่มตัวเลขที่เป็นคำตอบ', 'เท่าไร');
       g.acts.replaceChildren(...L.shuffle([s, s-10, s+10]).map(v => { const e = L.button(v,'num',() => {
         if(state!=='ask') return;
         if(v===s){ state = 'sum'; e.classList.add('right'); draw(); g.tell('ถูกแล้ว '+tens+' สิบ กับ '+u+' หน่วย คือ '+s); L.done('join','รวมไม้มัดสิบ'); g.acts.append(L.button('โจทย์ใหม่','main',start)); }
@@ -59,7 +59,7 @@
     const draw = () => b.draw(c => { grid(c, k => k===at?COL.Y:trail.includes(k)?COL.B:COL.W); const [x,y] = mid(at); c.ellipse(x,y,26,26,{ c:COL.Y, w:6, j:.8 });
       if(wide){ c.text(a+' + '+n, 795, 110, { size:84 }); [['+ 10',t,T(n)],['+ 1',o,O(n)]].forEach((r,i) => { c.text(r[0], 735, 240+i*95, { size:46, c:COL.O, align:'right' }); c.text(r[1]+' / '+r[2]+' ครั้ง', 765, 240+i*95, { size:42, align:'left', c:r[1]===r[2]?COL.Y:COL.W }); });
         c.text(won?'= '+at:'ถึง '+at, 795, 480, { size:92, c:won?COL.Y:COL.W }); } });
-    function start(){ [a,n] = until(() => [R(12,69), R(11,49)], ([x,y]) => x+y<=100 && T(y)+O(y)<=9 && O(y)>0); at = a; t = o = 0; won = false; trail = [a]; again.className = ''; g.tell(a+' + '+n+' เริ่มที่ '+a+' ต้องกด + 10 และ + 1 อย่างละกี่ครั้ง'); draw(); }
+    function start(){ [a,n] = until(() => [R(12,69), R(11,49)], ([x,y]) => x+y<=100 && T(y)+O(y)<=9 && O(y)>0); at = a; t = o = 0; won = false; trail = [a]; again.className = ''; g.tell(a+' + '+n+' เท่ากับเท่าไร', 'เริ่มที่ '+a+' กดปุ่ม + 10 และ + 1 จนบวกครบ '+n, 'เท่าไร'); draw(); }
     function go(d){
       if(won) return; const k = d===10 ? T(n)-t : O(n)-o;
       if(k<=0){ g.tell(d===10 ? 'บวกสิบครบแล้ว '+n+' มี '+T(n)+' สิบ' : 'บวกหนึ่งครบแล้ว '+n+' มี '+O(n)+' หน่วย'); return; }
@@ -96,7 +96,7 @@
       if(at==='ones') row([['หลักหน่วย',COL.B],[O(a)+' + '+O(n)+' = ?',COL.W]], 230); else if(at==='carry') row([[O(a)+' + '+O(n)+' = '+u,COL.W],['1 สิบ กับ '+u%10+' หน่วย',COL.Y],['ทด 1 สิบไปไหน',COL.O]], 230);
       else if(at==='tens') row([['หลักสิบ',COL.Y],[[need.includes('carry')?1:0,T(a),T(n)].filter(Boolean).join(' + ')+' = ?',COL.W]], 230); else c.text('= '+(a+n), 760, 330, { size:110, c:COL.Y }); });
     const say = () => { const at = need[step], u = O(a)+O(n);
-      g.tell(at==='ones' ? 'บวกหลักหน่วยก่อน '+O(a)+' + '+O(n)+' แล้วแตะเลขที่ต้องเขียนในหลักหน่วย' : at==='carry' ? u+' คือ 1 สิบ กับ '+u%10+' หน่วย ต้องทดเท่าไรไปหลักสิบ' : at==='tens' ? 'บวกหลักสิบ'+(need.includes('carry')?' อย่าลืมรวมตัวทด 1':'')+' แล้วแตะเลขที่ได้' : 'เสร็จแล้ว '+a+' + '+n+' = '+(a+n)); };
+      at==='ones' ? g.tell('หลักหน่วย '+O(a)+' + '+O(n)+' ต้องเขียนเลขใด', 'กดปุ่มตัวเลขที่ต้องเขียนในหลักหน่วย', 'หลักหน่วย') : at==='carry' ? g.tell('ต้องทดเท่าไรไปหลักสิบ', u+' คือ 1 สิบ กับ '+u%10+' หน่วย กดปุ่มตัวเลขที่ต้องทด', 'ทดเท่าไร') : at==='tens' ? g.tell('หลักสิบ รวมแล้วต้องเขียนเลขใด', (need.includes('carry')?'อย่าลืมรวมตัวทด 1 แล้ว':'บวกหลักสิบ แล้ว')+'กดปุ่มตัวเลขที่ได้', 'หลักสิบ') : g.tell('เสร็จแล้ว '+a+' + '+n+' = '+(a+n)); };
     function start(){ [a,n] = until(() => [R(12,79), R(3,79)], ([x,y]) => x+y<100 && O(y)>0 && O(x)>0 && (Math.random()<.35 || O(x)+O(y)>=10)); need = O(a)+O(n)>9 ? ['ones','carry','tens'] : ['ones','tens']; step = bad = 0; pad.style.display = ''; again.className = ''; say(); draw(); }
     function tap(d,e){
       const at = need[step], u = O(a)+O(n), want = at==='ones' ? u%10 : at==='carry' ? 1 : T(a+n); if(!at) return;

@@ -15,10 +15,10 @@
   function time(box, L){
     const g = L.stage(box,'เลื่อนเวลาดูท้องฟ้า', true), b = CHALK.board(g.cv); let i = 1, at = 0;
     const paint = () => b.draw(c => { const h = HR[i][0]; hill(c, h<18&&h>6?'day':h<=18?'dusk':'night', () => { if(h<=18) sunAt(c,h); else stars(c); }); const k = h>18?NB:LB; T(c,HR[i][1],500,560,60,k); T(c,h<18?'กลางวัน':h===18?'ใกล้ค่ำ':'กลางคืน',850,560,44,CHALK.PAPER?k:COL.W); });
-    const go = d => { i = Math.max(0,Math.min(HR.length-1,i+d)); g.tell(TASK[at][0]); paint(); };
+    const go = d => { i = Math.max(0,Math.min(HR.length-1,i+d)); g.tell('ตอนนี้ '+HR[i][1]+' ถ้าใช่ ให้กด เวลานี้แหละ'); paint(); };
     const btn = () => g.acts.replaceChildren(L.button('‹ ย้อนเวลา','pick',() => go(-1)),L.button('ไปข้างหน้า ›','pick',() => go(1)),L.button('เวลานี้แหละ','main',check));
-    const check = () => { const t = TASK[at]; if(!t[1].includes(i)){ g.tell('ตอน '+HR[i][1]+' ยังไม่ใช่ '+t[0]); return; } at++; const last = at===TASK.length; if(last) L.done('time','เลื่อนเวลาดูท้องฟ้า'); g.tell('ถูกแล้ว '+t[2]); g.acts.replaceChildren(L.button(last?'เล่นใหม่':'ต่อไป ›','main',() => { if(last) at = 0; load(); })); };
-    const load = () => { g.tell(TASK[at][0]); btn(); paint(); };
+    const check = () => { const t = TASK[at]; if(!t[1].includes(i)){ g.tell('ตอน '+HR[i][1]+' ยังไม่ใช่ ลองเลื่อนเวลาอีก'); return; } at++; const last = at===TASK.length; if(last) L.done('time','เลื่อนเวลาดูท้องฟ้า'); g.tell('ถูกแล้ว '+t[2]); g.acts.replaceChildren(L.button(last?'เล่นใหม่':'ต่อไป ›','main',() => { if(last) at = 0; load(); })); };
+    const load = () => { g.tell(TASK[at][0], 'กดปุ่ม ย้อนเวลา หรือ ไปข้างหน้า ได้เวลาที่ต้องการแล้วกด เวลานี้แหละ'); btn(); paint(); };
     load(); window.__sim = { get s(){ return { kind:'time', at, n:TASK.length, i, want:at<TASK.length?TASK[at][1][0]:0 }; } };
     return () => b.stop();
   }

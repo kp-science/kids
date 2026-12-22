@@ -19,7 +19,7 @@
       if(bad!=null) cross(c, X+W*(bad%3+.5), Y+H*(Math.floor(bad/3)+.5), 34);
       if(at<list.length){ c.text('ต้องวาง', 832, 150, { size:40 }); thing(c, want().k, 832, 265, 66); c.text(THING[want().k], 832, 400, { size:44, c:COL.Y }); c.text((at+1)+' / '+list.length, 832, 480, { size:36, c:COL.O }); }
       else { c.text('ครบแล้ว', 832, 300, { size:58, c:COL.Y }); } });
-    const say = () => g.tell(at<list.length ? 'วาง'+THING[want().k]+'ที่ '+where(want())+' ชั้นที่ 1 อยู่ล่างสุด' : 'วางครบทุกชิ้น ลองเล่าให้ฟังว่าแต่ละชิ้นอยู่ตรงไหน');
+    const say = () => at<list.length ? g.tell('วาง'+THING[want().k]+'ที่ '+where(want()), 'แตะช่องในชั้นวาง ชั้นที่ 1 อยู่ล่างสุด', where(want())) : g.tell('วางครบทุกชิ้น ลองเล่าให้ฟังว่าแต่ละชิ้นอยู่ตรงไหน');
     function start(){ const cells = some([0,1,2,3,4,5,6,7,8],4); list = some(KEYS,4).map((k,i) => ({ k, cell:cells[i] })); at = 0; put = []; bad = null; again.className = ''; say(); draw(); }
     g.cv.onpointerdown = e => { if(at>=list.length) return; const [x,y] = b.pos(e), q = Math.floor((x-X)/W), r = Math.floor((y-Y)/H); if(q<0||q>2||r<0||r>2) return; const cell = r*3+q, w = want().cell;
       if(put.some(v => v.cell===cell)){ g.tell('ช่องนี้มีของแล้ว ลองดูช่องอื่น'); return; }
@@ -35,12 +35,12 @@
     const paint = c => { c.line(900,20,900,585,{ c:COL.R, w:8 }); c.text('เส้นชัย', 950, 60, { size:25, c:COL.R });
       for(let i=0;i<4;i++){ c.line(40,150+i*142,880,150+i*142,{ w:3, a:.5 }); kid(c, X(i), 148+i*142, 128, KC[i], 1, '', { pose:state==='ready'?'':state==='end'&&order()[0]===i?'yay':'run' }); const k = order().indexOf(i); if(state==='ask' && k<next || state==='end') c.text('ที่ '+(k+1), X(i)-105>60?X(i)-95:X(i)+105, 105+i*142, { size:48, c:KC[i] }); } };
     const draw = () => b.draw(paint);
-    function start(){ sp = some([.52,.66,.8,.94],4); prog = 0; state = 'ready'; next = 0; g.tell('ใครจะเข้าใกล้เส้นชัยมากที่สุด กดเริ่มวิ่งได้เลย'); g.acts.replaceChildren(L.button('เริ่มวิ่ง','main',run)); draw(); }
-    function run(){ state = 'run'; g.acts.replaceChildren(); g.tell('วิ่งแล้ว ดูให้ดีว่าใครอยู่ใกล้เส้นชัยที่สุด'); b.play(1700, (c,t) => { prog = clamp(t); paint(c); }, () => { prog = 1; state = 'ask'; g.tell('หมดเวลา แตะคนที่ได้อันดับที่ 1'); g.acts.replaceChildren(L.button('แข่งใหม่','',start)); draw(); }); }
+    function start(){ sp = some([.52,.66,.8,.94],4); prog = 0; state = 'ready'; next = 0; g.tell('ใครวิ่งได้อันดับที่ 1', 'กดปุ่ม เริ่มวิ่ง แล้วดูว่าใครอยู่ใกล้เส้นชัยที่สุด', 'อันดับที่ 1'); g.acts.replaceChildren(L.button('เริ่มวิ่ง','main',run)); draw(); }
+    function run(){ state = 'run'; g.acts.replaceChildren(); g.tell('วิ่งแล้ว ดูให้ดีว่าใครอยู่ใกล้เส้นชัยที่สุด'); b.play(1700, (c,t) => { prog = clamp(t); paint(c); }, () => { prog = 1; state = 'ask'; g.tell('ใครได้อันดับที่ 1', 'แตะคนที่อยู่ใกล้เส้นชัยที่สุด', 'อันดับที่ 1'); g.acts.replaceChildren(L.button('แข่งใหม่','',start)); draw(); }); }
     g.cv.onpointerdown = e => { if(state!=='ask') return; const y = b.pos(e)[1], i = Math.min(3,Math.max(0,Math.floor((y-14)/142))), k = order().indexOf(i);
       if(k<next){ g.tell(CN[i]+'ได้ที่ '+(k+1)+' ไปแล้ว'); return; }
       if(k!==next){ g.tell('มีคนที่อยู่ใกล้เส้นชัยกว่า'+CN[i]+' ลองดูอีกครั้ง'); return; }
-      next++; if(next===4){ state = 'end'; g.tell('ครบแล้ว '+order().map((v,j) => 'ที่ '+(j+1)+' '+CN[v]).join(' · ')); L.done('race','แข่งวิ่ง'); g.acts.replaceChildren(L.button('แข่งใหม่','main',start)); } else g.tell('ถูกแล้ว '+CN[i]+'ได้ที่ '+next+' ต่อไปแตะคนที่ได้อันดับที่ '+(next+1)); draw(); };
+      next++; if(next===4){ state = 'end'; g.tell('ครบแล้ว '+order().map((v,j) => 'ที่ '+(j+1)+' '+CN[v]).join(' · ')); L.done('race','แข่งวิ่ง'); g.acts.replaceChildren(L.button('แข่งใหม่','main',start)); } else { g.tell('ใครได้อันดับที่ '+(next+1), 'แตะที่ตัวคน', 'อันดับที่ '+(next+1)); g.tell('ถูกแล้ว '+CN[i]+'ได้ที่ '+next+' แตะคนต่อไปได้เลย'); } draw(); };
     start(); window.__sim = { get s(){ return { state, next, order:order() }; } }; return b.stop;
   }
 
@@ -50,7 +50,7 @@
     const COLS = [COL.Y,COL.B,COL.O,COL.R,COL.W], LB = ['ก','ข','ค','ง','จ'], X = k => left ? 250+k*160 : 750-k*160;       /* k = ลำดับจากหัวแถว เริ่ม 0 */
     const draw = hit => b.draw(c => { c.line(30,470,970,470,{ w:4, a:.7 }); const hx = left?95:905; c.text('หัวแถว', hx, 215, { size:40, c:COL.O }); c.arrow(hx,235,hx,300,{ c:COL.O, w:6 }); thing(c,'ball',hx,410,44);
       q.forEach((v,k) => { kid(c, X(k), 462, 235, COLS[v], 1, LB[v], { flip:left }); if(hit!=null && k<=hit) c.text(String(k+1), X(k), 545, { size:56, c:k===hit?COL.Y:COL.W }); }); c.text('ได้แล้ว '+won+' / 5', 500, 70, { size:42, c:COL.B }); });
-    const ask = () => { n = R(1,5); g.tell('แตะคนที่ '+n+' นับจากหัวแถว'); draw(); };
+    const ask = () => { n = R(1,5); g.tell('คนที่ '+n+' นับจากหัวแถว คือใคร', 'แตะที่ตัวคน เริ่มนับ 1 ที่หัวแถว', 'คนที่ '+n); draw(); };
     function start(){ clearTimeout(timer); q = some([0,1,2,3,4],5); left = Math.random()<.5; won = 0; again.className = ''; timer = 0; ask(); }
     g.cv.onpointerdown = e => { if(won>=5 || timer) return; const x = b.pos(e)[0], k = [0,1,2,3,4].sort((p,r) => Math.abs(X(p)-x)-Math.abs(X(r)-x))[0]; if(Math.abs(X(k)-x)>80) return;
       if(k!==n-1){ draw(k); g.tell(k===5-n ? 'คนนี้คือคนที่ '+n+' ถ้านับจากท้ายแถว ต้องเริ่มที่หัวแถว' : 'คนนี้คือคนที่ '+(k+1)+' ลองนับใหม่จากหัวแถว'); return; }

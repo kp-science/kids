@@ -8,12 +8,12 @@
   /* แว่นขยาย: แตะหินเพื่อส่อง แล้วตอบว่าก้อนใดมีเนื้อหินแบบที่ถาม */
   function lens(box, L){
     const g = L.stage(box,'แว่นขยายส่องหิน แตะหินเพื่อส่องดู', true), b = CHALK.board(g.cv); let won = 0, l, want, see, seen;
-    const X = i => 180+i*320, ask = () => 'หินก้อนใดเนื้อ'+want+' แตะหินเพื่อส่องดูก่อน';
+    const X = i => 180+i*320, ask = () => 'หินก้อนใดเนื้อ'+want;
     const paint = () => b.draw(c => { l.forEach((r,i) => { c.pic(r.k,X(i),430,118); T(c,String(i+1),X(i),575,48,seen[i]?COL.Y:COL.W); });
       if(see==null){ D(c,'lens',500,170,120); return; } const x = [230,500,770][see]; c.peek(l[see].k,x,170,150,118,3.2); c.ellipse(x,170,152,152,{ c:'#6D7F8C', w:14 }); });
-    const next = () => { const t = some(TX,3); want = pick(t); l = mix(t.map(real)); see = null; seen = [0,0,0]; g.tell(ask()); g.acts.replaceChildren(...[0,1,2].map(i => L.button('ก้อน '+(i+1),'pick',() => ans(i)))); paint(); };
+    const next = () => { const t = some(TX,3); want = pick(t); l = mix(t.map(real)); see = null; seen = [0,0,0]; g.tell(ask(), 'แตะหินทีละก้อนเพื่อส่องดู แล้วกดปุ่มตอบด้านล่าง', 'เนื้อ'+want); g.acts.replaceChildren(...[0,1,2].map(i => L.button('ตอบ ก้อน '+(i+1),'pick',() => ans(i)))); paint(); };
     const ans = i => { if(!seen[i]){ g.tell('แตะก้อน '+(i+1)+' เพื่อส่องดูก่อนตอบ'); return; } if(l[i].t!==want){ g.tell('ก้อนนี้เนื้อ'+l[i].t+' ลองส่องก้อนอื่น'); return; } won++; see = i; paint(); const last = won===3; if(last) L.done('lens','แว่นขยายส่องหิน'); g.tell('ถูกแล้ว ก้อน '+(i+1)+' เนื้อ'+want+(last?' ส่องครบ 3 รอบแล้ว':'')); g.acts.replaceChildren(L.button(last?'เล่นใหม่':'ต่อไป ›','main',() => { if(last) won = 0; next(); })); };
-    g.cv.onpointerdown = e => { const [x,y] = b.pos(e); if(y<330 || g.acts.children.length<3) return; see = Math.max(0,Math.min(2,Math.round((x-180)/320))); seen[see] = 1; g.tell('ก้อน '+(see+1)+' เนื้อ'+l[see].t+' ถ้าใช่ก้อนที่เนื้อ'+want+' ให้กดตอบ'); paint(); };
+    g.cv.onpointerdown = e => { const [x,y] = b.pos(e); if(y<330 || g.acts.children.length<3) return; see = Math.max(0,Math.min(2,Math.round((x-180)/320))); seen[see] = 1; g.tell('ก้อน '+(see+1)+' เนื้อ'+l[see].t+' ถ้าใช่ก้อนที่ถาม ให้กดปุ่มตอบ'); paint(); };
     next(); window.__sim = { get s(){ return { kind:'lens', won, want:l.findIndex(r => r.t===want), X:[0,1,2].map(X) }; } };
     return () => b.stop();
   }
@@ -22,10 +22,10 @@
     const g = L.stage(box,'จับคู่หินกับคำบรรยาย', true), b = CHALK.board(g.cv); let at, l, order, got, hit = null; const P = i => [175+(i%3)*325, i<3?190:475];
     const nm = r => 'สี'+r.n+' เนื้อ'+r.t;
     const paint = () => b.draw(c => l.forEach((r,i) => { const [x,y] = P(i); c.pic(r.k,x,y,118); if(got[i]) c.rect(x-150,y-128,300,250,{ c:COL.Y, w:7 }); else if(hit===i) c.rect(x-150,y-128,300,250,{ c:COL.R, w:7 }); }));
-    const say = () => g.tell('หาหิน '+nm(l[order[at]]));
+    const say = () => g.tell('หินก้อนใด '+nm(l[order[at]]), 'แตะหินที่ตรงกับคำบรรยาย', nm(l[order[at]]));
     const load = () => { at = 0; hit = null; got = []; l = some(REAL,6); order = mix([0,1,2,3,4,5]).slice(0,4); g.acts.replaceChildren(L.button('หินชุดใหม่','',load)); say(); paint(); };
     g.cv.onpointerdown = e => { if(at>=4) return; const [x,y] = b.pos(e), i = l.findIndex((_,i) => Math.abs(P(i)[0]-x)<160 && Math.abs(P(i)[1]-y)<140); if(i<0 || got[i]) return; const w = l[order[at]], r = l[i];
-      if(i!==order[at]){ hit = i; paint(); g.tell((r.n!==w.n?'สียังไม่ตรง':'เนื้อหินยังไม่ตรง')+' หาหิน '+nm(w)); return; }
+      if(i!==order[at]){ hit = i; paint(); g.tell((r.n!==w.n?'สียังไม่ตรง':'เนื้อหินยังไม่ตรง')+' ลองดูก้อนอื่น'); return; }
       got[i] = 1; hit = null; at++; paint(); if(at===4){ L.done('match','จับคู่หินกับคำบรรยาย'); g.tell('จับคู่ได้ครบ 4 ก้อนแล้ว'); } else say(); };
     load(); window.__sim = { get s(){ return { kind:'match', at, n:4, p:at<4?P(order[at]):[0,0], q:P((order[Math.min(at,3)]+1)%6) }; } };
     return () => b.stop();
