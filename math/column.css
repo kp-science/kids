@@ -1,0 +1,32 @@
+/* รูปของบทบวก (ใช้ต่อกับ common/lesson.css): แยกจำนวน · ตั้งบวก · ภาพไม้สองกลุ่ม · แป้นตัวเลข */
+.nums{grid-template-columns:repeat(6,1fr)}
+.twopic{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px}
+.twopic>div{background:var(--pl);border-radius:16px;padding:10px 12px;max-width:100%;display:flex}
+.twopic>b{font:700 1.8rem 'Mali',sans-serif}
+.bond{display:flex;justify-content:center;gap:14px;font:700 1.8rem/1.3 'Mali',sans-serif}
+.bn+b{margin-left:-34px}.bond>b+.bn{margin-left:-34px}
+.bn{display:flex;flex-direction:column;align-items:center}
+.bn svg{width:160px;height:30px}.bn path{stroke:var(--pc);stroke-width:4;stroke-linecap:round;fill:none}
+.bp{display:flex;gap:14px}.bp span{display:flex;flex-direction:column;align-items:center;width:84px}
+.bp small{font:400 .82rem/1.35 'Noto Sans Thai Looped',sans-serif;color:var(--mute);margin-top:4px}
+.bp .slot{border-radius:50%;min-width:62px;width:62px;height:62px;padding:0}
+.vadd{margin:4px auto 0;border-collapse:collapse;font:700 1.9rem/1.2 'Mali',sans-serif}
+.vadd td{text-align:center;padding:4px 7px;min-width:62px;height:52px}
+.vadd tr>td:first-child{min-width:34px;padding:0 4px 0 0}
+.vadd th{font-size:.92rem;color:var(--pcd);background:var(--pl);border-radius:10px;padding:5px 8px;border:3px solid #fff}
+.vadd td.pl{min-width:44px;color:var(--pcd)}
+.vadd .rs td{border-top:3px solid var(--ink);border-bottom:6px double var(--ink);height:62px}
+.vadd .rs td:last-child{border:none}.vadd .rs td:first-child:empty{border:none}
+.vadd .cy td{height:auto;padding:2px 7px 4px}.vadd .cy .slot{min-width:48px;height:46px;font-size:1.15rem;border-radius:14px}
+.vadd small{font-size:.85rem;color:var(--mute)}
+.vadd.plain{font-size:1.5rem;margin:14px auto 4px}.vadd.plain td{height:34px;min-width:34px;padding:0 5px}.vadd.plain tr>td:first-child{min-width:0;padding:0}
+.vadd.plain tr:last-child td:not(:first-child){border-bottom:3px solid currentColor}.vadd.plain td.pl{min-width:24px}
+.fb .vadd{display:inline-table;vertical-align:middle;margin:0 0 0 8px}
+.digs{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:460px;margin:14px auto 0}
+.digs button{border:none;border-radius:16px;min-height:58px;background:#EAF4FF;font:700 1.5rem 'Mali',sans-serif;box-shadow:0 4px 12px rgba(58,51,80,.1)}
+.digs button:nth-child(3n+2){background:#FFF5DC}.digs button:nth-child(3n){background:#F4EEFF}.digs button.wrong{background:#FFD9C6}
+@media (max-width:480px){
+  .bond{gap:8px;font-size:1.5rem}.bp{gap:6px}.bp span{width:78px}
+  .vadd td{min-width:54px}.vadd th{font-size:.8rem;padding:4px 5px}
+  .vadd.plain{font-size:1.2rem}.vadd.plain td{min-width:20px;padding:0 2px}.vadd.plain td.pl{min-width:18px}
+}
