@@ -1,0 +1,10 @@
+/* บทเรียนวิทยาศาสตร์ เล่ม 2 ใช้ต่อกับ common/lesson.css และ math/kit.css */
+.nums{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
+.line1.pics{flex-wrap:wrap;align-items:flex-start}
+.line1.pics span{width:88px;text-align:center}
+.line1.pics small{line-height:1.25}
+.rock{display:block;margin:0 auto}
+.rocks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:var(--pl);border-radius:20px;padding:12px}
+.rocks div{text-align:center;font:700 .95rem/1.4 'Mali',sans-serif;color:var(--pcd)}
+@media (max-width:480px){.line1.pics span{width:58px;font-size:1.8rem}.line1.pics small{font-size:.7rem}}
+.em3{font-style:normal;font-size:clamp(1.15rem,5vw,2rem);line-height:1.5;display:inline-block;max-width:100%}

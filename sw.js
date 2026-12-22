@@ -4,7 +4,7 @@
    วิธีทำงาน: เปิดเว็บครั้งแรกตอนมีเน็ต → เก็บทุกไฟล์ไว้ในเครื่อง → ครั้งต่อไปเปิดจากในเครื่อง
    พออัปเดตเว็บ เลขรุ่นจะเปลี่ยน ตัวนี้จะโหลดชุดใหม่มาเก็บแล้วลบชุดเก่าทิ้ง
    ============================================================ */
-const VERSION = '2026-12-22-f440fc64';
+const VERSION = '2026-12-22-ae17fb50';
 const CACHE = 'kids-' + VERSION;
 const ASSETS = [
   "./",
@@ -139,6 +139,20 @@ const ASSETS = [
   "science/exam-prep.html",
   "science/p1-review.html",
   "science/plants-animals-test.html",
+  "science/sci-kit.js",
+  "science/sci.css",
+  "science/u3c1-gen.js",
+  "science/u3c1-sims.js",
+  "science/u3c1.html",
+  "science/u3c2-gen.js",
+  "science/u3c2-sims.js",
+  "science/u3c2.html",
+  "science/u4c1-gen.js",
+  "science/u4c1-sims.js",
+  "science/u4c1.html",
+  "science/u4c2-gen.js",
+  "science/u4c2-sims.js",
+  "science/u4c2.html",
   "science/unit1-body.html",
   "social/cee-quest.html",
   "social/citizen-econ-env.html",
