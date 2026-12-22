@@ -141,6 +141,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cap{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
 .cap p{flex:1;font-weight:700;font-size:1.08rem;padding-top:5px;min-height:3.9em}
 .board{background:#2B4A3A;border:10px solid #D9A874;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(58,51,80,.14)}
+[data-board=paper] .board{background:#FDF6E8;border-color:#EBD9B8}
 .board canvas{display:block;width:100%}
 .board canvas.touch{touch-action:none;cursor:crosshair}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:14px}

@@ -2,12 +2,12 @@
 (function(){
   const S = SK, { COL, clamp } = CHALK, D = S.draw, row = S.row, T = (c,t,x,y,z,col,p=1) => c.text(t,x,y,{ size:z, c:col||COL.W, p });
   /* หน้ายิ้มหลังแผ่น: ใส เห็นชัด · ขุ่น เห็นจาง · ทึบ ไม่เห็น */
-  const pane = (c, x, y, v, p=1) => { const s = 105; c.rect(x-s,y-s,2*s,2*s,{ c:COL.B, w:7, p });
+  const pane = (c, x, y, v, p=1) => { const s = 105; c.rect(x-s,y-s,2*s,2*s,{ c:v==='ทึบ'?COL.W:COL.B, w:7, p, f:v==='ทึบ'?'#D9A566':'#E3F1F6' });
     if(v!=='ทึบ'){ const o = { c:COL.Y, w:v==='ใส'?7:5, a:v==='ใส'?1:.42, p }; c.ellipse(x,y,58,58,o); c.ellipse(x-20,y-14,4,4,o); c.ellipse(x+20,y-14,4,4,o); c.path(S.arc(x,y+4,30,26,20,160),o); }
     if(v==='ขุ่น') for(let i=0;i<7;i++) c.line(x-s+12,y-s+24+i*27,x+s-12,y-s+16+i*27,{ c:COL.W, w:4, a:.5, p });
-    if(v==='ทึบ') for(let i=0;i<14;i++) c.line(x-s+10,y-s+14+i*14,x+s-10,y-s+12+i*14,{ c:COL.O, w:11, p }); };
-  const press = (k, soft) => (c, p) => { const q = clamp(p*1.6), d = soft?q*62:0; if(soft) c.path([[320,330],[400,322],[450,324+d],[550,324+d],[600,322],[680,330],[694,390],[680,455],[500,446],[320,455],[306,390],[320,330]],{ c:COL.R, w:7 }); else D(c,k,500,390,140,1); D(c,'push',500,p>0?(soft?150+q*85:115+q*80):110,95); if(p>.7) T(c,soft?'กดแล้วยุบ':'กดแล้วไม่ยุบ',500,580,54,COL.Y,(p-.7)/.3); };
-  const pull = (k, ok, n) => (c, p) => { const q = clamp(p*1.6), w = ok?q*170:0; if(ok){ c.ellipse(500,280,150+w,100-q*45,{ c:COL.Y, w:12 }); } else D(c,k,500,290,150); [-1,1].forEach(d => { const x = 500+d*(ok?150+w:190); if(p>0) c.arrow(x+d*20,280,x+d*120,280,{ c:COL.O, w:9 }); }); T(c,n,500,80,54); if(p>.7) T(c,ok?'ดึงแล้วยืด':'ดึงแล้วไม่ยืด',500,560,58,COL.Y,(p-.7)/.3); };
+    if(v==='ทึบ') for(let i=0;i<14;i++) c.line(x-s+10,y-s+14+i*14,x+s-10,y-s+12+i*14,CHALK.PAPER?{ c:'#B98350', w:4, a:i%4?0:.8, p }:{ c:COL.O, w:11, p }); };
+  const press = (k, soft) => (c, p) => { const q = clamp(p*1.6), d = soft?q*62:0; if(soft) c.path([[320,330],[400,322],[450,324+d],[550,324+d],[600,322],[680,330],[694,390],[680,455],[500,446],[320,455],[306,390],[320,330]],CHALK.PAPER?{ c:COL.W, w:5, f:'#F3C7CF' }:{ c:COL.R, w:7 }); else D(c,k,500,390,140,1); D(c,'push',500,p>0?(soft?150+q*85:115+q*80):110,95); if(p>.7) T(c,soft?'กดแล้วยุบ':'กดแล้วไม่ยุบ',500,580,54,COL.Y,(p-.7)/.3); };
+  const pull = (k, ok, n) => (c, p) => { const q = clamp(p*1.6), w = ok?q*170:0; if(ok){ if(CHALK.PAPER) c.ellipse(500,280,150+w,100-q*45,{ c:COL.W, w:17, f:0 }); c.ellipse(500,280,150+w,100-q*45,{ c:CHALK.PAPER?'#F2C04C':COL.Y, w:12, f:0 }); } else D(c,k,500,290,150); [-1,1].forEach(d => { const x = 500+d*(ok?150+w:190); if(p>0) c.arrow(x+d*20,280,x+d*120,280,{ c:COL.O, w:9 }); }); T(c,n,500,80,54); if(p>.7) T(c,ok?'ดึงแล้วยืด':'ดึงแล้วไม่ยืด',500,560,58,COL.Y,(p-.7)/.3); };
   const look = v => (c, p) => { D(c,'eye',160,300,90); if(p>0) c.arrow(280,300,420,300,{ c:COL.W, w:6, p:clamp(p*2) }); pane(c,600,300,p>0?v:'ใส'); if(p<=0) T(c,'?',600,325,90,COL.R); if(p>.6) T(c,v,850,320,80,COL.Y,(p-.6)/.4); };
   const blank = v => (c, p) => { if(p>0) return look(v)(c,p); D(c,'eye',160,300,90); c.rect(495,195,210,210,{ c:COL.B, w:7 }); T(c,'?',600,340,120,COL.O); };
   const test = S.quiz('test','ทดสอบสมบัติของวัสดุ',[

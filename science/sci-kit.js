@@ -71,6 +71,7 @@
   const draw = S.draw = (c, k, x, y, s, p=1, col) => {
     if(p<=0) return;
     if(typeof k==='function') return k(c,x,y,s,p);
+    if(!col && c.pic(k,x,y,s,{ p })) return;
     if(P[k]) return P[k](c,x,y,s,(d,w=6) => ({ c:col||d, w:s<45?Math.max(3,w*.65):w, p }));
     if(k==='kid') return K.kid(c,x,y+s,s*2,col||COL.B,p);
     K.thing(c,k,x,y,s,p,col);
@@ -119,7 +120,7 @@
     return () => b.stop();
   };
   /* คลื่นเสียงรอบจุด และรอยสั่น */
-  S.wave = (c, x, y, r0, r1, n, p=1, col=COL.B) => { for(let i=0;i<n;i++){ const q = clamp(p*n-i); if(q>0) c.ellipse(x,y,(r0+(r1-r0)*i/Math.max(1,n-1)),(r0+(r1-r0)*i/Math.max(1,n-1)),{ c:col, w:5, p:q }); } };
+  S.wave = (c, x, y, r0, r1, n, p=1, col=COL.B) => { for(let i=0;i<n;i++){ const q = clamp(p*n-i); if(q>0) c.ellipse(x,y,(r0+(r1-r0)*i/Math.max(1,n-1)),(r0+(r1-r0)*i/Math.max(1,n-1)),{ c:col, w:5, p:q, f:0 }); } };
   S.shake = (c, x, y, s, p=1) => { if(p<=0) return; [[-1,180],[1,0]].forEach(([d,a]) => [1.15,1.45].forEach((k,i) => c.path(arc(x,y,s*k,s*k,a-28,a+28,8),{ c:COL.B, w:6, p:clamp(p*2-i) }))); };
   /* หินชอล์ก r = { s:'กลมมน'|'แบน'|'เหลี่ยม', t:'เรียบ'|'เป็นจุด'|'เป็นลาย'|'เป็นรู', c:สี } bare = ไม่วาดเนื้อหิน */
   S.rock = (r, bare) => (c, x, y, s, p=1) => { const o = { c:r.c||COL.W, w:s<45?4:7, p }, k = r.s==='แบน'?.42:.8;

@@ -5,7 +5,7 @@
 
   /* ชั้นวาง 3×3: ช่องกว้าง w สูง h มุมซ้ายบน x y */
   function shelf(c, x, y, w, h, p=1, rows=3, cols=3, num=true){
-    c.rect(x,y,w*cols,h*rows,{ c:COL.W, w:7, p }); for(let i=1;i<rows;i++) c.line(x,y+i*h,x+w*cols,y+i*h,{ c:COL.W, w:6, p });
+    c.rect(x,y,w*cols,h*rows,{ c:COL.W, w:7, p, f:'#FBE6C4' }); for(let i=1;i<rows;i++) c.line(x,y+i*h,x+w*cols,y+i*h,{ c:COL.W, w:6, p });
     if(num) for(let i=0;i<rows;i++) c.text('ชั้นที่ '+(rows-i), x-22, y+i*h+h*.6, { size:34, c:COL.O, align:'right', p });
   }
 
@@ -33,7 +33,7 @@
     const g = L.stage(box, 'เด็กสี่คนวิ่งไปเส้นชัยทางขวา แตะตามอันดับที่', true), b = CHALK.board(g.cv); let sp, state, next, prog = 0;
     const X = i => 90+prog*sp[i]*770, order = () => [0,1,2,3].sort((p,q) => sp[q]-sp[p]);
     const paint = c => { c.line(900,20,900,585,{ c:COL.R, w:8 }); c.text('เส้นชัย', 950, 60, { size:25, c:COL.R });
-      for(let i=0;i<4;i++){ c.line(40,150+i*142,880,150+i*142,{ w:3, a:.5 }); kid(c, X(i), 148+i*142, 128, KC[i]); const k = order().indexOf(i); if(state==='ask' && k<next || state==='end') c.text('ที่ '+(k+1), X(i)-105>60?X(i)-95:X(i)+105, 105+i*142, { size:48, c:KC[i] }); } };
+      for(let i=0;i<4;i++){ c.line(40,150+i*142,880,150+i*142,{ w:3, a:.5 }); kid(c, X(i), 148+i*142, 128, KC[i], 1, '', { pose:state==='ready'?'':state==='end'&&order()[0]===i?'yay':'run' }); const k = order().indexOf(i); if(state==='ask' && k<next || state==='end') c.text('ที่ '+(k+1), X(i)-105>60?X(i)-95:X(i)+105, 105+i*142, { size:48, c:KC[i] }); } };
     const draw = () => b.draw(paint);
     function start(){ sp = some([.52,.66,.8,.94],4); prog = 0; state = 'ready'; next = 0; g.tell('ใครจะเข้าใกล้เส้นชัยมากที่สุด กดเริ่มวิ่งได้เลย'); g.acts.replaceChildren(L.button('เริ่มวิ่ง','main',run)); draw(); }
     function run(){ state = 'run'; g.acts.replaceChildren(); g.tell('วิ่งแล้ว ดูให้ดีว่าใครอยู่ใกล้เส้นชัยที่สุด'); b.play(1700, (c,t) => { prog = clamp(t); paint(c); }, () => { prog = 1; state = 'ask'; g.tell('หมดเวลา แตะคนที่ได้อันดับที่ 1'); g.acts.replaceChildren(L.button('แข่งใหม่','',start)); draw(); }); }
@@ -49,7 +49,7 @@
     const g = L.stage(box, 'แถวเด็กห้าคน แตะคนตามลำดับที่ แล้วคนหน้าสุดไปต่อท้ายแถว', true), b = CHALK.board(g.cv); let q, left, n, won, timer = 0;
     const COLS = [COL.Y,COL.B,COL.O,COL.R,COL.W], LB = ['ก','ข','ค','ง','จ'], X = k => left ? 250+k*160 : 750-k*160;       /* k = ลำดับจากหัวแถว เริ่ม 0 */
     const draw = hit => b.draw(c => { c.line(30,470,970,470,{ w:4, a:.7 }); const hx = left?95:905; c.text('หัวแถว', hx, 215, { size:40, c:COL.O }); c.arrow(hx,235,hx,300,{ c:COL.O, w:6 }); thing(c,'ball',hx,410,44);
-      q.forEach((v,k) => { kid(c, X(k), 462, 235, COLS[v], 1, LB[v]); if(hit!=null && k<=hit) c.text(String(k+1), X(k), 545, { size:56, c:k===hit?COL.Y:COL.W }); }); c.text('ได้แล้ว '+won+' / 5', 500, 70, { size:42, c:COL.B }); });
+      q.forEach((v,k) => { kid(c, X(k), 462, 235, COLS[v], 1, LB[v], { flip:left }); if(hit!=null && k<=hit) c.text(String(k+1), X(k), 545, { size:56, c:k===hit?COL.Y:COL.W }); }); c.text('ได้แล้ว '+won+' / 5', 500, 70, { size:42, c:COL.B }); });
     const ask = () => { n = R(1,5); g.tell('แตะคนที่ '+n+' นับจากหัวแถว'); draw(); };
     function start(){ clearTimeout(timer); q = some([0,1,2,3,4],5); left = Math.random()<.5; won = 0; again.className = ''; timer = 0; ask(); }
     g.cv.onpointerdown = e => { if(won>=5 || timer) return; const x = b.pos(e)[0], k = [0,1,2,3,4].sort((p,r) => Math.abs(X(p)-x)-Math.abs(X(r)-x))[0]; if(Math.abs(X(k)-x)>80) return;
@@ -60,9 +60,9 @@
   }
 
   /* ================= เข้าใจ ================= */
-  const Q = (c, cols, y, h, p, labels) => cols.forEach((v,i) => kid(c, 200+i*150, y, h, v, sub(p,i*.6,cols.length*.6+1), labels&&labels[i]));
-  function runners(c, d, p, rank){ c.line(890,40,890,470,{ c:COL.R, w:8, p:sub(p,0,2) }); c.text('เส้นชัย', 890, 515, { size:36, c:COL.R, p:sub(p,0,2) }); d.forEach((v,i) => { c.line(60,170+i*145,870,170+i*145,{ w:3, a:.5, p:sub(p,0,2) }); kid(c, 90+v*760, 168+i*145, 125, KC[i], sub(p,.3,2)); if(rank) c.text('ที่ '+rank[0][i], 90+v*760-(v<.2?-100:100), 120+i*145, { size:48, c:KC[i], p:sub(rank[1],rank[0][i]-1,3) }); }); }
-  function podium(c, p, cols){ [[500,250,1],[330,310,2],[670,350,3]].forEach(([x,y,n],i) => { const q = sub(p,i,3); c.rect(x-80,y,160,500-y,{ c:COL.W, w:6, p:q }); c.text(String(n), x, y+80, { size:64, c:COL.O, p:q }); kid(c, x, y-6, 165, cols[i], q); }); }
+  const Q = (c, cols, y, h, p, labels) => cols.forEach((v,i) => kid(c, 200+i*150, y, h, v, sub(p,i*.6,cols.length*.6+1), labels&&labels[i], { flip:true }));
+  function runners(c, d, p, rank){ c.line(890,40,890,470,{ c:COL.R, w:8, p:sub(p,0,2) }); c.text('เส้นชัย', 890, 515, { size:36, c:COL.R, p:sub(p,0,2) }); d.forEach((v,i) => { c.line(60,170+i*145,870,170+i*145,{ w:3, a:.5, p:sub(p,0,2) }); kid(c, 90+v*760, 168+i*145, 125, KC[i], sub(p,.3,2), '', { pose:'run' }); if(rank) c.text('ที่ '+rank[0][i], 90+v*760-(v<.2?-100:100), 120+i*145, { size:48, c:KC[i], p:sub(rank[1],rank[0][i]-1,3) }); }); }
+  function podium(c, p, cols){ [[500,250,1],[330,310,2],[670,350,3]].forEach(([x,y,n],i) => { const q = sub(p,i,3); c.rect(x-80,y,160,500-y,{ c:COL.W, w:6, p:q, f:['#F8D977','#DDE3EA','#EBBE93'][i] }); c.text(String(n), x, y+80, { size:64, c:COL.O, p:q }); kid(c, x, y-6, 165, cols[i], q, '', { pose:'yay' }); }); }
   function score(c, rows, p, head, last){ const xs = last ? [170,400,620,850] : [260,560,820]; head.forEach((h,i) => c.text(h, xs[i], 80, { size:38, c:COL.O, p:sub(p,0,3) })); c.line(80,105,940,105,{ w:4, p:sub(p,0,3) });
     rows.forEach((r,k) => r.forEach((v,i) => { const end = i===r.length-1; c.text(String(v), xs[i], 185+k*105, { size:56, c:i?(end?COL.Y:COL.W):KC[k], p:sub(p,end?1.5+k*.4:.4+k*.3,3) }); })); }
   const topics = [
@@ -79,7 +79,7 @@
         { say:'นับจากหัวแถว ก คนที่ 1 ข คนที่ 2 ค คนที่ 3 ง คนที่ 4 จ คนที่ 5', ms:2200 }, { say:'ถ้านับจากท้ายแถว จ จะเป็นคนที่ 1 ก เป็นคนที่ 5', ms:2200 }, { say:'บ้านนับชั้นจากล่างขึ้นบน ชั้นที่ 1 อยู่ล่างสุด', ms:1700 }, { say:'คะแนนมากที่สุดได้ที่ 1 เรียงจากมากไปน้อย 9 7 4', ms:1900 } ],
       draw(c,P,s){ const p = P(s);
         if(s<2){ const n = i => s?5-i:i+1; c.text(s?'ท้ายแถว':'หัวแถว', s?925:68, 250, { size:34, c:COL.O, p:sub(p,0,3) }); Q(c, [COL.Y,COL.B,COL.O,COL.R,COL.W], 400, 220, s?1:sub(p,0,2), ['ก','ข','ค','ง','จ']); for(let i=0;i<5;i++) c.text('ที่ '+n(i), 200+i*150, 490, { size:54, c:n(i)===1?COL.Y:COL.W, p:sub(p,1.5+n(i)*.7,5.5) }); }
-        else if(s===2){ shelf(c,400,95,260,110,sub(p,0,3),4,1); c.path([[380,95],[530,20],[680,95]],{ c:COL.R, w:7, p:sub(p,0,3) }); ['ball','star','cup','fish'].forEach((k,i) => thing(c,k,530,483-i*110,36,sub(p,1+i*.45,3))); c.arrow(790,510,790,130,{ c:COL.Y, w:7, p:sub(p,1.6,3) }); c.text('นับขึ้นบน', 895, 330, { size:36, c:COL.Y, p:sub(p,2,3) }); }
+        else if(s===2){ shelf(c,400,95,260,110,sub(p,0,3),4,1); c.path([[380,95],[530,20],[680,95],[380,95]],{ c:COL.R, w:7, f:'#F2A9A6', p:sub(p,0,3) }); ['ball','star','cup','fish'].forEach((k,i) => thing(c,k,530,483-i*110,36,sub(p,1+i*.45,3))); c.arrow(790,510,790,130,{ c:COL.Y, w:7, p:sub(p,1.6,3) }); c.text('นับขึ้นบน', 895, 330, { size:36, c:COL.Y, p:sub(p,2,3) }); }
         else score(c, [['เหลือง',7,'ที่ 2'],['ฟ้า',9,'ที่ 1'],['ส้ม',4,'ที่ 3']], p, ['เสื้อ','คะแนน','อันดับ']); } },
     { no:'8.3', name:'แสดงตามตำแหน่งและอันดับที่', sum:'ฟังหรืออ่านคำบอกให้ครบ หาชั้นหรือลำดับก่อน แล้วจึงวางของหรือจัดแถว ผู้ที่ใกล้เส้นชัยที่สุดอยู่อันดับที่ 1', steps:[
         { say:'วางดาวที่ชั้นที่ 3 ข้างซ้าย นับชั้นจากล่างขึ้นบน 1 2 3 แล้วเลือกช่องซ้าย', ms:2000 }, { say:'วางถ้วยที่ชั้นที่ 1 ตรงกลาง ชั้นที่ 1 อยู่ล่างสุด', ms:1500 }, { say:'แข่งวิ่ง คนที่อยู่ใกล้เส้นชัยที่สุดคืออันดับที่ 1', ms:2200 }, { say:'ยืนบนแท่นตามอันดับ ที่ 1 อยู่ตรงกลางสูงสุด ที่ 2 และที่ 3 อยู่สองข้าง', ms:1900 } ],
@@ -93,7 +93,7 @@
         else if(s===1) podium(c, p, [COL.O,COL.Y,COL.B]);
         else if(s===2) score(c, [['เหลือง',4,'ที่ 3'],['ฟ้า',0,'ที่ 1'],['ส้ม',2,'ที่ 2']], p, ['เสื้อ','เหลือ (ลูก)','อันดับ']);
         else if(s===3) score(c, [['เหลือง',8,'ที่ 1'],['ฟ้า',6,'ที่ 2'],['ส้ม',6,'ที่ 2']], p, ['เสื้อ','คะแนน','อันดับ']);
-        else [['ทอง',COL.Y],['เงิน',COL.W],['ทองแดง',COL.O]].forEach(([t,k],i) => { const x = 190+i*310, q = sub(p,i,3); c.line(x-40,70,x-8,190,{ c:COL.R, w:8, p:q }); c.line(x+40,70,x+8,190,{ c:COL.R, w:8, p:q }); c.ellipse(x,280,90,90,{ c:k, w:8, p:q }); c.text(String(i+1), x, 312, { size:92, c:k, p:q }); c.text('เหรียญ'+t, x, 460, { size:42, c:k, p:q }); }); } },
+        else [['ทอง',COL.Y],['เงิน',COL.W],['ทองแดง',COL.O]].forEach(([t,k],i) => { const x = 190+i*310, q = sub(p,i,3); if(c.pic('medal-'+(i+1),x,250,118,{ p:q })){ c.text(String(i+1), x, 372, { size:92, p:q }); c.text('เหรียญ'+t, x, 540, { size:46, p:q }); return; } c.line(x-40,70,x-8,190,{ c:COL.R, w:8, p:q }); c.line(x+40,70,x+8,190,{ c:COL.R, w:8, p:q }); c.ellipse(x,280,90,90,{ c:k, w:8, p:q }); c.text(String(i+1), x, 312, { size:92, c:k, p:q }); c.text('เหรียญ'+t, x, 460, { size:42, c:k, p:q }); }); } },
   ];
 
   addEventListener('DOMContentLoaded', () => LESSON.start({

@@ -59,7 +59,7 @@
 
   /* ================= กระดานชอล์ก ================= */
   if(!root.CHALK) return;
-  const { COL, clamp } = root.CHALK;
+  const { COL, clamp, tone } = root.CHALK;
   K.part = (P,s,lo,hi) => clamp((P(s)-lo)/(hi-lo));
   K.line = (c, t, y, p, col, size) => c.text(t, 500, y, { size:size||64, c:col||COL.W, p });
   K.sub = (p, i, n) => { const a = Math.min(i/n, .85); return clamp((p-a)/Math.min(1/n, 1-a)); };   /* จังหวะที่ i จาก n จบครบเสมอเมื่อ p = 1 */
@@ -71,7 +71,7 @@
   K.cross = (c,x,y,s,p=1,col=COL.R) => { c.line(x-s,y-s,x+s,y+s,{ c:col, w:6, p:clamp(p*2) }); c.line(x+s,y-s,x-s,y+s,{ c:col, w:6, p:clamp(p*2-1) }); };
   /* ของง่าย ๆ ขนาด s ศูนย์กลาง x y */
   K.THING = { ball:'ลูกบอล', star:'ดาว', cup:'ถ้วย', book:'หนังสือ', flower:'ดอกไม้', box:'กล่อง', apple:'แอปเปิล', fish:'ปลา', key:'กุญแจ' };
-  K.thing = (c, k, x, y, s=40, p=1, col) => { const o = (d,m) => Object.assign({ w:5, p, c:col||d }, m);
+  K.thing = (c, k, x, y, s=40, p=1, col) => { if(!col && c.pic(k,x,y,s,{ p })) return; const o = (d,m) => Object.assign({ w:5, p, c:col||d }, m);
     if(k==='ball'){ c.ellipse(x,y,s,s,o(COL.O)); c.path([[x-s*.8,y-s*.5],[x,y-s*.05],[x+s*.8,y-s*.5]],o(COL.O)); c.path([[x-s*.75,y+s*.6],[x,y+s*.25],[x+s*.75,y+s*.6]],o(COL.O)); }
     else if(k==='star'){ const q = []; for(let i=0;i<=10;i++){ const a = -Math.PI/2+i*Math.PI/5, r = i%2?s*.45:s*1.08; q.push([x+Math.cos(a)*r,y+Math.sin(a)*r]); } c.path(q,o(COL.Y)); }
     else if(k==='cup'){ c.path([[x-s*.75,y-s*.8],[x-s*.55,y+s*.85],[x+s*.45,y+s*.85],[x+s*.65,y-s*.8],[x-s*.75,y-s*.8]],o(COL.B)); c.ellipse(x+s*.85,y-s*.05,s*.3,s*.36,o(COL.B)); }
@@ -81,15 +81,20 @@
     else if(k==='apple'){ c.ellipse(x,y+s*.15,s*.85,s*.78,o(COL.R)); c.line(x,y-s*.6,x+s*.15,y-s*1.05,o(COL.W)); c.ellipse(x+s*.45,y-s*.88,s*.28,s*.13,o(COL.Y)); }
     else if(k==='fish'){ c.ellipse(x-s*.15,y,s*.8,s*.5,o(COL.B)); c.path([[x+s*.6,y],[x+s*1.1,y-s*.45],[x+s*1.1,y+s*.45],[x+s*.6,y]],o(COL.B)); c.ellipse(x-s*.55,y-s*.1,4,4,o(COL.W)); }
     else { c.ellipse(x-s*.55,y,s*.38,s*.38,o(COL.Y)); c.line(x-s*.17,y,x+s,y,o(COL.Y)); c.line(x+s*.6,y,x+s*.6,y+s*.4,o(COL.Y)); c.line(x+s,y,x+s,y+s*.45,o(COL.Y)); } };
-  /* เด็ก: y = เท้า s = สูง */
-  K.kid = (c, x, y, s, col, p=1, label) => { const h = s*.2; c.ellipse(x,y-s+h,h,h,{ c:COL.W, w:5, p }); c.ellipse(x-h*.38,y-s+h*.9,2.5,2.5,{ c:COL.W, w:4, p }); c.ellipse(x+h*.38,y-s+h*.9,2.5,2.5,{ c:COL.W, w:4, p }); c.path([[x-h*.4,y-s+h*1.35],[x,y-s+h*1.55],[x+h*.4,y-s+h*1.35]],{ c:COL.W, w:4, p });
+  /* เด็ก: y = เท้า s = สูง · บนกระดาษใช้ภาพวาด เสื้อตามสี o.pose = 'run'|'yay' o.flip = หันซ้าย */
+  K.kid = (c, x, y, s, col, p=1, label, o={}) => { const L = { [COL.Y]:'y', [COL.B]:'b', [COL.O]:'o', [COL.R]:'r', [COL.W]:'w' }[col]||'b';
+    if(c.pic((o.pose||'kid')+'-'+L,x,y,s,{ p, flip:o.flip }) || c.pic('kid-'+L,x,y,s,{ p, flip:o.flip })){ if(label) c.text(label, x, y-s*.43, { size:Math.round(s*.18), c:COL.W, p }); return; }
+    const h = s*.2; c.ellipse(x,y-s+h,h,h,{ c:COL.W, w:5, p }); c.ellipse(x-h*.38,y-s+h*.9,2.5,2.5,{ c:COL.W, w:4, p }); c.ellipse(x+h*.38,y-s+h*.9,2.5,2.5,{ c:COL.W, w:4, p }); c.path([[x-h*.4,y-s+h*1.35],[x,y-s+h*1.55],[x+h*.4,y-s+h*1.35]],{ c:COL.W, w:4, p });
     c.path([[x-s*.13,y-s*.58],[x-s*.2,y-s*.25],[x+s*.2,y-s*.25],[x+s*.13,y-s*.58],[x-s*.13,y-s*.58]],{ c:col, w:6, p }); c.line(x-s*.09,y-s*.25,x-s*.09,y,{ c:COL.W, w:5, p }); c.line(x+s*.09,y-s*.25,x+s*.09,y,{ c:COL.W, w:5, p });
     c.line(x-s*.14,y-s*.52,x-s*.27,y-s*.34,{ c:COL.W, w:5, p }); c.line(x+s*.14,y-s*.52,x+s*.27,y-s*.34,{ c:COL.W, w:5, p }); if(label) c.text(label, x, y-s*.33, { size:Math.round(s*.2), c:col, p }); };
   /* แผนภาพแถบบนกระดาน: ส่วนย่อยกับส่วนรวม / เปรียบเทียบ */
   K.bars = (c, a, b, s, r, y, p, na='', nb='') => { const x = 120, w = 760, m = w*r, o = (k,q) => ({ c:k, w:6, p:q }), S = K.sub;
-    c.rect(x,y,m,90,o(COL.B,S(p,0,4))); c.rect(x+m,y,w-m,90,o(COL.Y,S(p,.8,4))); c.text(String(a),x+m/2,y+64,{ size:56, c:COL.B, p:S(p,.5,4) }); c.text(String(b),x+m+(w-m)/2,y+64,{ size:56, c:COL.Y, p:S(p,1.3,4) });
+    c.rect(x,y,m,90,{ ...o(COL.B,S(p,0,4)), f:tone(COL.B,1.35) }); c.rect(x+m,y,w-m,90,{ ...o(COL.Y,S(p,.8,4)), f:tone(COL.Y,1.35) }); c.text(String(a),x+m/2,y+64,{ size:56, c:COL.B, p:S(p,.5,4) }); c.text(String(b),x+m+(w-m)/2,y+64,{ size:56, c:COL.Y, p:S(p,1.3,4) });
     c.path([[x,y-18],[x,y-40],[x+w,y-40],[x+w,y-18]],o(COL.R,S(p,2,4))); c.text(String(s),500,y-62,{ size:58, c:COL.R, p:S(p,2.6,4) }); if(na) c.text(na,x+m/2,y+140,{ size:38, c:COL.B, p:S(p,.5,4) }); if(nb) c.text(nb,x+m+(w-m)/2,y+140,{ size:38, c:COL.Y, p:S(p,1.3,4) }); };
+  /* ภาพหน้าชื่อแถบ (เฉพาะบนกระดาษ) y = ขอบบนแถบ */
+  K.who = (c, n, x, y, p=1) => { const k = { ต้น:'kid-b', ฟ้า:'kid-o', มะลิ:'kid-y', ภู:'kid-r', ฝน:'kid-w', ดิน:'kid-b' }[n], t = { ดินสอ:'pencil', สมุด:'book', กล่อง:'box' }[n]; if(k) c.pic(k,x,y+88,98,{ p }); else if(t) c.pic(t,x-15,y+40,t==='pencil'?44:36,{ p }); };
   K.cbars = (c, n1, v1, n2, v2, d, r, y, p) => { const x = 250, w = 660, m = w*r, o = (k,q) => ({ c:k, w:6, p:q }), S = K.sub;
-    c.text(n1,x-25,y+52,{ size:42, align:'right', c:COL.B, p:S(p,0,4) }); c.rect(x,y,w,80,o(COL.B,S(p,0,4))); c.text(String(v1),x+w/2,y+60,{ size:54, c:COL.B, p:S(p,.5,4) }); c.text(n2,x-25,y+162,{ size:42, align:'right', c:COL.Y, p:S(p,1,4) }); c.rect(x,y+110,m,80,o(COL.Y,S(p,1,4))); c.text(String(v2),x+m/2,y+170,{ size:54, c:COL.Y, p:S(p,1.5,4) });
+    K.who(c,n1,90,y,S(p,0,4)); K.who(c,n2,90,y+110,S(p,1,4));
+    c.text(n1,x-25,y+52,{ size:42, align:'right', c:COL.B, p:S(p,0,4) }); c.rect(x,y,w,80,{ ...o(COL.B,S(p,0,4)), f:tone(COL.B,1.35) }); c.text(String(v1),x+w/2,y+60,{ size:54, c:COL.B, p:S(p,.5,4) }); c.text(n2,x-25,y+162,{ size:42, align:'right', c:COL.Y, p:S(p,1,4) }); c.rect(x,y+110,m,80,{ ...o(COL.Y,S(p,1,4)), f:tone(COL.Y,1.35) }); c.text(String(v2),x+m/2,y+170,{ size:54, c:COL.Y, p:S(p,1.5,4) });
     c.line(x+m,y+84,x+m,y+205,{ c:COL.W, w:3, a:.6, p:S(p,2,4) }); c.path([[x+m+6,y+128],[x+m+6,y+148],[x+w-6,y+148],[x+w-6,y+128]],o(COL.R,S(p,2.2,4))); c.text(String(d),x+m+(w-m)/2,y+205,{ size:50, c:COL.R, p:S(p,2.7,4) }); };
 })(typeof window==='undefined' ? globalThis : window);
