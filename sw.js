@@ -4,7 +4,7 @@
    วิธีทำงาน: เปิดเว็บครั้งแรกตอนมีเน็ต → เก็บทุกไฟล์ไว้ในเครื่อง → ครั้งต่อไปเปิดจากในเครื่อง
    พออัปเดตเว็บ เลขรุ่นจะเปลี่ยน ตัวนี้จะโหลดชุดใหม่มาเก็บแล้วลบชุดเก่าทิ้ง
    ============================================================ */
-const VERSION = '2026-12-20-6e0fd9ed';
+const VERSION = '2026-12-22-45142683';
 const CACHE = 'kids-' + VERSION;
 const ASSETS = [
   "./",
@@ -18,6 +18,9 @@ const ASSETS = [
   "brain/treasure-models.js",
   "brain/treasure.html",
   "chinese/pinyin-drill.html",
+  "common/chalk.js",
+  "common/lesson.css",
+  "common/lesson.js",
   "common/progress.js",
   "common/thai-spell.js",
   "english/p1-review.html",
@@ -45,6 +48,10 @@ const ASSETS = [
   "img/cards/english_p1-review_html.webp",
   "img/cards/english_word-quest_html.webp",
   "img/cards/lab_rainbow-candy_html.webp",
+  "img/cards/math_ch10_html_drill.webp",
+  "img/cards/math_ch10_html_know.webp",
+  "img/cards/math_ch10_html_pass.webp",
+  "img/cards/math_ch10_html_try.webp",
   "img/cards/math_exam-prep_html_l1.webp",
   "img/cards/math_exam-prep_html_l2.webp",
   "img/cards/math_exam-prep_html_l3.webp",
@@ -93,6 +100,9 @@ const ASSETS = [
   "img/sci/tortoise.webp",
   "index.html",
   "lab/rainbow-candy.html",
+  "math/ch10-gen.js",
+  "math/ch10-sims.js",
+  "math/ch10.html",
   "math/exam-prep-gen.js",
   "math/exam-prep.html",
   "math/p1-review.html",
