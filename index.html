@@ -101,6 +101,9 @@ button{font:inherit;color:inherit}
   background:var(--cl);color:var(--ink);text-decoration:none;text-align:center;transition:transform .12s}
 .ptile:active{transform:scale(.95)}
 .ptile .pe{width:62px;height:62px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:2rem;box-shadow:0 4px 0 var(--c)}
+.ptile.cov{flex:1 0 200px;width:auto;max-width:300px;padding:8px 8px 12px}
+.ptile.cov img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.ptile.cov .pt{font-size:.95rem}
 .ptile .pt{font-weight:700;font-size:.82rem;line-height:1.3;color:var(--cd)}
 .mlist{list-style:none;display:grid;gap:8px}
 .mlist li{display:flex;align-items:center;gap:12px;background:#FBF8F2;border-radius:18px;padding:9px 12px}
@@ -206,6 +209,8 @@ footer .parent{display:inline-block;margin-top:6px;color:var(--muted);text-decor
   border-radius:999px;padding:2px 11px}
 .card .top.shot{height:auto;aspect-ratio:3/2;background-image:none;border-bottom:3px solid var(--c)}
 .card .top.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.card .top.shot.cov{aspect-ratio:16/9}
+.card .top.shot.cov .sticker{display:none}
 .card .top.shot .subj{left:auto;right:14px;top:auto;bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .card .top.shot .level{box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .card .top.shot .sticker{width:58px;height:58px;font-size:1.8rem;bottom:-26px;z-index:1}
@@ -368,6 +373,7 @@ footer .grass{font-size:1.3rem;letter-spacing:6px;display:block;margin-bottom:4p
    g    = กลุ่ม/วิชา (จะกลายเป็นปุ่มเลือกวิชาอัตโนมัติ)
    url  = ที่อยู่ไฟล์ ถ้ายังไม่มีให้ใส่ '' จะขึ้นว่า "เร็ว ๆ นี้"
    icon = ตัวอักษรหรืออิโมจิบนการ์ด (ภาพตัวอย่างใส่ที่ img/cards/ ชื่อตาม url เช่น brain_games_html_memory.webp)
+   cover = ภาพปก 16:9 (ถ้ามี ใช้แทนภาพตัวอย่างและอิโมจิ)
    tags = ป้ายกำกับ
    sub  = หน่วย/แฟ้มย่อย (ตั้งสีและคำอธิบายที่ SUBGROUPS)
    step = ขั้นในหน่วย 1 อ่านสรุป · 2 ฝึก · 3 ทดสอบ
@@ -612,11 +618,11 @@ const MATERIALS = [
     tags:['ป.1','6 ชุด','ตรวจคำตอบทันที'] },
 
   /* นิทานแกทเตอร์กับกิลด์ เรื่องใหม่ = เพิ่ม 1 แถว + 1 ก้อนใน story/gather-guild.html */
-  { t:'คดีกระต่ายกับเต่า', g:'นิทาน', url:'story/gather-guild.html#rabbit', icon:'🐰',
+  { t:'คดีกระต่ายกับเต่า', g:'นิทาน', url:'story/gather-guild.html#rabbit', cover:'img/clips/gg-rabbit.webp', icon:'🐰',
     d:'กระต่ายแพ้เต่าเพราะแอบหลับจริงหรือ? แกทเตอร์กับกิลด์ออกตามหาความจริงจากหลักฐาน', tags:['ดูคลิป','คิดหาเหตุผล'] },
-  { t:'คดีบ้านหมูสามพี่น้อง', g:'นิทาน', url:'story/gather-guild.html#pig', icon:'🐷',
+  { t:'คดีบ้านหมูสามพี่น้อง', g:'นิทาน', url:'story/gather-guild.html#pig', cover:'img/clips/gg-pig.webp', icon:'🐷',
     d:'บ้านหมูพังทั้งคืน ทุกคนชี้ไปที่หมาป่า แต่หมาป่าผิดจริงหรือ?', tags:['ดูคลิป','คิดหาเหตุผล'] },
-  { t:'ราชสีห์กับหนู', g:'นิทาน', url:'story/gather-guild.html#lion', icon:'🦁',
+  { t:'ราชสีห์กับหนู', g:'นิทาน', url:'story/gather-guild.html#lion', cover:'img/clips/gg-lion.webp', icon:'🦁',
     d:'แกทเตอร์กับกิลด์หลุดเข้าไปในนิทานอีสป ตัวเล็กเท่าหนู แล้วจะช่วยราชสีห์ได้อย่างไร', tags:['ดูคลิป','ช่วยเหลือกัน'] },
 
   { t:'จับคู่พลิกการ์ด', g:'เกม', sub:'เกมฝึกสมอง', url:'brain/games.html#memory', icon:'🃏',
@@ -810,7 +816,7 @@ function card(x, showSub){
   const level = (x.tags||[]).find(t => /^ป\.\d/.test(t));
   const tags = (x.tags||[]).filter(t => t!==level);
   const inner =
-    '<div class="top'+(live?' shot':'')+'">'+(live?'<img src="'+shotOf(x.url)+'" data-b="'+shotOf(x.url.split('#')[0])+'" alt="" loading="lazy" onerror="const b=this.dataset.b;if(b){this.dataset.b=\'\';this.src=b}else this.remove()">':'')+(showSub?'<span class="subj">'+s.e+' '+esc(x.g)+'</span>':'')+(level?'<span class="level">'+esc(level)+'</span>':'')+'<div class="sticker">'+esc(x.icon||s.e)+'</div></div>'+
+    '<div class="top'+(live?' shot':'')+(x.cover?' cov':'')+'">'+(live?'<img src="'+(x.cover||shotOf(x.url))+'" data-b="'+shotOf(x.url.split('#')[0])+'" alt="" loading="lazy" onerror="const b=this.dataset.b;if(b){this.dataset.b=\'\';this.src=b}else this.remove()">':'')+(showSub?'<span class="subj">'+s.e+' '+esc(x.g)+'</span>':'')+(level?'<span class="level">'+esc(level)+'</span>':'')+'<div class="sticker">'+esc(x.icon||s.e)+'</div></div>'+
     '<div class="body"><h3>'+esc(x.t)+'</h3>'+
     '<p>'+esc(x.d||'')+'</p>'+
     (tags.length ? '<div class="tags">'+tags.map(t => '<span>'+esc(t)+'</span>').join('')+'</div>' : '')+
@@ -902,7 +908,7 @@ function renderToday(show){
   const toNext = per - (d.totals.stars % per), isNew = have > (d.seenStickers||0);
   const now = new Date();
   /* ชั้นเกมแตะเล่นได้ทันที (แทนรายการภารกิจ · ภารกิจยังนับสติกเกอร์อยู่เบื้องหลังใน progress.js) */
-  const tile = x => { const s = sub(x.g); return '<a class="ptile" href="'+esc(x.url)+'" style="'+vars(s)+'"><span class="pe">'+esc(x.icon||s.e)+'</span><span class="pt">'+esc(x.t)+'</span></a>'; };
+  const tile = x => { const s = sub(x.g); return '<a class="ptile'+(x.cover?' cov':'')+'" href="'+esc(x.url)+'" style="'+vars(s)+'">'+(x.cover ? '<img src="'+esc(x.cover)+'" alt="">' : '<span class="pe">'+esc(x.icon||s.e)+'</span>')+'<span class="pt">'+esc(x.t)+'</span></a>'; };
   const shelf = (title, list) => '<h3 class="psh">'+title+'</h3><div class="prow">'+list.filter(x => x.url).map(tile).join('')+'</div>';
   box.hidden = false;
   box.innerHTML =
