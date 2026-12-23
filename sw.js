@@ -4,7 +4,7 @@
    วิธีทำงาน: เปิดเว็บครั้งแรกตอนมีเน็ต → เก็บทุกไฟล์ไว้ในเครื่อง → ครั้งต่อไปเปิดจากในเครื่อง
    พออัปเดตเว็บ เลขรุ่นจะเปลี่ยน ตัวนี้จะโหลดชุดใหม่มาเก็บแล้วลบชุดเก่าทิ้ง
    ============================================================ */
-const VERSION = '2026-12-23-7ce2301e';
+const VERSION = '2026-12-23-52484cc1';
 const CACHE = 'kids-' + VERSION;
 const ASSETS = [
   "./",
@@ -89,6 +89,9 @@ const ASSETS = [
   "img/cards/stem_circuit_html.webp",
   "img/cards/stem_code_html.webp",
   "img/cards/stem_sink-float_html.webp",
+  "img/cards/story_gather-guild_html_lion.webp",
+  "img/cards/story_gather-guild_html_pig.webp",
+  "img/cards/story_gather-guild_html_rabbit.webp",
   "img/cards/thai_p1-review_html.webp",
   "img/cards/thai_reading-reflect_html.webp",
   "img/clips/01.webp",
@@ -123,6 +126,10 @@ const ASSETS = [
   "img/clips/30.webp",
   "img/clips/31.webp",
   "img/clips/32.webp",
+  "img/clips/gg-duo.webp",
+  "img/clips/gg-lion.webp",
+  "img/clips/gg-pig.webp",
+  "img/clips/gg-rabbit.webp",
   "img/kid-full.webp",
   "img/kid.webp",
   "img/pics/draw.webp",
@@ -207,6 +214,7 @@ const ASSETS = [
   "stem/stem.css",
   "stem/stem3d.js",
   "stickers.html",
+  "story/gather-guild.html",
   "thai/p1-review.html",
   "thai/reading-island.js",
   "thai/reading-reflect.html",
