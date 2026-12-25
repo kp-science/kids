@@ -26,7 +26,7 @@ h1,h2,h3,.tt{font-family:'Mali',sans-serif;line-height:1.35}
 .hero{display:flex;align-items:center;gap:20px;background:#EAF4FF;border-radius:30px;padding:18px 22px;margin-bottom:16px}
 .hero img{width:150px;height:150px;border-radius:50%;flex:none;background:#fff}
 .hero h1{font-size:1.7rem;color:#2A6698}
-.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
 .pick a{text-decoration:none;color:inherit;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(58,51,80,.08);font:700 1rem/1.4 'Mali',sans-serif;text-align:center}
 .pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .pick a>span{display:block;padding:8px 6px 10px}
@@ -57,7 +57,7 @@ h1,h2,h3,.tt{font-family:'Mali',sans-serif;line-height:1.35}
 .talk{margin-top:12px;padding:0 6px 6px}
 .talk b{color:var(--d)}
 @media(max-width:560px){.hero{padding:14px;gap:14px}.hero img{width:92px;height:92px}.hero h1{font-size:1.3rem}.hero p{font-size:.95rem}
- .pick{gap:8px}.pick a{font-size:.86rem;border-radius:16px}.story{padding:10px;border-radius:22px}.quiz{padding:10px}.info h2{font-size:1.25rem}.pl{transform:scale(.75)}}
+ .pick{gap:8px;grid-template-columns:repeat(2,1fr)}.pick a{font-size:.86rem;border-radius:16px}.story{padding:10px;border-radius:22px}.quiz{padding:10px}.info h2{font-size:1.25rem}.pl{transform:scale(.75)}}
 </style>
 </head>
 <body>
@@ -89,11 +89,17 @@ const STORIES = [
     q:[['ยิ่งราชสีห์ดิ้น เชือกเป็นอย่างไร',['ยิ่งแน่น','ยิ่งหลวม','ขาดทันที'],'พี่กิลด์จึงชวนให้หายใจช้า ๆ แล้วช่วยกันคิด'],
        ['ทำอย่างไรให้เงาของหนูน้อยใหญ่ขึ้น',['เดินเข้าใกล้ตะเกียง','เดินออกห่างตะเกียง','ดับตะเกียง'],'ยิ่งเข้าใกล้ไฟ เงาบนผาก็ยิ่งใหญ่'],
        ['คาถาของพี่กิลด์คือข้อไหน',['หยุด หายใจ มอง แล้วค่อยทำ','วิ่ง หลบ ซ่อน แล้วค่อยร้อง','ดิ้น ดึง กัด แล้วค่อยหนี'],'ตั้งสติก่อน แล้วเราจะคิดออก']],
-    k:'มีเรื่องไหนที่เรากลัว แต่ก็ยังลองทำ?' }
+    k:'มีเรื่องไหนที่เรากลัว แต่ก็ยังลองทำ?' },
+  { id:'mars', yt:'hQLwDzMe51Q', t:'ไปสำรวจดาวอังคาร', w:['ไปสำรวจ','ดาวอังคาร'], len:'5 นาที 18 วินาที', c:'#F2AE94', d:'#A3452A', l:'#FFEFE8',
+    s:'จิ๋ว หุ่นยนต์ตัวน้อย ติดทรายอยู่บนดาวอังคาร ใครจะไปช่วยได้ทัน?',
+    q:[['ทำไมดาวอังคารเป็นสีแดง',['ฝุ่นมีเหล็กขึ้นสนิม','มีไฟไหม้ทั้งดวง','มีดอกไม้สีแดงเต็มไปหมด'],'ฝุ่นบนดาวอังคารมีเหล็กขึ้นสนิม เหมือนตะปูเก่า'],
+       ['ทำไมต้องใส่ชุดอวกาศบนดาวอังคาร',['ข้างนอกไม่มีอากาศให้หายใจ','ข้างนอกมีฝนตกหนัก','จะได้กระโดดสูงขึ้น'],'คนหายใจบนดาวอังคารไม่ได้ ชุดอวกาศช่วยให้มีอากาศหายใจ'],
+       ['จิ๋วติดทราย ต้องทำอะไรเป็นอย่างแรก',['หยุดหมุนล้อ','เร่งล้อให้แรงขึ้น','วิ่งหนีพายุ'],'ยิ่งเร่งล้อ จิ๋วยิ่งจม จึงต้องหยุดก่อน']],
+    k:'ถ้าได้ไปดาวอังคาร เราอยากไปดูอะไร?' }
 ];
 const $ = (s,e=document) => e.querySelector(s), YT = 'https://www.youtube-nocookie.com';
 const nb = s => s.w.map(x => '<span class="nb">'+x+'</span>').join('');   /* w = ชื่อแบ่งคำ กันจอแคบตัดกลางคำ */
-const kw = t => t.replace(/แกทเตอร์|กิลด์|เส้นชัย|หมาป่า|ราชสีห์|กระต่าย|น้องเล็ก|พี่รอง|พี่ใหญ่|นายพราน|ตะเกียง|คนร้าย/g, '<span class="nb">$&</span>');
+const kw = t => t.replace(/แกทเตอร์|กิลด์|เส้นชัย|หมาป่า|ราชสีห์|กระต่าย|น้องเล็ก|พี่รอง|พี่ใหญ่|นายพราน|ตะเกียง|คนร้าย|ดาวอังคาร|หุ่นยนต์/g, '<span class="nb">$&</span>');
 $('#mute').onclick = () => { if(window.KP) KP.setMuted(!KP.isMuted()); };
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function speak(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='th-TH'; u.rate=.9; speechSynthesis.speak(u); }
