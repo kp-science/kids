@@ -26,7 +26,7 @@ h1,h2,h3,.tt{font-family:'Mali',sans-serif;line-height:1.35}
 .hero{display:flex;align-items:center;gap:20px;background:#EAF4FF;border-radius:30px;padding:18px 22px;margin-bottom:16px}
 .hero img{width:150px;height:150px;border-radius:50%;flex:none;background:#fff}
 .hero h1{font-size:1.7rem;color:#2A6698}
-.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
 .pick a{text-decoration:none;color:inherit;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(58,51,80,.08);font:700 1rem/1.4 'Mali',sans-serif;text-align:center}
 .pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .pick a>span{display:block;padding:8px 6px 10px}
@@ -95,11 +95,17 @@ const STORIES = [
     q:[['ทำไมดาวอังคารเป็นสีแดง',['ฝุ่นมีเหล็กขึ้นสนิม','มีไฟไหม้ทั้งดวง','มีดอกไม้สีแดงเต็มไปหมด'],'ฝุ่นบนดาวอังคารมีเหล็กขึ้นสนิม เหมือนตะปูเก่า'],
        ['ทำไมต้องใส่ชุดอวกาศบนดาวอังคาร',['ข้างนอกไม่มีอากาศให้หายใจ','ข้างนอกมีฝนตกหนัก','จะได้กระโดดสูงขึ้น'],'คนหายใจบนดาวอังคารไม่ได้ ชุดอวกาศช่วยให้มีอากาศหายใจ'],
        ['จิ๋วติดทราย ต้องทำอะไรเป็นอย่างแรก',['หยุดหมุนล้อ','เร่งล้อให้แรงขึ้น','วิ่งหนีพายุ'],'ยิ่งเร่งล้อ จิ๋วยิ่งจม จึงต้องหยุดก่อน']],
-    k:'ถ้าได้ไปดาวอังคาร เราอยากไปดูอะไร?' }
+    k:'ถ้าได้ไปดาวอังคาร เราอยากไปดูอะไร?' },
+  { id:'redhood', yt:'c0utfDaM3FA', t:'หนูน้อยหมวกแดง 3D', w:['หนูน้อย','หมวกแดง 3D'], len:'7 นาที 48 วินาที', c:'#F0A0AE', d:'#A8324A', l:'#FFECEF',
+    s:'คุณยายบนเตียงหูใหญ่ ตาโต แถมมีหางด้วย! แล้วคุณยายตัวจริงหายไปไหน?',
+    q:[['หมาป่ามานอนบนเตียงคุณยายทำไม',['คุณยายจ้างให้นอนแทน','แอบเข้ามานอนเล่น','กินคุณยายไปแล้ว'],'หมาป่ามีสัญญาจ้างที่คุณยายเซ็น ค่าจ้างเป็นพายหนึ่งถาด'],
+       ['กากเพชร พลาสเตอร์ และรอยล้อ บอกว่าคุณยายไปทำอะไร',['ไปซ้อมเล่นสเกต','ไปขายรถเข็น','ไปหาหมอ'],'รอยล้อมาจากสเกต ส่วนพลาสเตอร์ใช้ตอนคุณยายล้ม'],
+       ['ทำไมคุณยายต้องแอบไปซ้อม',['อยากเล่นกับหลานในวันเกิด','อยากไปแข่งที่งานวัด','อยากหนีหมาป่า'],'หลานเคยบอกว่าวันเกิดปีนี้อยากเล่นสเกตกับยาย คุณยายจำได้']],
+    k:'ถ้าจะออกจากบ้าน เราควรบอกใครบ้าง?' }
 ];
 const $ = (s,e=document) => e.querySelector(s), YT = 'https://www.youtube-nocookie.com';
 const nb = s => s.w.map(x => '<span class="nb">'+x+'</span>').join('');   /* w = ชื่อแบ่งคำ กันจอแคบตัดกลางคำ */
-const kw = t => t.replace(/แกทเตอร์|กิลด์|เส้นชัย|หมาป่า|ราชสีห์|กระต่าย|น้องเล็ก|พี่รอง|พี่ใหญ่|นายพราน|ตะเกียง|คนร้าย|ดาวอังคาร|หุ่นยนต์/g, '<span class="nb">$&</span>');
+const kw = t => t.replace(/แกทเตอร์|กิลด์|เส้นชัย|หมาป่า|ราชสีห์|กระต่าย|น้องเล็ก|พี่รอง|พี่ใหญ่|นายพราน|ตะเกียง|คนร้าย|ดาวอังคาร|หุ่นยนต์|คุณยาย|พลาสเตอร์|วันเกิด/g, '<span class="nb">$&</span>');
 $('#mute').onclick = () => { if(window.KP) KP.setMuted(!KP.isMuted()); };
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function speak(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='th-TH'; u.rate=.9; speechSynthesis.speak(u); }
