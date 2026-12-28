@@ -606,16 +606,45 @@ const MATERIALS = [
     d:'คละข้อง่ายถึงยากครบ 3 หน่วย · ทำเป็นชุดสุดท้ายก่อนวันสอบ',
     tags:['ป.1','15 ข้อ','คละทุกระดับ','สุ่มใหม่ทุกรอบ'] },
 
-  { t:'เพลงภาษาอังกฤษ แตะตามจังหวะ', g:'ภาษาอังกฤษ', url:'brain/rhythm.html#eng', icon:'🎧',
-    d:'ร้องตามเพลงสนุก ๆ แล้วแตะแผ่นโน้ตตามคำร้อง Days of the Week (EDM) · Months of the Year (ดิสโก้) · Colors (เคป๊อป) · Numbers 1–20 (ฟังก์) · Animals & Sounds (โซคา) · Body Parts (ร็อกแอนด์โรล) · มีเพลงใหม่เพิ่มเรื่อย ๆ แต่ละเพลงคนละแนว',
-    tags:['มีเพลง','ร้องตาม'] },
-  { t:'สวนคำศัพท์อังกฤษ Unit 1–5', g:'ภาษาอังกฤษ', url:'english/word-quest.html', icon:'🌱',
-    d:'At School · Let\'s Play · Pet Show · Lunchtime · Free Time — รู้จักคำ ฟังแล้วแตะ ภาพปริศนา สะกดคำ ต่อประโยค ถาม-ตอบ ฝึกพูด บทสนทนากับเพนนีเพนกวิน (เครื่องฟังแล้วตรวจให้) · ทบทวนแบบเว้นระยะ คำที่จำได้แล้วต้นไม้จะโต',
-    tags:['ป.1','5 Unit','สะกดคำ','ฝึกพูด','บทสนทนา'] },
-
-  { t:'ทบทวนก่อนสอบ ป.1', g:'ภาษาอังกฤษ', url:'english/p1-review.html', icon:'A',
-    d:'Unit 1 At School — Colors · Unit 1 At School — School Things · Unit 1 At School — Senses · Unit 2 Let\'s Play — Toys & Shapes · Unit 3 Pet Show — Pets & Nature · Unit 3–4 Numbers & Food for Lunch',
-    tags:['ป.1','6 ชุด','ตรวจคำตอบทันที'] },
+  /* อังกฤษ: เรียงตาม Unit ของหนังสือ · #u1..#u5 เปิดสวนคำศัพท์ตรง Unit · #s1..#s6 เปิดใบทบทวนตรงชุด */
+  { t:'สวนคำศัพท์', g:'ภาษาอังกฤษ', sub:'Unit 1 At School ที่โรงเรียน', step:1, stn:'เรียนคำ', url:'english/word-quest.html#u1', icon:'🌱',
+    d:'รู้จักคำ ฟังแล้วแตะ ภาพปริศนา สะกดคำ ต่อประโยค ถามตอบ ฝึกพูด และบทสนทนา ของ Unit 1 At School ที่โรงเรียน', tags:['ป.1','ฝึกพูด'] },
+  { t:'Colors สี', g:'ภาษาอังกฤษ', sub:'Unit 1 At School ที่โรงเรียน', step:2, stn:'ทบทวน', url:'english/p1-review.html#s1', icon:'🎨',
+    d:'ทำแล้วตรวจคำตอบทันที', tags:['ป.1','ตรวจคำตอบทันที'] },
+  { t:'School Things ของในโรงเรียน', g:'ภาษาอังกฤษ', sub:'Unit 1 At School ที่โรงเรียน', step:2, stn:'ทบทวน', url:'english/p1-review.html#s2', icon:'🎒',
+    d:'ทำแล้วตรวจคำตอบทันที', tags:['ป.1','ตรวจคำตอบทันที'] },
+  { t:'Senses ประสาทสัมผัส', g:'ภาษาอังกฤษ', sub:'Unit 1 At School ที่โรงเรียน', step:2, stn:'ทบทวน', url:'english/p1-review.html#s3', icon:'👀',
+    d:'ทำแล้วตรวจคำตอบทันที', tags:['ป.1','ตรวจคำตอบทันที'] },
+  { t:'สวนคำศัพท์', g:'ภาษาอังกฤษ', sub:'Unit 2 Let\'s Play ของเล่น', step:1, stn:'เรียนคำ', url:'english/word-quest.html#u2', icon:'🌱',
+    d:'รู้จักคำ ฟังแล้วแตะ ภาพปริศนา สะกดคำ ต่อประโยค ถามตอบ ฝึกพูด และบทสนทนา ของ Unit 2 Let\'s Play ของเล่น', tags:['ป.1','ฝึกพูด'] },
+  { t:'Toys & Shapes ของเล่นและรูปทรง', g:'ภาษาอังกฤษ', sub:'Unit 2 Let\'s Play ของเล่น', step:2, stn:'ทบทวน', url:'english/p1-review.html#s4', icon:'🔷',
+    d:'ทำแล้วตรวจคำตอบทันที', tags:['ป.1','ตรวจคำตอบทันที'] },
+  { t:'สวนคำศัพท์', g:'ภาษาอังกฤษ', sub:'Unit 3 Pet Show สัตว์เลี้ยง', step:1, stn:'เรียนคำ', url:'english/word-quest.html#u3', icon:'🌱',
+    d:'รู้จักคำ ฟังแล้วแตะ ภาพปริศนา สะกดคำ ต่อประโยค ถามตอบ ฝึกพูด และบทสนทนา ของ Unit 3 Pet Show สัตว์เลี้ยง', tags:['ป.1','ฝึกพูด'] },
+  { t:'Pets & Nature สัตว์เลี้ยงและธรรมชาติ', g:'ภาษาอังกฤษ', sub:'Unit 3 Pet Show สัตว์เลี้ยง', step:2, stn:'ทบทวน', url:'english/p1-review.html#s5', icon:'🐾',
+    d:'ทำแล้วตรวจคำตอบทันที', tags:['ป.1','ตรวจคำตอบทันที'] },
+  { t:'สวนคำศัพท์', g:'ภาษาอังกฤษ', sub:'Unit 4 Lunchtime มื้อกลางวัน', step:1, stn:'เรียนคำ', url:'english/word-quest.html#u4', icon:'🌱',
+    d:'รู้จักคำ ฟังแล้วแตะ ภาพปริศนา สะกดคำ ต่อประโยค ถามตอบ ฝึกพูด และบทสนทนา ของ Unit 4 Lunchtime มื้อกลางวัน', tags:['ป.1','ฝึกพูด'] },
+  { t:'Numbers & Food ตัวเลขและอาหาร', g:'ภาษาอังกฤษ', sub:'Unit 4 Lunchtime มื้อกลางวัน', also:'Unit 3 Pet Show สัตว์เลี้ยง', step:2, stn:'ทบทวน', url:'english/p1-review.html#s6', icon:'🔢',
+    d:'ทำแล้วตรวจคำตอบทันที', tags:['ป.1','ตรวจคำตอบทันที'] },
+  { t:'สวนคำศัพท์', g:'ภาษาอังกฤษ', sub:'Unit 5 Free Time เวลาว่าง', step:1, stn:'เรียนคำ', url:'english/word-quest.html#u5', icon:'🌱',
+    d:'รู้จักคำ ฟังแล้วแตะ ภาพปริศนา สะกดคำ ต่อประโยค ถามตอบ ฝึกพูด และบทสนทนา ของ Unit 5 Free Time เวลาว่าง', tags:['ป.1','ฝึกพูด'] },
+  { t:'ฟังประโยค I like apples.', g:'ภาษาอังกฤษ', sub:'พูดเป็นประโยค เรื่องของกิน', step:1, stn:'ฟัง', url:'english/speak/Listen.html', icon:'👂',
+    d:'ฟังกิลด์กับแกทเตอร์พูดเรื่องของกิน แล้วแตะภาพ', tags:['ป.1','มีเสียง'] },
+  { t:'พูดตาม เปลี่ยนคำ และเล่นเกม', g:'ภาษาอังกฤษ', sub:'พูดเป็นประโยค เรื่องของกิน', step:2, stn:'พูดและเล่น', url:'english/speak/Food.html', icon:'🍰',
+    d:'พูดตาม เปลี่ยนคำในประโยค คุยกัน และเกมจับคู่ ร้านของกิน ประกอบคำ ประกอบประโยค', tags:['ป.1','ฝึกพูด','เกม'] },
+  { t:'เช็กความสามารถ 17 ข้อ', g:'ภาษาอังกฤษ', sub:'พูดเป็นประโยค เรื่องของกิน', step:3, stn:'ทดสอบ', url:'english/speak/Check.html', icon:'⭐',
+    d:'ลองทำเอง ฟัง อ่าน เขียน และพูด', tags:['ป.1','17 ข้อ'] },
+  { t:'เพลงสะกดคำ cake milk fish rice', g:'ภาษาอังกฤษ', sub:'ร้องเพลงภาษาอังกฤษ', step:1, stn:'ร้องตาม มีคลิป', url:'english/speak/Abc.html', icon:'🎬',
+    d:'ร้องสะกดทีละตัวอักษรกับกิลด์และแกทเตอร์ มีคลิปให้ดู', tags:['ป.1','มีเพลง','มีคลิป'] },
+  { t:'เพลงชอบไหม Do you like', g:'ภาษาอังกฤษ', sub:'ร้องเพลงภาษาอังกฤษ', step:2, stn:'ร้องตาม', url:'english/speak/Song.html', icon:'🍌',
+    d:'ร้องถามตอบว่าชอบกินอะไร', tags:['ป.1','มีเพลง'] },
+  { t:'เพลงแตะตามจังหวะ', g:'ภาษาอังกฤษ', sub:'ร้องเพลงภาษาอังกฤษ', step:3, stn:'เล่นตามเพลง', url:'brain/rhythm.html#eng', icon:'🎧',
+    d:'ร้องตามแล้วแตะแผ่นโน้ต Days of the Week · Months of the Year · Colors · Numbers 1–20 · Animals & Sounds · Body Parts', tags:['ป.1','มีเพลง'] },
+  { t:'รดน้ำสวนคำศัพท์ ทบทวนคำที่เรียนแล้ว', g:'ภาษาอังกฤษ', sub:'ทบทวนรวมทุก Unit', step:1, stn:'ทบทวน', url:'english/word-quest.html', icon:'🌱',
+    d:'รวมคำทั้ง 5 Unit ทบทวนแบบเว้นระยะ คำที่จำได้แล้วต้นไม้จะโต', tags:['ป.1','5 Unit'] },
+  { t:'ใบทบทวนก่อนสอบ ครบ 6 ชุด', g:'ภาษาอังกฤษ', sub:'ทบทวนรวมทุก Unit', step:2, stn:'ทบทวน', url:'english/p1-review.html', icon:'📝',
+    d:'Colors · School Things · Senses · Toys & Shapes · Pets & Nature · Numbers & Food', tags:['ป.1','6 ชุด','ตรวจคำตอบทันที'] },
 
   /* นิทานแกทเตอร์กับกิลด์ เรื่องใหม่ = เพิ่ม 1 แถว + 1 ก้อนใน story/gather-guild.html */
   { t:'คดีกระต่ายกับเต่า', g:'นิทาน', url:'story/gather-guild.html#rabbit', cover:'img/clips/gg-rabbit.webp', icon:'🐰',
@@ -736,6 +765,14 @@ const SUBGROUPS = {
   'บทที่ 13 การลบ ตัวตั้งไม่เกิน 100': { book:'เล่ม 2', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'➖' },
   'บทที่ 14 โจทย์ปัญหาการบวกและการลบ': { book:'เล่ม 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🧩' },
   'ข้อสอบเตรียมสอบ คณิต': { exam:true, c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🧮', note:'5 ชุด เรียงจากง่ายไปยาก ทุกชุดครบทุกเรื่อง ทำชุด 1 ก่อน' },
+  'Unit 1 At School ที่โรงเรียน': { book:'ตามหนังสือ', unit:'Unit 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🏫' },
+  "Unit 2 Let's Play ของเล่น": { book:'ตามหนังสือ', unit:'Unit 2', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🧸' },
+  'Unit 3 Pet Show สัตว์เลี้ยง': { book:'ตามหนังสือ', unit:'Unit 3', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🐶' },
+  'Unit 4 Lunchtime มื้อกลางวัน': { book:'ตามหนังสือ', unit:'Unit 4', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'🍱' },
+  'Unit 5 Free Time เวลาว่าง': { book:'ตามหนังสือ', unit:'Unit 5', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'⚽' },
+  'พูดเป็นประโยค เรื่องของกิน': { book:'พูดและร้องเพลง', unit:'กับกิลด์และแกทเตอร์', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'💬' },
+  'ร้องเพลงภาษาอังกฤษ': { book:'พูดและร้องเพลง', unit:'เลือกเพลงที่ชอบ', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🎵' },
+  'ทบทวนรวมทุก Unit': { exam:true, c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'📝', note:'ทำหลังเรียนจบหลาย Unit หรือก่อนวันสอบ' },
   'เกมฝึกสมอง': { c:'#8EE0D2', d:'#1F7A70', l:'#DDF6F2', e:'🧠', note:'เริ่มต้นตรงนี้ เล่นง่าย สนุก' },
   'เกมท้าทาย':  { c:'#FFB38A', d:'#B4551C', l:'#FFF2EA', e:'🔥', note:'ยากขึ้นอีกขั้น ต้องคิดหลายชั้น' },
   'เกมคณิตสร้างบล็อก': { c:'#C9A8FF', d:'#5E3FB8', l:'#F4EFFF', e:'🧱', note:'ตอบโจทย์เลขเพื่อสร้างของตามแบบ' },
@@ -867,7 +904,7 @@ function unitBox(g, name, items){
 /* วิชาที่มีหนังสือ (SUBGROUPS ใส่ book): แท็บ เล่ม 1 · เล่ม 2 · ข้อสอบรวม · เสริม → แตะบทเพื่อกางขั้น
    จำแท็บและบทล่าสุดไว้ต่อวิชา (kids-shelf) กลับมาจะเปิดที่เดิม */
 let shelf = {}; try{ shelf = JSON.parse(localStorage.getItem('kids-shelf')) || {}; }catch(e){}
-const chapNo = n => +(/บทที่ (\d+)/.exec(n)||[0,0])[1];
+const chapNo = n => +(/(?:บทที่|Unit) (\d+)/.exec(n)||[0,0])[1];
 function bookPage(g, items, want){
   const names = [...new Set(items.map(x => x.sub).filter(Boolean))], info = n => SUBGROUPS[n] || {};
   const books = [...new Set(names.map(n => info(n).book).filter(Boolean))].sort();
@@ -883,7 +920,7 @@ function bookPage(g, items, want){
   const chapter = (n, on) => {
     const list = items.filter(x => x.sub===n || x.also===n).sort((a,b) => (a.step||2)-(b.step||2));
     return '<section class="unit chap" data-unit="'+esc(n)+'" style="'+vars(info(n))+'">'+
-      '<button type="button" class="uh" aria-expanded="'+on+'"><span class="ui">'+chapNo(n)+'</span><span class="un"><b>'+esc(n.replace(/^บทที่ \d+ /,''))+'</b><small>'+(info(n).unit||'บทที่ '+chapNo(n))+' · '+list.length+' อย่าง</small></span><span class="uv" aria-hidden="true">›</span></button>'+
+      '<button type="button" class="uh" aria-expanded="'+on+'"><span class="ui">'+(chapNo(n)||info(n).e)+'</span><span class="un"><b>'+esc(n.replace(/^(บทที่|Unit) \d+ /,''))+'</b><small>'+(info(n).unit||'บทที่ '+chapNo(n))+' · '+list.length+' อย่าง</small></span><span class="uv" aria-hidden="true">›</span></button>'+
       (on ? list.map((x,i) => '<a class="srow" href="'+esc(x.url)+'"><span class="num">'+(i+1)+'</span><span class="sic">'+esc(x.icon||'')+'</span><span class="st"><small>'+esc(x.stn||STEPS[x.step||2])+'</small>'+esc(x.t)+'</span><span class="sgo">เริ่ม ▶</span></a>').join('') : '')+'</section>';
   };
   function draw(){
