@@ -322,6 +322,9 @@ textarea.free{border:2px dashed #E6E0EE;background:#FDFCFF;border-radius:16px}
 .sayb{flex:none;width:58px;border:2px solid var(--line);background:#fff;border-radius:12px;
   font-size:1.15rem;line-height:1;display:grid;place-items:center;cursor:pointer}
 .sayb:active{transform:scale(.96)}
+/* ปุ่มปิดเสียงอยู่บนแถบบน จะได้ไม่ทับปุ่มฟังของข้อ */
+#kp-mute{top:calc(5px + env(safe-area-inset-top))!important;bottom:auto!important;right:calc(12px + env(safe-area-inset-right))!important;width:42px!important;height:42px!important;font-size:20px!important}
+@media(max-width:890px){.top .in{padding-right:66px}}
 </style></head><body>
 <div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><b>⭐</b><b>☁️</b><b>✨</b><b>🌸</b></div>
 <div class="top" id="top"></div>

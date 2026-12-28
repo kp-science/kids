@@ -410,6 +410,9 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pick=a=>a[rnd(a.length)];
 const art=w=>/^[aeiou]/i.test(w)?'an':'a';
+/* คำที่นับไม่ได้ในบทเรียนนี้ ไม่ใส่ a/an เช่น It's paper. · I have chicken. */
+const MASS=['paper','fish','chicken','steak','peas'];
+const aw=w=>MASS.includes(w)?w:art(w)+' '+w;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 
@@ -586,6 +589,8 @@ const PREP_OBJ={ in:[['bag','🎒'],['box','📦'],['hat','👒']], on:[['bag','
 const LIKE=[]; // สร้างทีหลัง
 const FOODS_A=()=>G(3,'food').filter(x=>!['peas','cheese sandwich'].includes(x.w));
 const ANY={apple:'apples',banana:'bananas',cake:'cake',pizza:'pizza',sausage:'sausages',fish:'fish',chicken:'chicken',peas:'peas',steak:'steak',carrot:'carrots','cheese sandwich':'cheese sandwiches'};
+/* ลักษณนามไทย */
+const THC={ball:'ลูก',car:'คัน',kite:'ตัว',monster:'ตัว',plane:'ลำ',apple:'ผล',banana:'ผล',carrot:'หัว',cake:'ชิ้น',sausage:'ชิ้น'};
 const COUNTABLE=['apple','banana','carrot','cake','sausage'];
 const ACTS=()=>G(4,'act');
 function weekPlan(){ return shuf(ACTS()).slice(0,7); }
@@ -593,10 +598,10 @@ function weekPic(plan,hi){ return '<span class="pic"><span class="week">'+plan.m
 
 const BUILD=[
  /* Unit 1 */
- [ ()=>{ const x=pick(G(0,'sch')); return {en:"It's "+art(x.w)+' '+x.w+'.', th:'มันคือ'+x.th, p:x.p, decoy:art(x.w)==='a'?'an':'a', x}; },
-   ()=>{ const x=pick(G(0,'sch')); return {en:'Is it '+art(x.w)+' '+x.w+'?', th:'มันคือ'+x.th+'ใช่ไหม', p:x.p, decoy:'this', x}; },
+ [ ()=>{ const x=pick(G(0,'sch')); return {en:"It's "+aw(x.w)+'.', th:'มันคือ'+x.th, p:x.p, decoy:art(x.w)==='a'?'an':'a', x}; },
+   ()=>{ const x=pick(G(0,'sch')); return {en:'Is it '+aw(x.w)+'?', th:'มันคือ'+x.th+'ใช่ไหม', p:x.p, decoy:'are', x}; },
    ()=>{ const x=W(0,pick(['book','bag','notebook','pencil case'])), o=rnd(2); return {en:(o?'Open':'Close')+' your '+x.w+', please.', th:(o?'เปิด':'ปิด')+x.th+'ของเธอหน่อยนะ', p:x.p, decoy:o?'Close':'Open', x}; },
-   ()=>{ const x=W(0,pick(['pen','pencil','ruler','eraser'])); return {en:'Pass me '+art(x.w)+' '+x.w+', please.', th:'ส่ง'+x.th+'ให้หน่อยนะ', p:x.p, decoy:'your', x}; },
+   ()=>{ const x=W(0,pick(['pen','pencil','ruler','eraser'])); return {en:'Pass me '+aw(x.w)+', please.', th:'ส่ง'+x.th+'ให้หน่อยนะ', p:x.p, decoy:'your', x}; },
    ()=>({en:'Sit at your desk, please.', th:'นั่งที่โต๊ะของเธอหน่อยนะ', p:'#desk', decoy:'on', x:W(0,'desk')}),
    ()=>{ const x=W(0,pick(['book','ruler','pencil','notebook'])), o=rnd(2); return {en:(o?'Take out':'Put away')+' your '+x.w+', please.', th:(o?'หยิบ'+x.th+'ออกมา':'เก็บ'+x.th)+'หน่อยนะ', p:x.p, decoy:'my', x}; } ],
  /* Unit 2 */
@@ -604,7 +609,7 @@ const BUILD=[
    ()=>{ const p=person(); return {en:(p.boy?'He':'She')+"'s "+NUMW[p.age]+'.', th:(p.boy?'เขา':'เธอ')+'อายุ '+p.age+' ขวบ', p:profPic(p), decoy:p.boy?"She's":"He's"}; },
    ()=>{ const p=person(), a=p.boy?'His':'Her'; return {en:a+" favorite toy's "+a.toLowerCase()+' '+p.toy.w+'.', th:'ของเล่นที่'+(p.boy?'เขา':'เธอ')+'ชอบที่สุดคือ'+p.toy.th, p:profPic(p), decoy:p.boy?'her':'his', x:p.toy}; },
    ()=>{ const p=person(); return {en:"What's "+(p.boy?'his':'her')+' favorite toy?', th:'ของเล่นที่'+(p.boy?'เขา':'เธอ')+'ชอบที่สุดคืออะไร', p:profPic(p), decoy:p.boy?'her':'his'}; },
-   ()=>{ const k=pick(['big','small']), t=W(1,pick(['ball','car','kite','monster','plane'])); return {en:"It's a "+k+' '+t.w+'.', th:'มันคือ'+t.th+(k==='big'?'อันใหญ่':'อันเล็ก'), p:'cmp:'+t.p+':'+k, decoy:k==='big'?'small':'big', x:W(1,k)}; },
+   ()=>{ const k=pick(['big','small']), t=W(1,pick(['ball','car','kite','monster','plane'])); return {en:"It's a "+k+' '+t.w+'.', th:'มันคือ'+t.th+THC[t.w]+(k==='big'?'ใหญ่':'เล็ก'), p:'cmp:'+t.p+':'+k, decoy:k==='big'?'small':'big', x:W(1,k)}; },
    ()=>{ const k=pick(['long','short']); return {en:"It's a "+k+' train.', th:'มันคือรถไฟขบวน'+(k==='long'?'ยาว':'สั้น'), p:'cmp:🚃:'+k, decoy:k==='long'?'short':'long', x:W(1,k)}; } ],
  /* Unit 3 */
  [ ()=>{ const a=pick(G(2,'ani')), pr=pick(['in','on','under']), o=pick(PREP_OBJ[pr]); return {en:'The '+a.w+"'s "+pr+' my '+o[0]+'.', th:a.th+'อยู่'+W(2,pr).th.split(' ')[0]+o[0].replace('bag','กระเป๋า').replace('box','กล่อง').replace('hat','หมวก').replace('chair','เก้าอี้').replace('bed','เตียง')+'ของฉัน', p:scene(a.p,o[1],pr), decoy:pick(['in','on','under'].filter(z=>z!==pr)), x:W(2,pr)}; },
@@ -613,11 +618,11 @@ const BUILD=[
    ()=>{ const a=pick(G(2,'ani')); return {en:"Where's the "+a.w+'?', th:a.th+'อยู่ที่ไหน', p:a.p, decoy:"What's", x:a}; },
    ()=>{ const a=pick(G(2,'ani')), n=2+rnd(8); return {en:'There are '+NUMW[n]+' '+PL(a.w)+'.', th:'มี'+a.th+' '+n+' ตัว', p:many(a.p,n), decoy:'is', x:a}; } ],
  /* Unit 4 */
- [ ()=>{ const x=pick(FOODS_A()); return {en:'I have '+art(x.w)+' '+x.w+'.', th:'ฉันมี'+x.th, p:x.p, decoy:"don't", x}; },
-   ()=>{ const x=pick(FOODS_A()); return {en:"I don't have "+art(x.w)+' '+x.w+'.', th:'ฉันไม่มี'+x.th, p:'<span class="pic"><span class="nope">'+pic(x.p)+'</span></span>', decoy:'any', x}; },
+ [ ()=>{ const x=pick(FOODS_A()); return {en:'I have '+aw(x.w)+'.', th:'ฉันมี'+x.th, p:x.p, decoy:"don't", x}; },
+   ()=>{ const x=pick(FOODS_A()); return {en:"I don't have "+aw(x.w)+'.', th:'ฉันไม่มี'+x.th, p:'<span class="pic"><span class="nope">'+pic(x.p)+'</span></span>', decoy:MASS.includes(x.w)?'a':'any', x}; },
    ()=>{ const x=pick(G(3,'food')); return {en:'Do we have any '+ANY[x.w]+'?', th:'เรามี'+x.th+'ไหม', p:x.p, decoy:'a', x}; },
    ()=>{ const x=pick(G(3,'food')); return {en:"We don't have any "+ANY[x.w]+'.', th:'เราไม่มี'+x.th+'เลย', p:'<span class="pic"><span class="nope">'+pic(x.p)+'</span></span>', decoy:'a', x}; },
-   ()=>{ const x=W(3,pick(COUNTABLE)), n=11+rnd(10); return {en:'I have '+NUMW[n]+' '+PL(x.w)+'.', th:'ฉันมี'+x.th+' '+n+' ชิ้น', p:many(x.p,n), decoy:NUMW[n===20?19:n+1], x:W(3,NUMW[n])}; } ],
+   ()=>{ const x=W(3,pick(COUNTABLE)), n=11+rnd(10); return {en:'I have '+NUMW[n]+' '+PL(x.w)+'.', th:'ฉันมี'+x.th+' '+n+' '+THC[x.w], p:many(x.p,n), decoy:NUMW[n===20?19:n+1], x:W(3,NUMW[n])}; } ],
  /* Unit 5 */
  [ ()=>{ const a=pick(ACTS()), d=rnd(7); return {en:'I '+a.w+' on '+DAYS[d]+'s.', th:'ฉัน'+a.th+'ทุก'+W(4,DAYS[d]).th, p:[a.p,'day:'+d], decoy:a.w.startsWith('go')?'play':a.w.startsWith('play')?'go':'play', x:W(4,DAYS[d])}; },
    ()=>{ const a=pick(ACTS()); return {en:'Do you '+a.w.replace('my','your')+' on the weekend?', th:'เธอ'+a.th+'ช่วงวันเสาร์อาทิตย์ไหม', p:[a.p,'🗓️'], decoy:'I', x:a}; },
@@ -629,10 +634,10 @@ function mc(p,q,th,right,wrongs,x,extra){ return Object.assign({p,q,th,opts:[rig
 const QA=[
  /* Unit 1 */
  [ ()=>{ const s=G(0,'sch'), x=pick(s), same=rnd(2)===0, y=same?x:pick(s.filter(z=>z!==x)), z=pick(s.filter(v=>v!==x&&v!==y));
-     const q='Is it '+art(y.w)+' '+y.w+'?';
+     const q='Is it '+aw(y.w)+'?';
      return same ? mc(x.p,q,'มันคือ'+y.th+'ใช่ไหม','Yes, it is.',["No, it isn't.",'Yes, I do.'],x)
-                 : mc(x.p,q,'มันคือ'+y.th+'ใช่ไหม',"No, it isn't. It's "+art(x.w)+' '+x.w+'.',['Yes, it is.',"No, it isn't. It's "+art(z.w)+' '+z.w+'.'],x); },
-   ()=>{ const s=G(0,'sch'), [x,y,z]=shuf(s); return mc(x.p,"What's this?",'นี่คืออะไร',"It's "+art(x.w)+' '+x.w+'.',["It's "+art(y.w)+' '+y.w+'.',"It's "+art(z.w)+' '+z.w+'.'],x); },
+                 : mc(x.p,q,'มันคือ'+y.th+'ใช่ไหม',"No, it isn't. It's "+aw(x.w)+'.',['Yes, it is.',"No, it isn't. It's "+aw(z.w)+'.'],x); },
+   ()=>{ const s=G(0,'sch'), [x,y,z]=shuf(s); return mc(x.p,"What's this?",'นี่คืออะไร',"It's "+aw(x.w)+'.',["It's "+aw(y.w)+'.',"It's "+aw(z.w)+'.'],x); },
    ()=>{ const L=[['👃🌸','smell','I smell a flower.'],['👂🎵','listen','I listen to a song.'],['👅🍦','taste','I taste ice cream.'],['👀📺','look','I look at the TV.'],['✋🐶','touch','I touch the dog.']];
      const [a,b,c]=shuf(L); return mc(a[0],'What do you do?','เธอทำอะไรอยู่',a[2],[b[2],c[2]],W(0,a[1])); } ],
  /* Unit 2 */
@@ -654,17 +659,17 @@ const QA=[
    ()=>{ const a=pick(G(2,'ani')), n=2+rnd(8), n2=n===9?7:n+1, n3=n===2?4:n-1;
      return mc(many(a.p,n),'How many '+PL(a.w)+'?','มี'+a.th+'กี่ตัว','There are '+NUMW[n]+' '+PL(a.w)+'.',['There are '+NUMW[n2]+' '+PL(a.w)+'.','There are '+NUMW[n3]+' '+PL(a.w)+'.'],a); },
    ()=>{ const L=[['🐟','water','The fish needs water.'],['🐦','food','The bird needs food.'],['🕷️','shelter','The spider needs shelter.'],['🦆','pond','The duck needs a pond.']];
-     const [a,b,c]=shuf(L); return mc(a[0]+pic(W(2,a[1]).p).replace(/<\/?span[^>]*>/g,''),'What does it need?','สัตว์นี้ต้องการอะไร',a[2],[b[2].replace(/^The \w+/,'The '+a[2].split(' ')[1]),c[2].replace(/^The \w+/,'The '+a[2].split(' ')[1])],W(2,a[1])); } ],
+     const a=pick(L), nm=a[2].split(' ')[1], [b,c]=shuf(['a ruler','a pencil','a bike','a kite','a notebook']); return mc(a[0]+pic(W(2,a[1]).p).replace(/<\/?span[^>]*>/g,''),'What does it need?','สัตว์นี้ต้องการอะไร',a[2],['The '+nm+' needs '+b+'.','The '+nm+' needs '+c+'.'],W(2,a[1])); } ],
  /* Unit 4 */
  [ ()=>{ const f=shuf(G(3,'food')), inB=f.slice(0,4), x=rnd(2)===0?pick(inB):pick(f.slice(4)), has=inB.includes(x);
      return mc('<span class="pic"><span class="basket">'+inB.map(y=>pic(y.p)).join('')+'</span></span>','Do we have any '+ANY[x.w]+'?','เรามี'+x.th+'ไหม',has?'Yes, we do.':"No, we don't.",[has?"No, we don't.":'Yes, we do.','Yes, it is.'],x); },
    ()=>{ const f=shuf(FOODS_A()), inB=f.slice(0,3), x=inB[0], y=f[4];
      return mc('<span class="pic"><span class="basket lunch">'+shuf(inB).map(z=>pic(z.p)).join('')+'</span></span>','My lunch box','ประโยคไหนตรงกับกล่องข้าวนี้',
-       'I have '+art(x.w)+' '+x.w+'.',['I have '+art(y.w)+' '+y.w+'.',"I don't have "+art(x.w)+' '+x.w+'.'],x); },
+       'I have '+aw(x.w)+'.',['I have '+aw(y.w)+'.',"I don't have "+aw(x.w)+'.'],x); },
    ()=>{ const x=W(3,pick(COUNTABLE)), n=11+rnd(10), n2=n===20?18:n+1, n3=n===11?13:n-1;
-     return mc(many(x.p,n),'How many '+PL(x.w)+'?','มี'+x.th+'กี่ชิ้น (นับดูนะ)','I have '+NUMW[n]+' '+PL(x.w)+'.',['I have '+NUMW[n2]+' '+PL(x.w)+'.','I have '+NUMW[n3]+' '+PL(x.w)+'.'],W(3,NUMW[n])); },
-   ()=>{ const L=[['🍎','apple','It\'s from a tree.'],['🥕','carrot','It\'s from the soil.'],['🫛','peas','It\'s from a plant.']];
-     const a=pick(L); return mc(a[0],'Where is it from?','มันมาจากไหน',a[2],L.filter(z=>z!==a).map(z=>z[2]),W(3,a[1])); } ],
+     return mc(many(x.p,n),'How many '+PL(x.w)+'?','มี'+x.th+'กี่'+THC[x.w]+' (นับดูนะ)','I have '+NUMW[n]+' '+PL(x.w)+'.',['I have '+NUMW[n2]+' '+PL(x.w)+'.','I have '+NUMW[n3]+' '+PL(x.w)+'.'],W(3,NUMW[n])); },
+   ()=>{ const L=[['🍎','apple',"It's from a tree.","It's from the soil."],['🥕','carrot',"It's from the soil.","It's from a tree."],['🫛','peas',"It's from a plant.","It's from a tree."]];
+     const a=pick(L); return mc(a[0],'Where is it from?','มันมาจากไหน',a[2],[a[3],"It's from a pond."],W(3,a[1])); } ],
  /* Unit 5 */
  [ ()=>{ const plan=weekPlan(), [d,d2,d3]=shuf([0,1,2,3,4,5,6]);
      return mc(weekPic(plan,d),'What do you do on '+DAYS[d]+'s?','วัน'+W(4,DAYS[d]).th.slice(3)+'เธอทำอะไร','I '+plan[d].w+' on '+DAYS[d]+'s.',['I '+plan[d2].w+' on '+DAYS[d]+'s.','I '+plan[d3].w+' on '+DAYS[d]+'s.'],W(4,DAYS[d])); },
@@ -870,7 +875,7 @@ function QPP(q,c){
     if(R.lock) return; const y=opts[+b.dataset.i];
     if(y===x){ b.classList.add('right'); c.querySelectorAll('.pcard').forEach(z=>z.classList.add('done')); say(x.w); fb('<span class="en">'+esc(x.w)+'</span> = '+x.th); solved(x); }
     else { b.classList.add('wrong','done'); if(miss(x)) return; const r=c.querySelectorAll('.pcard')[opts.indexOf(x)]; r.classList.add('right');
-      c.querySelectorAll('.pcard').forEach(z=>z.classList.add('done')); say('This is '+(y.g==='act'||y.g==='day'||y.g==='prep'||y.g==='adj'?'':art(y.w)+' ')+y.w+'.');
+      c.querySelectorAll('.pcard').forEach(z=>z.classList.add('done')); say(!['sch','toy','ani','food','shape'].includes(y.g)?y.w+'.':y.w==='peas'?'These are peas.':'This is '+aw(y.w)+'.');
       fb('ภาพนั้นคือ <span class="en">'+esc(y.w)+'</span> · คำว่า <span class="en">'+esc(x.w)+'</span> คือภาพสีเขียว','no'); solved(x); }
   });
 }
@@ -893,8 +898,8 @@ function QPW(q,c){
   choices(c,opts.map(y=>y.w),right,ok=>{ say(x.w); fb('<span class="en">'+esc(x.w)+'</span> = '+x.th, ok?'ok':'no'); if(!ok && miss(x)) return; solved(x); });
 }
 /* 🔍 ภาพปริศนา */
-const guess=y=>y.g==='act'?'Do you '+y.w.replace('my','your')+'?':'Is it '+art(y.w)+' '+y.w+'?';
-const yesSay=y=>y.g==='act'?'Yes, I do! I '+y.w+'.':"Yes, it is! It's "+art(y.w)+' '+y.w+'.';
+const guess=y=>y.g==='act'?'Do you '+y.w.replace('my','your')+'?':'Is it '+aw(y.w)+'?';
+const yesSay=y=>y.g==='act'?'Yes, I do! I '+y.w+'.':"Yes, it is! It's "+aw(y.w)+'.';
 const noSay=y=>y.g==='act'?"No, I don't.":"No, it isn't.";
 function QMY(q,c){
   const x=q.x, opts=shuf([x].concat(distract(x,3))), order=shuf([0,1,2,3,4,5,6,7,8]); let shown=0;
@@ -1039,7 +1044,6 @@ const CH={ penny:{e:'🐧',n:'Penny',pitch:1.45}, teacher:{e:'👩‍🏫',n:'Te
 const B=(b,who)=>({b,who:who||'penny'}), P=h=>({pic:h}), K=o=>({k:o});
 const lastTok=w=>{ const c=contentOf(w); return c[c.length-1]; };
 const heardWord=(H,list)=>H?list.find(x=>heardHas(H,lastTok(x.w||x))):null;
-const aw=w=>art(w)+' '+w;
 function checkTurn(k,alts){
   let best=null;
   (alts||[]).forEach(a=>{ const H=toks(a);
@@ -1113,7 +1117,7 @@ const TALK=[
        B('Do we have any '+ANY[x.w]+'?'),K({say:['Yes, we do.'],key:['yes'],neg:['no','not'],frame:'Yes, we ___.',th:'มี'+x.th+'ไหม'}),
        B('Do we have any '+ANY[y.w]+'?'),K({say:["No, we don't."],key:['no'],frame:"No, we ___.",th:'มี'+y.th+'ไหม'}),
        B("Oh, no! We don't have any "+ANY[y.w]+'. What do you have in your lunch box?'),P('<span class="pic"><span class="basket lunch">'+mine.map(z=>pic(z.p)).join('')+'</span></span>'),
-       K({free:{need:['have'],any:mine.map(z=>lastTok(z.w))},neg:['not'],frame:'I have a ___.',th:'บอกว่าในกล่องข้าวหนูมีอะไร (ดูในภาพ)',model:'I have '+aw(mine[0].w)+'.',
+       K({free:{need:['have'],any:mine.map(z=>lastTok(z.w))},neg:['not'],frame:'I have ___.',th:'บอกว่าในกล่องข้าวหนูมีอะไร (ดูในภาพ)',model:'I have '+aw(mine[0].w)+'.',
          reply:H=>{ const t=heardWord(H,mine); return [B(t?'Mmm… '+t.w+'! Yummy!':'Yummy!')]; }}),
        B('Can I have one, please?'),K({say:['Here you go.'],frame:'Here you ___.',th:'ยื่นให้เพนนี'}),B('Thank you!')]; },
    ()=>{ const menu=shuf(G(3,'food').filter(z=>!['cake','steak'].includes(z.w))).slice(0,4), no=W(3,'pizza'), m=menu.filter(z=>z.w!=='pizza');
