@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ประกอบคำ</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Mali:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A3B32}a:hover{color:#2B211B}
+button{font-family:inherit;color:inherit;cursor:pointer}
+</style>
+<style>html,body{height:100%;overflow:hidden;background:#FFFAF0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}x-dc{display:none}</style><script src="rt.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Mali:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A3B32}a:hover{color:#2B211B}
+button{font-family:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1180px;height:820px;box-sizing:border-box;overflow:hidden;background:#FFFAF0;color:#4A3B32;font-family:Mali,sans-serif;font-weight:600;font-size:22px;line-height:1.45;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:20px;padding:20px 32px 0"><a href="Food.html" aria-label="กลับหน้าของกิน" style="width:56px;height:56px;border-radius:28px;background:#FFFFFF;box-shadow:0 6px 20px rgba(120,90,50,.12);display:grid;place-items:center"><svg viewBox="0 0 24 24" aria-hidden="true" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M14 5 L7 12 L14 19"></path></svg></a><h1 style="margin:0;font-size:26px;font-weight:700;background:#D3EEF2;color:#155E6B;border-radius:28px;height:56px;line-height:54px;padding:0 26px">ประกอบคำ</h1><span style="font-size:22px">ลากตัวอักษรลงกล่อง</span><div aria-label="{{ prog }}" style="margin-left:auto;display:flex;gap:8px;align-items:center"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><div style="width:22px;height:22px;border-radius:11px;background:{{ d.c }}"></div></sc-for></div></div><div ref="{{ setRoot }}" style="position:relative;flex:1;padding:20px 80px 26px;display:flex;flex-direction:column;gap:18px">
+<div style="background:#FFFFFF;border-radius:32px;box-shadow:0 6px 20px rgba(120,90,50,.12);flex:1;padding:24px 30px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px"><div style="display:flex;align-items:center;gap:30px"><div data-p="pic" style="width:270px;height:206px"><div style="width:100%;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat;pointer-events:none;background-image:{{ img }}"></div></div><button onClick="{{ hear }}" style="border:0;border-radius:32px;height:64px;padding:0 28px;font-size:22px;font-weight:600;display:inline-flex;align-items:center;gap:12px;background:#DCEBF8;color:#1F5F91;flex:none"><svg viewBox="0 0 24 24" aria-hidden="true" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M4 10 V14 H8 L13 18 V6 L8 10 Z M16 9 A4 4 0 0 1 16 15 M18.5 6.5 A8 8 0 0 1 18.5 17.5"></path></svg>ฟัง</button></div>
+<div data-p="row" style="display:flex;gap:{{ gap }};justify-content:center"><sc-for list="{{ slots }}" as="s" hint-placeholder-count="4"><div data-drop="{{ s.n }}" data-p="{{ s.p }}" role="img" aria-label="{{ s.label }}" style="font-family:Andika,sans-serif;font-weight:700;box-sizing:border-box;width:{{ w }};height:112px;border:5px {{ s.edge }};border-radius:24px;background:{{ s.bg }};color:{{ s.fg }};font-size:{{ fs }};line-height:1;padding-bottom:8px;display:grid;place-items:center">{{ s.t }}</div></sc-for></div>
+<span aria-live="polite" style="font-size:24px;min-height:34px">{{ msg }}</span></div>
+<div style="display:flex;gap:{{ gap }};justify-content:center;align-items:center;height:118px"><sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4"><button data-p="{{ t.p }}" onPointerDown="{{ t.drag }}" onClick="{{ t.tap }}" aria-label="{{ t.label }}" style="font-family:Andika,sans-serif;font-weight:700;box-sizing:border-box;width:{{ w }};height:112px;padding:0 0 8px;border:0;border-radius:24px;position:relative;touch-action:none;cursor:grab;background:{{ t.bg }};color:{{ t.fg }};font-size:{{ fs }};line-height:1;opacity:{{ t.o }};pointer-events:{{ t.pe }};box-shadow:0 6px 20px rgba(120,90,50,.12)">{{ t.t }}</button></sc-for><sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><button data-p="next" onClick="{{ next }}" style="border:0;border-radius:32px;height:64px;padding:0 28px;font-size:22px;font-weight:600;display:inline-flex;align-items:center;gap:12px;height:80px;border-radius:40px;padding:0 44px;background:#155E6B;color:#FFFFFF;font-size:28px">{{ nextLabel }}</button></sc-if></div><sc-if value="{{ over }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(255,250,240,.9);display:grid;place-items:center;z-index:20"><div role="status" style="background:#FFFFFF;border-radius:32px;box-shadow:0 6px 20px rgba(120,90,50,.12);padding:38px 54px;display:flex;flex-direction:column;align-items:center;gap:22px"><div style="display:flex;gap:10px"><svg width="76" height="76" viewBox="0 0 24 24" aria-hidden="true" style="display:block;flex:none"><path d="M12 2.6 L14.9 8.7 L21.6 9.6 L16.7 14.2 L17.9 20.9 L12 17.6 L6.1 20.9 L7.3 14.2 L2.4 9.6 L9.1 8.7 Z" fill="#F2B632" stroke="#F2B632" stroke-width="1.6" stroke-linejoin="round"></path></svg><svg width="96" height="96" viewBox="0 0 24 24" aria-hidden="true" style="display:block;flex:none"><path d="M12 2.6 L14.9 8.7 L21.6 9.6 L16.7 14.2 L17.9 20.9 L12 17.6 L6.1 20.9 L7.3 14.2 L2.4 9.6 L9.1 8.7 Z" fill="#F2B632" stroke="#F2B632" stroke-width="1.6" stroke-linejoin="round"></path></svg><svg width="76" height="76" viewBox="0 0 24 24" aria-hidden="true" style="display:block;flex:none"><path d="M12 2.6 L14.9 8.7 L21.6 9.6 L16.7 14.2 L17.9 20.9 L12 17.6 L6.1 20.9 L7.3 14.2 L2.4 9.6 L9.1 8.7 Z" fill="#F2B632" stroke="#F2B632" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div style="font-size:38px;font-weight:700">เก่งมาก</div><div style="display:flex;gap:16px"><button onClick="{{ again }}" style="border:0;border-radius:32px;height:64px;padding:0 28px;font-size:22px;font-weight:600;display:inline-flex;align-items:center;gap:12px;background:#D3EEF2;color:#155E6B">เล่นอีกรอบ</button><a href="Food.html" style="border:0;border-radius:32px;height:64px;padding:0 28px;font-size:22px;font-weight:600;display:inline-flex;align-items:center;gap:12px;background:#155E6B;color:#FFFFFF;text-decoration:none">เล่นอย่างอื่น</a></div></div></div></sc-if></div>
+</div>
+</x-dc>
+<script>
+class Component extends DCLogic {
+vo={"g:whatsyourname":[0.0,1.09],"g:whatcolourisit":[1.34,1.21],"g:isthisyourbag":[2.8,1.22],"g:haveyougotakite":[4.27,1.32],"g:whosthis":[5.84,0.91],"g:hasitgotatail":[7.0,1.25],"g:howmanyducksarethere":[8.5,1.49],"g:wheresthecat":[10.24,1.09],"g:doyoulikeeggs":[11.58,1.22],"g:whatsshewearing":[13.05,1.17],"g:canyourideabike":[14.47,1.28],"g:whatshedoing":[16.0,1.06],"g:wouldyoulikesomemilk":[17.31,1.28],"g:doyoulikeapples":[18.84,1.31],"g:apples":[20.4,0.94],"g:likeapples":[21.59,1.16],"g:ilikeapples":[23.0,1.2],"g:ilikebananas":[24.45,1.27],"g:ilikemilk":[25.97,1.14],"g:ilikeeggs":[27.36,1.11],"g:idontlikeapples":[28.72,1.53],"g:idontlikebananas":[30.5,1.48],"g:idontlikemilk":[32.23,1.28],"g:idontlikeeggs":[33.76,1.28],"g:hidoyoulikebananas":[35.29,2.15],"g:metoodoyoulikeeggs":[37.69,2.42],"g:ohdoyoulikeeggs":[40.36,1.96],"g:oknowaskme":[42.57,1.82],"g:yesidoilikemilk":[44.64,2.44],"g:noidontilikeapples":[47.33,2.68],"g:puttheballunderthetable":[50.26,1.8],"g:whatcolouristheball":[52.31,1.31],"g:tellmeaboutthecat":[53.87,1.36],"g:welldone":[55.48,1.07],"t:mynamessam":[56.8,1.9],"t:itsablueball":[58.95,1.7],"t:thisismypencil":[60.9,1.76],"t:ivegotarobot":[62.91,1.48],"t:thisismybrother":[64.64,1.68],"t:shesgotlonghair":[66.57,1.86],"t:therearetwocows":[68.68,1.88],"t:thecatisunderthetable":[70.81,2.08],"t:ilikeapples":[73.14,1.44],"t:heswearingaredhat":[74.83,2.05],"t:icanswim":[77.13,1.17],"t:shesflyingakite":[78.55,1.81],"t:imsixhowoldareyou":[80.61,2.19],"t:thebigballisredandthesmallballisyellow":[83.05,3.44],"t:thesearemycrayonsthoseareyours":[86.74,2.85],"t:ivegotarobotbutihaventgotakite":[89.84,2.89],"t:shesmygrandmahernamesgrace":[92.98,2.77],"t:mymonstersgotthreeeyesandabigmouth":[96.0,3.36],"t:thereisamonkeybehindthetree":[99.61,2.07],"t:putthebooknexttothelamp":[101.93,2.0],"t:yesplease":[104.18,0.9],"t:sheswearingayellowdressandwhiteshoes":[105.33,3.12],"t:ilikesingingbuticantplaytheguitar":[108.7,2.74],"t:letsgotothebeachtheboyisthrowingaball":[111.69,3.19],"t:yesidoilikeapples":[115.13,2.57],"t:yesido":[117.95,1.22],"t:noidont":[119.42,1.38],"t:doyoulikemilk":[121.05,1.14],"t:doyoulikeeggs":[122.44,1.29],"t:itsblue":[123.98,1.0],"t:itsorangeitsgotalongtail":[125.23,2.67],"g:itsalamp":[128.15,1.01],"g:itsawindow":[129.41,1.13],"g:itsabed":[130.79,0.97],"g:itsatable":[132.01,1.07],"g:itsacat":[133.33,0.97],"g:itsaball":[134.55,0.98],"g:theballisonthetable":[135.78,1.82],"g:theballisonthebed":[137.85,1.71],"g:theballisunderthetable":[139.81,1.93],"g:bananas":[141.99,0.99],"g:milk":[143.23,0.69],"g:eggs":[144.17,0.71],"g:rice":[145.13,0.85],"g:bread":[146.23,0.73],"g:cake":[147.21,0.72],"g:chicken":[148.18,0.74],"g:fish":[149.17,0.74],"g:juice":[150.16,0.81],"g:oranges":[151.22,0.94],"g:icecream":[152.41,0.95],"g:ilikerice":[153.61,1.28],"g:ilikebread":[155.14,1.15],"g:ilikecake":[156.54,1.17],"g:ilikechicken":[157.96,1.15],"g:ilikefish":[159.36,1.17],"g:ilikejuice":[160.78,1.24],"g:ilikeoranges":[162.27,1.38],"g:ilikeicecream":[163.9,1.37],"g:whatsthis":[165.52,1.03],"g:yesitis":[166.8,1.37],"g:noitisnttryagain":[168.42,2.33],"g:hereyouare":[171.0,0.82],"t:canihavesomeapplesplease":[172.07,2.44],"t:canihavesomebananasplease":[174.76,2.53],"t:canihavesomemilkplease":[177.54,2.14],"t:canihavesomeeggsplease":[179.93,2.21],"t:canihavesomericeplease":[182.39,2.12],"t:canihavesomebreadplease":[184.76,2.1],"t:canihavesomecakeplease":[187.11,2.06],"t:canihavesomejuiceplease":[189.42,2.16],"t:thankyou":[191.83,0.78],"g:a":[192.86,0.61],"g:b":[193.72,0.64],"g:c":[194.61,0.64],"g:d":[195.5,0.81],"g:e":[196.56,0.65],"g:f":[197.46,0.65],"g:g":[198.36,0.68],"g:h":[199.29,0.71],"g:i":[200.25,0.83],"g:j":[201.33,0.69],"g:k":[202.27,0.7],"g:l":[203.22,0.71],"g:m":[204.18,0.63],"g:n":[205.06,0.66],"g:o":[205.97,0.66],"g:p":[206.88,0.63],"g:q":[207.76,0.67],"g:r":[208.68,0.73],"g:s":[209.66,0.69],"g:t":[210.6,0.72],"g:u":[211.57,0.66],"g:v":[212.48,0.72],"g:w":[213.45,0.72],"g:x":[214.42,0.77],"g:y":[215.44,0.76],"g:zed":[216.45,0.72]};
+componentDidMount(){this.load().catch(()=>{})}
+load(){return this.raw||(this.raw=fetch('voice.mp4').then(r=>{if(!r.ok)throw new Error('voice');return r.arrayBuffer()}).catch(e=>{this.raw=null;throw e}))}
+stop(){(this.on||[]).forEach(x=>{try{x.stop()}catch(e){}});this.on=[]}
+say(t,w){this.seq([[w||'g',t]])}
+async seq(L){const id=this.id=(this.id||0)+1;this.stop();try{const c=this.ac||(this.ac=new (window.AudioContext||window.webkitAudioContext)());c.resume();if(!this.buf)this.buf=await c.decodeAudioData((await this.load()).slice(0));if(id!==this.id)return;let at=c.currentTime+.03;for(const [w,t] of L){const v=this.vo[w+':'+t.toLowerCase().replace(/[^a-z]/g,'')];if(!v)throw new Error('no voice: '+w+':'+t);const n=c.createBufferSource();n.buffer=this.buf;n.connect(c.destination);n.start(at,v[0],v[1]+.05);this.on.push(n);at+=v[1]+.3}window.voLog&&window.voLog(L)}catch(e){console.warn(String(e));try{const y=window.speechSynthesis;y.cancel();L.forEach(([w,t])=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.75;y.speak(u)})}catch(x){}}}
+
+root=null;setRoot=e=>{if(e)this.root=e};
+calm(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+fx(n,k){requestAnimationFrame(()=>{const e=this.root&&this.root.querySelector('[data-p="'+n+'"]');if(!e||!e.animate||this.calm())return;
+const K={hop:['0,0 1,1','0,-22px 1.06,.97','0,0 1.08,.92','0,-8px 1,1','0,0 1,1'],bite:['0,0 1,1','0,0 1.16,.86','0,0 .94,1.08','0,0 1.06,.95','0,0 1,1'],bob:['0,0 1,1','0,-7px 1,1','0,0 1,1','0,-5px 1,1','0,0 1,1']}[k];
+const f=k==='glow'?['0 0 0 0 rgba(255,201,71,0)','0 0 0 8px rgba(255,201,71,.95)','0 0 0 5px rgba(255,201,71,.7)','0 0 0 0 rgba(255,201,71,0)'].map(x=>({boxShadow:x})):k==='no'?[0,-14,12,-10,7,0].map(x=>({transform:'translateX('+x+'px)'})):k==='wag'?[0,-7,6,-4,0].map(x=>({transform:'rotate('+x+'deg)'})):K.map(x=>{const[a,b]=x.split(' ');return{transform:'translate('+a+') scale('+b+')'}});
+e.animate(f,{duration:k==='glow'?1100:k==='bob'?900:560,easing:'ease-in-out'})})}
+crunch(){try{const c=this.ac||(this.ac=new (window.AudioContext||window.webkitAudioContext)());for(let j=0;j<3;j++){const n=c.createBuffer(1,c.sampleRate*.07,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=n;q.type='bandpass';q.frequency.value=1500+j*350;g.gain.value=.16;s.connect(q);q.connect(g);g.connect(c.destination);s.start(c.currentTime+j*.11)}}catch(e){}}
+later(f,ms){(this.tm=this.tm||[]).push(setTimeout(f,ms))}
+componentWillUnmount(){this.gone=true;(this.tm||[]).forEach(clearTimeout);clearTimeout(this.lim);this.stop();this.done&&this.state.r&&this.done()}
+st(o,k,n){for(let i=0;i<3;i++)o[k+i]=i===n?'block':'none'}
+zone(x,y){const z=[...this.root.querySelectorAll('[data-drop]')].find(e=>{const r=e.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom});return z?z.getAttribute('data-drop'):null}
+drag(e,o){if(e.button)return;const el=e.currentTarget,x0=e.clientX,y0=e.clientY,k=el.getBoundingClientRect().width/el.offsetWidth||1;let on=false;const bg=el.style.background;try{el.setPointerCapture(e.pointerId)}catch(_){}
+const hi=z=>this.root.querySelectorAll('[data-drop]').forEach(q=>{q.style.outline=z&&q.getAttribute('data-drop')===z?'6px solid #E9A92F':''});
+const mv=v=>{const a=v.clientX-x0,b=v.clientY-y0;if(!on&&Math.hypot(a,b)<8)return;on=true;if(!this.keepBg)el.style.background='transparent';el.style.transform='translate('+a/k+'px,'+b/k+'px) scale(1.08)';el.style.zIndex=9;hi(this.zone(v.clientX,v.clientY))};
+const up=v=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.style.transform='';el.style.zIndex='';hi(null);if(!on)return;el.style.background=bg;this.moved=true;setTimeout(()=>{this.moved=false},60);if(v.type==='pointerup')o(this.zone(v.clientX,v.clientY))};
+el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+tag=null;mk={};
+who(){try{return localStorage.getItem('eng-cur')||''}catch(e){return''}}
+jget(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+sk(){const w=this.who();return'eng-food'+(w?'-'+w:'')}
+star(k){const s=this.jget(this.sk(),{});s[k]=1;this.jset(this.sk(),s)}
+mark(key,g,s,w,ok,o){const L=this.jget('eng-log',[]),e=this.mk[key]&&L.find(x=>x.i===this.mk[key]);
+if(e){if(e.d||ok==null)return;e.n++;if(ok)e.d=1}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);this.mk[key]=id;L.push({i:id,k:this.who(),t:Date.now(),g,s,w,ok:ok==null?null:ok&&!(o&&o.h)?1:0,n:1,d:ok===false?0:1,...(o||{})})}
+this.jset('eng-log',L.slice(-4000))}
+judge(hit,v){const g=this.tag;if(!g)return;const ok=hit===null?null:!!hit&&(!g.ok||g.ok(hit));this.mark(g.key,g.g,g.s,g.w,ok,{m:ok===null?'self':'mic',...(g.h?{h:1}:{}),...(ok===false&&v?{v}:{})})}
+mode=null;
+toks(s){const N=['zero','one','two','three','four','five','six','seven','eight','nine','ten'],A={blew:'blue',ate:'eight',too:'two',yeah:'yes',yep:'yes',nope:'no',light:'like',eye:'i',hi:'i',dont:'not',doughnut:'not',donut:'not'};return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bdon't\b/g,'do not').replace(/\bi'm\b/g,'i am').replace(/'s\b/g,' is').replace(/\b(\d+)\b/g,(m,d)=>N[+d]||d).replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean).map(w=>A[w]||w)}
+near(t,h){if(t===h)return true;if(t.length<4||h.length<3||['not','now'].includes(h))return false;let p=[...Array(h.length+1).keys()];for(let i=1;i<=t.length;i++){const c=[i];for(let j=1;j<=h.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(t[i-1]===h[j-1]?0:1));p=c}return p[h.length]<=(t.length>=7?2:1)}
+at(H,t){return H.findIndex(h=>this.near(t,h))}
+food(H){return['apples','bananas','milk','eggs'].find(w=>this.at(H,w)>=0)}
+talk(check,pass,model,tag){
+if(this.state.r){this.done&&this.done();return}
+this.tag=tag||null;this.id=(this.id||0)+1;this.stop();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!this.mode)this.mode=SR?'sr':'rec';
+const skip=()=>{this.judge(null);this.setState({r:false,v:'',bad:0});pass(null)};this.skip=skip;
+if(this.mode==='sr')this.hear(SR,check,pass,model);else if(this.mode==='rec')this.record(pass,model);else{this.setState({r:true,v:'หน้านี้เปิดไมค์ไม่ได้ พูดแล้วแตะไมค์อีกที'});this.done=skip}}
+hear(SR,check,pass,model){let r;try{r=new SR()}catch(e){this.mode='rec';this.record(pass,model);return}
+r.lang='en-US';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;let alts=null,last='',err=null,end=false;this.rec=r;
+r.onresult=e=>{const R=[...e.results];last=R.map(x=>x[0].transcript).join(' ').trim();this.setState({v:'ได้ยินว่า '+last});const f=R[R.length-1];if(f.isFinal){const a=R.slice(0,-1).map(x=>x[0].transcript).join(' ');alts=[...f].map(x=>(a+' '+x.transcript).trim())}
+if((alts||[last]).some(a=>check(this.toks(a))))try{r.stop()}catch(x){}};
+r.onerror=e=>{err=e.error};
+r.onend=()=>{if(end)return;end=true;clearTimeout(this.lim);this.rec=null;if(this.gone)return;alts=(alts||[]).concat(last?[last]:[]);
+if(!alts.length){if(['not-allowed','service-not-allowed','audio-capture','language-not-supported','network'].includes(err)){this.mode='rec';this.setState({r:false});this.record(pass,model);return}this.setState({r:false,v:'ไม่ได้ยินเสียง ลองพูดดัง ๆ อีกที'});return}
+let hit=null;for(const a of alts){hit=check(this.toks(a));if(hit)break}window.micLog&&window.micLog(alts,hit);this.judge(hit||false,alts[0]);
+if(hit){this.setState({r:false,v:'',bad:0});pass(hit)}else{this.setState(s=>({r:false,v:'ได้ยินว่า '+(alts[0]||last)+' ลองอีกที',bad:(s.bad||0)+1}));if(model)this.later(()=>this.say(model[0],model[1]),500)}};
+this.done=()=>{try{r.stop()}catch(e){}};
+try{r.start();this.setState({r:true,v:'ฟังอยู่ พูดได้เลย'});this.lim=setTimeout(this.done,8000)}catch(e){end=true;this.rec=null;this.mode='rec';this.record(pass,model)}}
+async record(pass,model){if(this.opening)return;this.opening=true;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});this.opening=false}catch(e){this.opening=false;this.mode='demo';this.setState({r:true,v:'หน้านี้เปิดไมค์ไม่ได้ พูดแล้วแตะไมค์อีกที'});this.done=()=>{this.judge(null);this.setState({r:false,v:'',bad:0});pass(null)};return}
+if(this.gone){st.getTracks().forEach(t=>t.stop());return}
+const m=new MediaRecorder(st),ch=[];m.ondataavailable=e=>{e.data.size&&ch.push(e.data)};
+m.onstop=()=>{clearTimeout(this.lim);st.getTracks().forEach(t=>t.stop());if(this.gone)return;this.setState({r:false,v:'ฟังเสียงหนู แล้วฟังต้นแบบ'});const u=URL.createObjectURL(new Blob(ch,{type:m.mimeType})),a=new Audio(u);let ok=false;const go=()=>{if(ok)return;ok=true;URL.revokeObjectURL(u);if(model)this.say(model[0],model[1]);this.later(()=>{this.judge(null);this.setState({v:'',bad:0});pass(null)},model?2200:300)};a.onended=go;a.onerror=go;a.play().catch(go);this.later(go,7000)};
+this.done=()=>{m.state==='recording'&&m.stop()};m.start();this.setState({r:true,v:'อัดเสียงอยู่ พูดได้เลย'});this.lim=setTimeout(this.done,5000)}
+IM={"apples": "img/apple0.webp", "bananas": "img/banana0.webp", "milk": "img/milk0.webp", "eggs": "img/eggs.webp", "rice": "img/rice.webp", "bread": "img/bread.webp", "cake": "img/cake.webp", "chicken": "img/chicken.webp", "fish": "img/fish.webp", "juice": "img/juice.webp", "oranges": "img/oranges.webp", "ice cream": "img/icecream.webp"};TH={"apples": "แอปเปิล", "bananas": "กล้วย", "milk": "นม", "eggs": "ไข่", "rice": "ข้าว", "bread": "ขนมปัง", "cake": "เค้ก", "chicken": "ไก่", "fish": "ปลา", "juice": "น้ำผลไม้", "oranges": "ส้ม", "ice cream": "ไอศกรีม"};
+pic(w){return'url("'+this.IM[w]+'")'}
+cap(w){return w[0].toUpperCase()+w.slice(1)+'.'}
+mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+dots(n,k,c){return Array.from({length:n},(_,i)=>({c:i<k?c:'#E9DFD0'}))}
+tone(L){try{const c=this.ac||(this.ac=new (window.AudioContext||window.webkitAudioContext)());c.resume();L.forEach(([f,t,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;const a=c.currentTime+t;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.13,a+.015);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g);g.connect(c.destination);o.start(a);o.stop(a+d)})}catch(e){}}
+good(){this.tone([[660,0,.16],[880,.09,.24]])}
+soft(){this.tone([[262,0,.18]])}
+win(k){this.tone([[523,0,.2],[659,.12,.2],[784,.24,.2],[1047,.36,.5]]);this.star(k);if(k==='Pairs'||k==='Song'||k==='Abc')this.mark('win'+Math.random(),k,'-','',null)}
+any(H){const K={'ice cream':'cream'},W=Object.keys(this.IM),x=W.filter(w=>H.includes(K[w]||w)||H.includes(w.replace(/s$/,'')));return x.length?x:W.filter(w=>this.at(H,K[w]||w)>=0)}
+
+keepBg=true;N=6;
+state={k:0,q:{a:[],pic:'milk'},T:[],f:[],e:[],d:false,m:'',end:false,r:false,v:'',bad:0};
+componentDidMount(){this.load().catch(()=>{});this.begin()}
+begin(){this.mk={};this.Q=this.plan();this.setState({end:false});this.set(0)}
+set(k){const q=this.Q[k],f=q.a.map((_,i)=>q.give&&q.give.includes(i)?-1:null);let T,n=0;const W=q.a.filter((_,i)=>f[i]===null);do{T=this.mix(W.concat(q.more||[]))}while(++n<9&&T.slice(0,W.length).join('|')===W.join('|'));this.setState({k,q,T,f,e:q.a.map(()=>0),d:false,m:'',r:false,v:'',bad:0})}
+zone(x,y){let b=null,d=1e9;this.root.querySelectorAll('[data-drop]').forEach(e=>{const r=e.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),h=Math.hypot(dx,dy),c=h+Math.abs(x-(r.left+r.right)/2)*.01;if(h<=r.height*.5&&c<d){d=c;b=e.getAttribute('data-drop')}});return b}
+put(i,z){const{q,T,f,e,d}=this.state;if(d||f.includes(i))return;const n=+z;if(z==null||f[n]!==null){this.fx('t'+i,'hop');return}
+if(T[i]!==q.a[n]){this.mark('q'+this.state.k,this.id0,this.sk0,q.w||q.s,false);const E=e.slice();E[n]++;this.soft();this.fx('t'+i,'no');this.fx('b'+n,'no');this.setState({e:E,m:E[n]>1?'ดูตัวจาง ๆ ในกล่องเป็นตัวช่วย':'ยังไม่ใช่กล่องนี้ ลองอีกที'});return}
+const F=f.slice();F[n]=i;this.setState({f:F,m:''});this.fx('b'+n,'bite');if(F.includes(null)){this.placed(T[i],F);return}
+this.mark('q'+this.state.k,this.id0,this.sk0,q.w||q.s,true);this.setState({d:true,m:this.cheer});this.good();this.later(()=>{this.fx('pic','hop');this.finish()},450)}
+base(o){const{k,q,T,f,e,d,m,end}=this.state;return Object.assign({setRoot:this.setRoot,prog:'ข้อ '+(k+1)+' จาก '+this.N,img:this.pic(q.pic),hear:()=>this.play(),msg:m||this.tip,done:d,over:end,nextLabel:k===this.N-1?'จบเกม':'ข้อต่อไป',again:()=>this.begin(),
+next:()=>{if(this.state.r)return;if(k===this.N-1){this.win(this.id0);this.setState({end:true})}else{this.set(k+1);this.later(()=>this.play(),250)}},
+slots:q.a.map((t,n)=>{const x=f[n],on=x!==null,h=!on&&e[n]>1;return{n:String(n),p:'b'+n,t:on||h?t:'',label:on?t:'กล่องที่ '+(n+1),edge:on?'solid #6DB08F':'dashed '+this.line,bg:on?(x===-1?'#F6F0E6':'#E3F4EC'):'#FFFFFF',fg:h?'#CDBFAF':'#4A3B32'}}),
+tiles:d?[]:T.map((t,i)=>{const u=f.includes(i),c=this.tint(t);return{t,p:'t'+i,label:t,bg:c[0],fg:c[1],o:u?0:1,pe:u?'none':'auto',drag:v=>this.drag(v,z=>this.put(i,z)),tap:()=>{if(!this.moved)this.put(i,String(this.state.f.indexOf(null)))}}})},o)}
+
+id0='Spell';sk0='P';line='#8CC0CA';tip='ลากตัวอักษรไปวางในกล่อง';cheer='เก่งมาก ฟังแล้วสะกดตาม';
+plan(){const S=this.mix(['milk','rice','cake','fish','eggs']),M=this.mix(['bread','juice']),L=this.mix(['chicken','oranges']),n=w=>[...Array(w.length).keys()],x=(w,c)=>this.mix([...'abdeghklmnoprstu'].filter(l=>!w.includes(l))).slice(0,c),q=(w,o)=>({a:[...w],w,pic:w,...o});
+return[q(S[0],{give:this.mix(n(S[0])).slice(2)}),q(S[1],{give:this.mix(n(S[1])).slice(2)}),q(S[2]),q(S[3],{more:x(S[3],2)}),q(M[0],{more:x(M[0],2)}),q(L[0],{give:this.mix(n(L[0])).slice(5)})]}
+nm(c){return c==='z'?'Zed.':c.toUpperCase()+'.'}
+tint(t){return'aeiou'.includes(t)?['#FBE0DD','#A63A46']:['#D3EEF2','#155E6B']}
+play(){this.say(this.cap(this.state.q.w));this.fx('pic','bob')}
+placed(t){this.say(this.nm(t))}
+finish(){const q=this.state.q,L=q.a.map(c=>['g',this.nm(c)]);this.seq(L.concat([['g',this.cap(q.w)]]));let at=60;q.a.forEach((c,i)=>{const v=this.vo['g:'+(c==='z'?'zed':c)];this.later(()=>this.fx('b'+i,'hop'),at);at+=(v?v[1]:.6)*1000+300});this.later(()=>this.fx('pic','hop'),at)}
+renderVals(){const{k,d}=this.state;return this.base({dots:this.dots(6,k+(d?1:0),'#155E6B'),w:'104px',fs:'62px',gap:'12px'})}
+}
+startApp(Component)</script>
+</body>
+</html>

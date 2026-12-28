@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>รายงานความสามารถ</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Mali:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A3B32}a:hover{color:#2B211B}
+button{font-family:inherit;color:inherit;cursor:pointer}
+</style>
+<style>html,body{height:100%;overflow:hidden;background:#FFFAF0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}x-dc{display:none}</style><script src="rt.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Mali:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A3B32}a:hover{color:#2B211B}
+button{font-family:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1180px;height:820px;box-sizing:border-box;overflow:hidden;background:#FFFAF0;color:#4A3B32;font-family:Mali,sans-serif;font-weight:600;font-size:22px;line-height:1.45;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:18px;padding:20px 32px 0"><a href="Food.html" aria-label="กลับหน้าของกิน" style="width:56px;height:56px;border-radius:28px;background:#FFFFFF;box-shadow:0 6px 20px rgba(120,90,50,.12);display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" aria-hidden="true" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M14 5 L7 12 L14 19"></path></svg></a><h1 style="margin:0;font-size:28px;font-weight:700;flex:none">รายงานความสามารถ</h1><div style="flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;padding:4px"><sc-for list="{{ kids }}" as="c" hint-placeholder-count="1"><button data-p="{{ c.p }}" onClick="{{ c.go }}" aria-pressed="{{ c.on }}" style="border:0;border-radius:26px;height:52px;padding:0 22px;font-size:21px;font-weight:700;color:#4A3B32;background:{{ c.bg }};flex:none;white-space:nowrap">{{ c.n }}</button></sc-for></div></div>
+<div style="position:relative;flex:1;padding:18px 40px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFFFFF;border-radius:32px;box-shadow:0 6px 20px rgba(120,90,50,.12);padding:12px 18px 8px"><div role="table" aria-label="ผลแยกตามทักษะ"><div role="row" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1.6fr);align-items:center"><div role="columnheader" style="text-align:left;padding:4px 14px 8px;font-size:19px;font-weight:700;white-space:nowrap">ทักษะ</div><div role="columnheader" style="text-align:left;padding:4px 14px 8px;font-size:19px;font-weight:700;white-space:nowrap">เช็กครั้งล่าสุด</div><div role="columnheader" style="text-align:left;padding:4px 14px 8px;font-size:19px;font-weight:700;white-space:nowrap">ครั้งก่อน</div><div role="columnheader" style="text-align:left;padding:4px 14px 8px;font-size:19px;font-weight:700;white-space:nowrap">ตอนเล่น ถูกครั้งแรก</div><div role="columnheader" style="text-align:left;padding:4px 14px 8px;font-size:19px;font-weight:700;white-space:nowrap">ระดับ</div></div><sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div role="row" data-p="{{ r.p }}" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1.6fr);align-items:center;border-top:2px solid #F1E7D6"><div role="rowheader" style="padding:4px 14px;font-size:21px;white-space:nowrap;font-weight:700">{{ r.n }}</div><div role="cell" style="padding:4px 14px;font-size:21px;white-space:nowrap">{{ r.a }}</div><div role="cell" style="padding:4px 14px;font-size:21px;white-space:nowrap">{{ r.b }}</div><div role="cell" style="padding:4px 14px;font-size:21px;white-space:nowrap">{{ r.g }}</div><div role="cell" style="padding:4px 14px;font-size:21px;white-space:nowrap"><span style="display:inline-block;border-radius:20px;padding:3px 18px;font-weight:700;background:{{ r.bg }}">{{ r.l }}</span></div></div></sc-for></div></div>
+<div style="flex:1;display:flex;gap:16px;min-height:0"><div style="background:#FFFFFF;border-radius:32px;box-shadow:0 6px 20px rgba(120,90,50,.12);flex:1.5;padding:16px 24px;overflow:hidden"><h2 style="margin:0 0 8px;font-size:22px;font-weight:700">ควรฝึกซ้ำ</h2><sc-if value="{{ none }}" hint-placeholder-val="{{ true }}"><div style="font-size:21px">{{ noneText }}</div></sc-if><div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ weak }}" as="w" hint-placeholder-count="0"><div data-p="weak" style="background:{{ w.bg }};border-radius:20px;padding:6px 16px 9px"><span style="font-family:Andika,sans-serif;font-weight:700;font-size:23px">{{ w.w }}</span> <span style="font-size:18px">{{ w.s }}</span></div></sc-for></div></div>
+<div style="background:#FFFFFF;border-radius:32px;box-shadow:0 6px 20px rgba(120,90,50,.12);flex:1;padding:16px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:10px"><div><h2 style="margin:0 0 6px;font-size:22px;font-weight:700">ทำต่อ</h2><div data-p="tip" style="font-size:20px;line-height:1.45">{{ tip }}</div></div><a href="{{ href }}" data-p="go" style="border:0;border-radius:32px;height:64px;padding:0 28px;font-size:22px;font-weight:600;display:inline-flex;align-items:center;gap:12px;background:#4B5C1A;color:#FFFFFF;text-decoration:none;justify-content:center">{{ goLabel }}</a></div></div>
+<div style="display:flex;align-items:center;gap:14px"><span style="font-size:18px;line-height:1.45;flex:1">{{ note }}</span><button data-p="csv" onClick="{{ csv }}" style="border:0;border-radius:32px;height:64px;padding:0 28px;font-size:22px;font-weight:600;display:inline-flex;align-items:center;gap:12px;background:#DCEBF8;color:#1F5F91;flex:none">บันทึกตารางทุกคน</button><button data-p="del" onClick="{{ del }}" style="border:0;border-radius:32px;height:64px;padding:0 28px;font-size:22px;font-weight:600;display:inline-flex;align-items:center;gap:12px;background:{{ db }};color:{{ df }};flex:none">{{ dl }}</button></div></div>
+</div>
+</x-dc>
+<script>
+class Component extends DCLogic {
+tag=null;mk={};
+who(){try{return localStorage.getItem('eng-cur')||''}catch(e){return''}}
+jget(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+sk(){const w=this.who();return'eng-food'+(w?'-'+w:'')}
+star(k){const s=this.jget(this.sk(),{});s[k]=1;this.jset(this.sk(),s)}
+mark(key,g,s,w,ok,o){const L=this.jget('eng-log',[]),e=this.mk[key]&&L.find(x=>x.i===this.mk[key]);
+if(e){if(e.d||ok==null)return;e.n++;if(ok)e.d=1}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);this.mk[key]=id;L.push({i:id,k:this.who(),t:Date.now(),g,s,w,ok:ok==null?null:ok&&!(o&&o.h)?1:0,n:1,d:ok===false?0:1,...(o||{})})}
+this.jset('eng-log',L.slice(-4000))}
+judge(hit,v){const g=this.tag;if(!g)return;const ok=hit===null?null:!!hit&&(!g.ok||g.ok(hit));this.mark(g.key,g.g,g.s,g.w,ok,{m:ok===null?'self':'mic',...(g.h?{h:1}:{}),...(ok===false&&v?{v}:{})})}
+
+SK=[['L','ฟัง','Catch','รับของกิน'],['E','พูดตาม','Repeat','พูดตาม'],['S','พูดเอง','Guess','ทายภาพ'],['D','อ่าน','Pairs','จับคู่'],['P','ประกอบคำ','Spell','ประกอบคำ'],['B','ประกอบประโยค','Build','ประกอบประโยค']];
+state={k:'',kids:[],C:[],L:[],ask:false};
+componentDidMount(){this.look(this.who())}
+look(k){this.setState({k,kids:this.jget('eng-kids',[]),C:this.jget('eng-check',[]),L:this.jget('eng-log',[]),ask:false})}
+sum(A){const S=A.filter(x=>x.ok!=null);return{n:S.length,g:S.reduce((a,x)=>a+x.ok,0),all:A.length}}
+txt(z){return!z||!z.all?'–':!z.n?'รอครูฟัง':(Number.isInteger(z.g)?z.g:z.g.toFixed(1))+' จาก '+z.n}
+view(k){const C=this.state.C.filter(c=>c.k===k).sort((a,b)=>b.t-a.t),L=this.state.L.filter(x=>x.k===k&&x.s!=='-');
+const rows=this.SK.map(([s,n,h,t])=>{const p=C.map(c=>this.sum(c.r.filter(x=>x.s===s))),g=this.sum(L.filter(x=>x.s===s).slice(-20)),z=p[0]&&p[0].n>=3?p[0]:g.n>=3?g:null,q=z?z.g/z.n:null;return{s,n,h,t,a:p[0],b:p[1],g,q,src:z===g?'g':'c'}});
+const M={};C.slice(0,3).reverse().forEach(c=>c.r.forEach(x=>{if(x.ok!=null){const e=M[x.s+x.w]=M[x.s+x.w]||{w:x.w,s:x.s,n:0,t:0};if(c.t>=e.t){e.t=c.t;e.last=x.ok}e.n+=x.ok<1}}));L.slice(-150).forEach(x=>{if(x.ok!=null){const e=M[x.s+x.w]=M[x.s+x.w]||{w:x.w,s:x.s,n:0,t:0};if(x.t>=e.t){e.t=x.t;e.last=x.ok}e.n+=x.ok<1}});
+return{rows,C,weak:Object.values(M).filter(e=>e.n&&e.last<1).sort((a,b)=>b.n-a.n||b.t-a.t)}}
+csv(){const N={};this.state.kids.forEach(k=>{N[k.id]=k.n});const S={};this.SK.forEach(x=>{S[x[0]]=x[1]});const G={Listen:'ฟัง',Repeat:'พูดตาม',Swap:'เปลี่ยนคำ',Chat:'คุยกัน',Scene:'ภาพใหญ่',Catch:'รับของกิน',Shop:'ร้านของกิน',Spell:'ประกอบคำ',Build:'ประกอบประโยค',Guess:'ทายภาพ'},M={mic:'ไมค์',self:'ยังไม่ได้ตรวจ',teacher:'ครู'},d=t=>{const x=new Date(t),p=n=>String(n).padStart(2,'0');return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())+' '+p(x.getHours())+':'+p(x.getMinutes())},q=x=>{x=String(x??'');if(/^[=+@-]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};
+const R=[['ชื่อ','เวลา','ที่มา','ทักษะ','คำหรือประโยค','คะแนนครั้งแรก','จำนวนครั้งที่ลอง','ใช้ตัวช่วย','ผู้ตรวจ','คำตอบหรือสิ่งที่ได้ยิน']];
+this.state.C.forEach(c=>c.r.forEach(x=>R.push([N[c.k]||'ไม่ระบุชื่อ',d(c.t),'เช็กความสามารถ',S[x.s],x.w,x.ok,1,'',M[x.m]||'แอป',x.a||''])));this.state.L.filter(x=>x.s!=='-').forEach(x=>R.push([N[x.k]||'ไม่ระบุชื่อ',d(x.t),G[x.g],S[x.s],x.w,x.ok,x.n,x.h?'ใช้':'',M[x.m]||'แอป',x.v||'']));
+return'\ufeff'+R.map(r=>r.map(q).join(',')).join('\r\n')}
+save(){const u=URL.createObjectURL(new Blob([this.csv()],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='english-app-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+del(){const{k,kids,C,L,ask}=this.state;if(!ask){this.setState({ask:true});clearTimeout(this.dt);this.dt=setTimeout(()=>this.setState({ask:false}),5000);return}clearTimeout(this.dt);this.jset('eng-check',C.filter(c=>c.k!==k));this.jset('eng-log',L.filter(x=>x.k!==k));this.jset('eng-kids',kids.filter(x=>x.id!==k));try{localStorage.removeItem('eng-food'+(k?'-'+k:''));if(this.who()===k)localStorage.setItem('eng-cur','')}catch(e){}this.look('')}
+componentWillUnmount(){clearTimeout(this.dt)}
+renderVals(){const{k,kids,ask}=this.state,V=this.view(k),LV=q=>q==null?['ข้อมูลยังน้อย','#F6F0E6']:q>=.8?['ทำได้แล้ว','#CDEBDD']:q>=.5?['กำลังไปได้ดี','#FFF0C2']:['ฝึกเพิ่ม','#FBD3CC'],known=V.rows.filter(r=>r.q!=null),low=known.filter(r=>r.q<.8).sort((a,b)=>a.q-b.q)[0],c=V.C[0],nm=(kids.find(x=>x.id===k)||{n:'ไม่ระบุชื่อ'}).n,BG={L:'#DCEBF8',E:'#FFF0C2',S:'#EAE2F6',D:'#DDF1EA',P:'#D3EEF2',B:'#FBE0DD'};
+return{kids:kids.concat({id:'',n:'ไม่ระบุชื่อ'}).map(x=>({n:x.n,p:'k_'+x.id,on:x.id===k,bg:x.id===k?'#D5E2A8':'#FFFFFF',go:()=>this.look(x.id)})),
+rows:V.rows.map(r=>{const l=LV(r.q);return{p:'r_'+r.s,n:r.n,a:r.s==='E'?'ไม่มีในแบบเช็ก':this.txt(r.a),b:r.s==='E'?'':this.txt(r.b),g:this.txt(r.g),l:l[0]+(r.q!=null&&r.src==='g'?' (ตอนเล่น)':''),bg:l[1]}}),
+weak:V.weak.slice(0,7).map(e=>({w:e.w,s:this.SK.find(x=>x[0]===e.s)[1],bg:BG[e.s]})),none:!V.weak.length,noneText:known.length?'ยังไม่มีคำที่ค้าง':'ยังไม่มีผล ให้'+nm+'เล่นหรือเช็กความสามารถก่อน',
+tip:!c?nm+' ยังไม่ได้เช็กความสามารถ มี 17 ข้อ':low?'ฝึก'+low.n+'ก่อน แล้วค่อยเช็กซ้ำวันอื่น':'ทำได้ดีทุกทักษะที่มีผลแล้ว เช็กซ้ำวันอื่นเพื่อยืนยัน',href:(!c||!low?'Check':low.h)+'.html',goLabel:!c||!low?'เช็กความสามารถ':'ไปเล่น '+low.t,
+note:(c?'เช็กล่าสุด '+new Date(c.t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' · ':'')+'เกณฑ์: 80% ขึ้นไป ทำได้แล้ว · 50% ขึ้นไป กำลังไปได้ดี · เช็กครั้งเดียวเป็นผลคร่าว ๆ',csv:()=>this.save(),del:()=>this.del(),dl:ask?'แตะอีกครั้งเพื่อลบ '+nm:'ลบชื่อและผล',db:ask?'#A63A46':'#F6F0E6',df:ask?'#FFFFFF':'#4A3B32'}}
+}
+startApp(Component)</script>
+</body>
+</html>
