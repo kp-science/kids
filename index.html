@@ -155,7 +155,7 @@ footer .parent{display:inline-block;margin-top:6px;color:var(--muted);text-decor
 .unit.chap .uh[aria-expanded=true] .uv{transform:rotate(90deg)}
 .unit.chap .srow:last-child{margin-bottom:6px}
 .unit.toc h3{color:var(--ink);margin:2px 4px 6px}
-.tocr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:7px 8px;border:none;border-top:2px dotted #E4DBCB;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.tocr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:7px 8px;border:none;border-top:2px dotted #E4DBCB;background:none;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .unit.toc .tocr .ui{font:700 1.3rem 'Mali',sans-serif;color:var(--cd)}
 .tocr .tt{flex:1;min-width:0}.tocr b{display:block;font-family:'Mali',sans-serif;font-size:1.08rem;line-height:1.35;color:var(--cd)}
 .tocr small{display:block;font-size:.86rem;color:var(--muted);font-weight:600;line-height:1.4}
@@ -748,31 +748,31 @@ const STEPS = { 1:'อ่านสรุป', 2:'ฝึก', 3:'ทดสอบ'
 /* หมวดย่อยในแฟ้ม (ใส่ sub:'ชื่อหมวด' ในรายการ) */
 const SUBGROUPS = {
   /* วิทย์และคณิต: book = เล่ม · ชื่อขึ้นต้นด้วย บทที่ N (เรียงตามเลขบท) */
-  'บทที่ 1 ตัวเรา': { book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
-  'บทที่ 2 พืชและสัตว์': { book:'เล่ม 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE' },
-  'บทที่ 3 วัสดุรอบตัวเรา': { book:'เล่ม 2', unit:'หน่วยที่ 3 บทที่ 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🧱' },
-  'บทที่ 4 เสียงในชีวิตประจำวัน': { book:'เล่ม 2', unit:'หน่วยที่ 3 บทที่ 2', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🔔' },
-  'บทที่ 5 หิน': { book:'เล่ม 2', unit:'หน่วยที่ 4 บทที่ 1', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'🪨' },
-  'บทที่ 6 ท้องฟ้าและดาว': { book:'เล่ม 2', unit:'หน่วยที่ 4 บทที่ 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🌙' },
-  'ข้อสอบเตรียมสอบ วิทย์': { exam:true, c:'#9FD8F5', d:'#1F6FA8', l:'#E3F4FC', e:'📝', note:'5 ชุด เรียงจากง่ายไปยาก ทำชุด 1 ก่อน' },
+  'บทที่ 1 ตัวเรา': { toc:['อวัยวะภายนอก ภายใน และการดูแลรักษา','ประสาทสัมผัสทั้ง 5'], book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
+  'บทที่ 2 พืชและสัตว์': { toc:['ส่วนต่าง ๆ ของพืชและสัตว์','ราก ปีก ครีบ งวง'], book:'เล่ม 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE' },
+  'บทที่ 3 วัสดุรอบตัวเรา': { toc:['ชนิดและสมบัติของวัสดุ การจัดกลุ่ม','นุ่ม แข็ง ใส ทึบ'], book:'เล่ม 2', unit:'หน่วยที่ 3 บทที่ 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🧱' },
+  'บทที่ 4 เสียงในชีวิตประจำวัน': { toc:['แหล่งกำเนิดเสียง และทิศทางของเสียง','เสียงเกิดจากการสั่น'], book:'เล่ม 2', unit:'หน่วยที่ 3 บทที่ 2', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🔔' },
+  'บทที่ 5 หิน': { toc:['สี รูปทรง เนื้อหิน และประโยชน์','ใช้ตาดู ใช้มือสัมผัส'], book:'เล่ม 2', unit:'หน่วยที่ 4 บทที่ 1', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'🪨' },
+  'บทที่ 6 ท้องฟ้าและดาว': { toc:['สิ่งที่เห็นตอนกลางวันและกลางคืน','กลางวันดาวหายไปไหน'], book:'เล่ม 2', unit:'หน่วยที่ 4 บทที่ 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🌙' },
+  'ข้อสอบเตรียมสอบ วิทย์': { toc:['5 ชุด ง่ายไปยาก เนื้อหาเล่ม 1',''], exam:true, c:'#9FD8F5', d:'#1F6FA8', l:'#E3F4FC', e:'📝', note:'5 ชุด เรียงจากง่ายไปยาก ทำชุด 1 ก่อน' },
   'หน่วยที่ 1 พระพุทธศาสนา': { c:'#F7C8A0', d:'#A5541F', l:'#FFF1E5', e:'🪷' },
   'หน้าที่พลเมือง เศรษฐศาสตร์ สิ่งแวดล้อม': { c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🏫' },
   'ข้อสอบเตรียมสอบ สังคม': { exam:true, c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'📝', note:'4 ชุด เรียงจากง่ายไปยาก ทำชุด 1 ก่อน' },
-  'บทที่ 1 จำนวนนับ 1 ถึง 10 และ 0': { book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
-  'บทที่ 2 การบวก ผลบวกไม่เกิน 10': { book:'เล่ม 1', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF' },
-  'บทที่ 3 การลบ ตัวตั้งไม่เกิน 10': { book:'เล่ม 1', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC' },
-  'บทที่ 4 จำนวนนับ 11 ถึง 20': { book:'เล่ม 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE' },
-  'บทที่ 5 บวก ลบ ไม่เกิน 20': { book:'เล่ม 1', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF' },
-  'บทที่ 6 แผนภูมิรูปภาพ': { book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
-  'บทที่ 7 การวัดน้ำหนัก': { book:'เล่ม 1', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF' },
-  'บทที่ 8 ตำแหน่งและอันดับที่': { book:'เล่ม 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🥇' },
-  'บทที่ 9 รูปเรขาคณิต': { book:'เล่ม 2', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🔷' },
-  'บทที่ 10 จำนวนนับ 21 ถึง 100': { book:'เล่ม 2', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🔟' },
-  'บทที่ 11 การวัดความยาว': { book:'เล่ม 2', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'📏' },
-  'บทที่ 12 การบวก ผลบวกไม่เกิน 100': { book:'เล่ม 2', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'➕' },
-  'บทที่ 13 การลบ ตัวตั้งไม่เกิน 100': { book:'เล่ม 2', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'➖' },
-  'บทที่ 14 โจทย์ปัญหาการบวกและการลบ': { book:'เล่ม 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🧩' },
-  'ข้อสอบเตรียมสอบ คณิต': { exam:true, c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🧮', note:'5 ชุด เรียงจากง่ายไปยาก ทุกชุดครบทุกเรื่อง ทำชุด 1 ก่อน' },
+  'บทที่ 1 จำนวนนับ 1 ถึง 10 และ 0': { toc:['นับ เปรียบเทียบ เรียงลำดับจำนวน','7 มากกว่า 4'], book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
+  'บทที่ 2 การบวก ผลบวกไม่เกิน 10': { toc:['บวก และโจทย์ปัญหาการบวก','4 + 3 = 7'], book:'เล่ม 1', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF' },
+  'บทที่ 3 การลบ ตัวตั้งไม่เกิน 10': { toc:['ลบ และโจทย์ปัญหาการลบ','9 − 5 = 4'], book:'เล่ม 1', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC' },
+  'บทที่ 4 จำนวนนับ 11 ถึง 20': { toc:['หลักสิบ หลักหน่วย รูปกระจาย เรียงลำดับ','15 = 10 + 5'], book:'เล่ม 1', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE' },
+  'บทที่ 5 บวก ลบ ไม่เกิน 20': { toc:['บวก ลบ และโจทย์ปัญหา','8 + 7 = 15'], book:'เล่ม 1', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF' },
+  'บทที่ 6 แผนภูมิรูปภาพ': { toc:['อ่านแผนภูมิ เปรียบเทียบจำนวน','มากที่สุด น้อยที่สุด'], book:'เล่ม 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4' },
+  'บทที่ 7 การวัดน้ำหนัก': { toc:['อ่านตาชั่ง หนักกว่า เบากว่า','1 กิโลกรัม = 10 ขีด'], book:'เล่ม 1', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF' },
+  'บทที่ 8 ตำแหน่งและอันดับที่': { toc:['ซ้าย ขวา ระหว่าง นับอันดับที่','คนที่ 3 จากหัวแถว'], book:'เล่ม 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🥇' },
+  'บทที่ 9 รูปเรขาคณิต': { toc:['รูปทรง รูปแบน แบบรูปซ้ำ','ทรงกลม กรวย วงรี'], book:'เล่ม 2', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🔷' },
+  'บทที่ 10 จำนวนนับ 21 ถึง 100': { toc:['ค่าของเลขโดด เปรียบเทียบ แบบรูป','57 = 50 + 7'], book:'เล่ม 2', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🔟' },
+  'บทที่ 11 การวัดความยาว': { toc:['วัดเป็นเซนติเมตร เป็นเมตร โจทย์ปัญหา','1 เมตร = 100 ซม.'], book:'เล่ม 2', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'📏' },
+  'บทที่ 12 การบวก ผลบวกไม่เกิน 100': { toc:['บวกไม่ทด บวกมีทด ตั้งบวก','27 + 15 = 42'], book:'เล่ม 2', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'➕' },
+  'บทที่ 13 การลบ ตัวตั้งไม่เกิน 100': { toc:['ลบไม่กระจาย มีกระจาย ตั้งลบ','52 − 27 = 25'], book:'เล่ม 2', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'➖' },
+  'บทที่ 14 โจทย์ปัญหาการบวกและการลบ': { toc:['เลือกบวกหรือลบ แก้โจทย์ สร้างโจทย์เอง','36 − 14 = 22'], book:'เล่ม 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🧩' },
+  'ข้อสอบเตรียมสอบ คณิต': { toc:['5 ชุด ง่ายไปยาก เนื้อหาเล่ม 1',''], exam:true, c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🧮', note:'5 ชุด เรียงจากง่ายไปยาก ทุกชุดครบทุกเรื่อง ทำชุด 1 ก่อน' },
   'Unit 1 At School ที่โรงเรียน': { book:'ตามหนังสือ', unit:'Unit 1', toc:["ของในโรงเรียน สี ประสาทสัมผัส","What's this? It's a ruler."], c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🏫' },
   "Unit 2 Let's Play ของเล่น": { book:'ตามหนังสือ', unit:'Unit 2', toc:["ของเล่น รูปทรง คำบอกลักษณะ","It's a big white ball."], c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🧸' },
   'Unit 3 Pet Show สัตว์เลี้ยง': { book:'ตามหนังสือ', unit:'Unit 3', toc:["สัตว์ ธรรมชาติ ใน บน ใต้","The frog's in my bag."], c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🐶' },
@@ -938,8 +938,8 @@ function bookPage(g, items, want){
     return '<section class="unit toc"><h3>'+esc(b)+'</h3>'+list.map(n => { const sg = info(n), t = sg.toc||[];
       return '<button type="button" class="tocr" data-to="'+esc(n)+'" style="'+vars(sg)+'"><span class="ui">'+(chapNo(n)||sg.e)+'</span>'+
         '<span class="tt"><b>'+esc(n.replace(/^(บทที่|Unit) \d+ /,''))+'</b>'+(t[0]?'<small>'+esc(t[0])+'</small>':'')+'</span>'+
-        (t[1]?'<span class="te" lang="en">'+esc(t[1])+'</span>':'')+'<span class="uv" aria-hidden="true">›</span></button>'; }).join('')+'</section>';
-  }).join('');
+        (t[1]?'<span class="te"'+(/[ก-๙]/.test(t[1])?'':' lang="en"')+'>'+esc(t[1])+'</span>':'')+'<span class="uv" aria-hidden="true">›</span></button>'; }).join('')+'</section>';
+  }).join('') + (extra.length ? '<section class="unit toc"><h3>เสริม</h3>'+extra.map(x => '<a class="tocr" href="'+esc(x.url)+'" style="'+vars(sub(g))+'"><span class="ui">'+esc(x.icon||'')+'</span><span class="tt"><b>'+esc(x.t)+'</b></span><span class="uv" aria-hidden="true">›</span></a>').join('')+'</section>' : '');
   function draw(){
     save();
     const chs = names.filter(n => info(n).book===st.tab).sort((a,b) => chapNo(a)-chapNo(b));
@@ -949,7 +949,7 @@ function bookPage(g, items, want){
        : st.tab==='เสริม' ? '<div class="grid">'+extra.map(x => card(x)).join('')+'</div>'
        : exams.map(n => unitBox(g, n, items.filter(x => x.sub===n))).join(''));
     box.querySelectorAll('.bktabs button').forEach((b,i) => b.onclick = () => { st.tab = tabs[i][0]; st.ch = undefined; draw(); });
-    box.querySelectorAll('.tocr').forEach(b => b.onclick = () => {
+    box.querySelectorAll('.tocr[data-to]').forEach(b => b.onclick = () => {
       const n = b.dataset.to; st.tab = info(n).book || 'ข้อสอบรวม'; st.ch = info(n).book ? n : undefined; draw();
       const now = [...box.querySelectorAll('[data-unit]')].find(x => x.dataset.unit===n); now.scrollIntoView({block:'nearest'}); (now.querySelector('button,a')||now).focus({preventScroll:true});
     });
