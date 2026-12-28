@@ -4,7 +4,7 @@
    วิธีทำงาน: เปิดเว็บครั้งแรกตอนมีเน็ต → เก็บทุกไฟล์ไว้ในเครื่อง → ครั้งต่อไปเปิดจากในเครื่อง
    พออัปเดตเว็บ เลขรุ่นจะเปลี่ยน ตัวนี้จะโหลดชุดใหม่มาเก็บแล้วลบชุดเก่าทิ้ง
    ============================================================ */
-const VERSION = '2026-12-28-00378167';
+const VERSION = '2026-12-28-3fe976e2';
 const CACHE = 'kids-' + VERSION;
 const ASSETS = [
   "./",
@@ -29,6 +29,8 @@ const ASSETS = [
   "common/progress.js",
   "common/thai-spell.js",
   "english/p1-review.html",
+  "english/songs-data.js",
+  "english/songs.html",
   "english/speak/Abc.html",
   "english/speak/Build.html",
   "english/speak/Catch.html",
@@ -97,6 +99,11 @@ const ASSETS = [
   "img/cards/brain_treasure_html.webp",
   "img/cards/chinese_pinyin-drill_html.webp",
   "img/cards/english_p1-review_html.webp",
+  "img/cards/english_songs_html_u1.webp",
+  "img/cards/english_songs_html_u2.webp",
+  "img/cards/english_songs_html_u3.webp",
+  "img/cards/english_songs_html_u4.webp",
+  "img/cards/english_songs_html_u5.webp",
   "img/cards/english_speak_Abc_html.webp",
   "img/cards/english_speak_Check_html.webp",
   "img/cards/english_speak_Food_html.webp",

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>เพลงภาษาอังกฤษ Unit 1–5</title>
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#3A3350;--mute:#6E6785;--c:#C9A8FF;--d:#6E3CC0;--l:#EFE5FF;--emo:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+body{background:#FFFBF4;color:var(--ink);font-family:'Noto Sans Thai Looped','Noto Sans Thai',sans-serif;font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--d);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);box-shadow:0 4px 18px rgba(58,51,80,.06);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:860px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.back,#mute{color:var(--d);background:#fff;border-radius:999px;min-height:44px;padding:0 16px;font-size:.95rem;font-weight:700;white-space:nowrap;box-shadow:0 3px 12px rgba(58,51,80,.12);text-decoration:none;display:grid;place-items:center}
+#mute{width:44px;padding:0;font-size:20px}
+.top h1{flex:1;font-family:'Mali',sans-serif;font-weight:700;font-size:1.1rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px calc(120px + env(safe-area-inset-bottom))}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.tabs button{background:#fff;border-radius:20px;padding:8px 4px;min-height:74px;box-shadow:0 4px 14px rgba(58,51,80,.08);font-weight:700;font-size:.88rem;line-height:1.3;color:var(--ink)}
+.tabs span{display:block;font-family:var(--emo);font-size:1.7rem;line-height:1.3}
+.tabs button[aria-pressed=true]{background:var(--l);color:var(--d);box-shadow:0 0 0 3px var(--c)}
+.stage{background:#fff;border-radius:26px;box-shadow:0 6px 18px rgba(58,51,80,.07);padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:14px;min-height:132px}
+.show{font-family:var(--emo);font-size:82px;line-height:1.2;min-width:110px;text-align:center;white-space:nowrap}
+.show svg{width:1.2em;height:1.2em;vertical-align:middle}
+.show.hop{animation:hop .45s ease-out}
+@keyframes hop{0%{transform:scale(.82)}55%{transform:scale(1.1)}100%{transform:none}}
+.name b{display:block;font-family:'Mali',sans-serif;font-size:1.3rem;color:var(--d);line-height:1.35}
+.name i{font-style:normal;color:var(--mute);font-size:.95rem}
+.verse{background:#fff;border-radius:26px;box-shadow:0 6px 18px rgba(58,51,80,.07);padding:10px;margin-bottom:12px}
+.ln{display:block;width:100%;text-align:left;border-radius:18px;padding:7px 14px;min-height:48px}
+.ln .e{font-family:'Andika','Mali',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.35;display:block}
+.ln .t{display:block;color:var(--mute);font-size:.92rem;line-height:1.5}
+.ln.on{background:var(--l)}
+.ln .w{border-radius:8px;padding:0 2px}
+.ln .w.did{color:var(--d)}
+.ln .w.now{background:#FFE08A;color:var(--ink)}
+.noth .ln .t{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,251,244,.97);box-shadow:0 -4px 18px rgba(58,51,80,.09);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.pl:disabled{opacity:.6}
+.pl{background:var(--d);color:#fff;border-radius:999px;min-height:58px;flex:1;font-weight:700;font-size:1.15rem}
+.gh{background:#fff;color:var(--d);border-radius:999px;min-height:58px;padding:0 18px;font-weight:700;box-shadow:0 3px 12px rgba(58,51,80,.12);white-space:nowrap}
+.gh[aria-pressed=true]{background:var(--l)}
+.msg{text-align:center;font-weight:700;color:var(--d);min-height:1.6em}
+@media(max-width:520px){.show{font-size:58px;min-width:80px}.stage{min-height:100px}.ln .e{font-size:1.22rem}.tabs{gap:5px}.tabs button{font-size:.78rem;border-radius:16px}.gh{padding:0 12px;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.show.hop{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a class="back" href="../index.html#ภาษาอังกฤษ">← กลับ</a><h1>เพลงภาษาอังกฤษ</h1><button id="mute" type="button" aria-label="ปิดหรือเปิดเสียง">🔊</button></div></div>
+<main class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="stage"><div class="show" id="show" aria-hidden="true"></div><div class="name"><b id="nm"></b><i id="sb"></i></div></div>
+  <div id="lines"></div>
+  <p class="msg" id="msg" role="status"></p>
+</main>
+<div class="bar"><div class="in"><button class="pl" id="play" type="button">▶ เล่นเพลง</button><button class="gh" id="slow" type="button" aria-pressed="false">🐢 ช้าลง</button><button class="gh" id="th" type="button" aria-pressed="true">คำแปล</button></div></div>
+<script src="songs-data.js"></script>
+<script>
+/* เนื้อเพลงและเวลาแต่ละคำอยู่ใน songs-data.js  L = [ท่อน, คำแปล, ภาพ, [[คำ, เริ่ม, จบ], …]] */
+const $=s=>document.querySelector(s);
+const ERASER='<svg viewBox="0 0 100 100"><g transform="rotate(-22 50 50)"><rect x="14" y="34" width="72" height="32" rx="8" fill="#F48FB1"/><path d="M52 34h26a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H52z" fill="#5C9DE0"/><rect x="14" y="60" width="72" height="6" rx="3" fill="#000" opacity=".08"/></g></svg>';
+const au=new Audio(); au.preload='auto'; au.preservesPitch=au.webkitPreservesPitch=true;
+const muted=()=>{ try{ return localStorage.getItem('kids-brain-mute')==='1'; }catch(e){ return false; } };
+const setMute=()=>{ au.muted=muted(); $('#mute').textContent=muted()?'🔇':'🔊'; };
+$('#mute').onclick=()=>{ if(window.KP&&KP.setMuted) KP.setMuted(!muted()); else try{ localStorage.setItem('kids-brain-mute',muted()?'0':'1'); }catch(e){} setMute(); };
+let cur=0, slow=false, li=-1, raf=0, heard=0, last=0;
+const S=()=>SONGS[cur], SUB=()=>'Unit '+(cur+1)+' · '+S().sub;
+function draw(){
+  const s=S(), r=document.documentElement.style; r.setProperty('--c',s.c); r.setProperty('--d',s.d); r.setProperty('--l',s.l);
+  $('#tabs').innerHTML=SONGS.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"><span aria-hidden="true">'+x.e+'</span>Unit '+(i+1)+'</button>').join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  $('#nm').textContent=s.name; $('#sb').textContent=SUB(); $('#show').textContent=s.e; $('#msg').textContent='';
+  let h='', v=0;
+  s.L.forEach((l,i)=>{ if(l[0]!==v){ h+=(v?'</div>':'')+'<div class="verse">'; v=l[0]; }
+    h+='<button class="ln" type="button" data-i="'+i+'"><span class="e" lang="en">'+l[3].map(w=>'<span class="w">'+w[0]+'</span>').join(' ')+'</span><span class="t">'+l[1]+'</span></button>'; });
+  $('#lines').innerHTML=h+'</div>';
+  $('#lines').querySelectorAll('.ln').forEach(b=>b.onclick=()=>{ if(!ready) return; const l=s.L[+b.dataset.i]; au.currentTime=Math.max(0,l[3][0][1]-.12); if(au.paused) start(); else paint(); });
+  li=-2;
+}
+/* โหลดทั้งไฟล์ก่อน ข้ามบรรทัดได้ทุกเครื่อง และเล่นซ้ำตอนไม่มีเน็ตได้ */
+const got={}; let ready=false;
+function load(i){ ready=false; au.removeAttribute('src'); const src=SONGS[i].src;
+  const use=u=>{ if(cur!==i) return; au.src=u; ready=true; label(); };
+  if(got[i]) return use(got[i]);
+  fetch(src).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(b=>use(got[i]=URL.createObjectURL(b))).catch(()=>use(src)); }
+function open(i){ au.pause(); cur=i; load(i); heard=0; last=0; draw(); setMute(); label(); history.replaceState(null,'','#u'+(i+1)); window.scrollTo(0,0); }
+function label(){ $('#play').disabled=!ready; if(!ready){ $('#play').textContent='กำลังโหลดเพลง…'; return; } $('#play').textContent=au.paused?(au.currentTime>0&&!au.ended?'▶ ร้องต่อ':'▶ เล่นเพลง'):'⏸ หยุด'; }
+function start(){ au.playbackRate=slow?.8:1; const p=au.play(); if(p) p.catch(()=>{ $('#msg').textContent='เปิดเพลงไม่ได้ ลองแตะเล่นอีกครั้งนะ'; }); }
+const fin=(W,j)=>Math.max(W[j][2],Math.min(W[j][2]+.5,W[j+1]?W[j+1][1]:99));   /* คำค้างสว่างถึงคำถัดไป */
+function paint(){
+  const t=au.currentTime, L=S().L; let k=-1;
+  for(let i=0;i<L.length;i++) if(t>=L[i][3][0][1]-.12) k=i;
+  if(k>=0){ const e=L[k][3][L[k][3].length-1][2]; if(t>e+1.6) k=-1; }
+  const el=$('#lines').querySelectorAll('.ln');
+  if(k!==li){ el.forEach((b,i)=>b.classList.toggle('on',i===k)); li=k;
+    if(k<0&&t>1&&t<L[L.length-1][3][0][1]){ $('#show').textContent='👏'; $('#msg').textContent=''; $('#sb').textContent='ช่วงดนตรี ปรบมือตามจังหวะ'; } else $('#sb').textContent=SUB();
+    if(k>=0){ const sh=$('#show'); if(L[k][2]==='#eraser') sh.innerHTML=ERASER; else sh.textContent=L[k][2]; sh.classList.remove('hop'); void sh.offsetWidth; sh.classList.add('hop');
+      const r=el[k].getBoundingClientRect(); if(r.bottom>innerHeight-110||r.top<70) window.scrollBy({top:r.top-innerHeight*.38,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } }
+  el.forEach((b,i)=>b.querySelectorAll('.w').forEach((w,j)=>{ const x=L[i][3][j]; w.classList.toggle('now',i===k&&t>=x[1]&&t<fin(L[i][3],j)); w.classList.toggle('did',i===k&&t>=fin(L[i][3],j)); }));
+}
+function loop(){ paint(); const t=au.currentTime; if(t>last&&t-last<1) heard+=t-last; last=t; if(!au.paused) raf=requestAnimationFrame(loop); }
+au.onplay=()=>{ label(); $('#msg').textContent=''; last=au.currentTime; cancelAnimationFrame(raf); loop(); };
+au.onpause=label;
+au.onended=()=>{ label(); li=-1; $('#lines').querySelectorAll('.on').forEach(b=>b.classList.remove('on')); $('#show').textContent='👏'; $('#msg').textContent='จบเพลงแล้ว ร้องเก่งมาก!';
+  if(window.KP&&heard>au.duration*.7) KP.log({kind:'song',page:'english-songs',subject:'ภาษาอังกฤษ',title:'ร้องเพลง · '+S().name,stars:1}); heard=0; };
+$('#play').onclick=()=>{ if(au.paused) start(); else au.pause(); };
+$('#slow').onclick=()=>{ slow=!slow; au.playbackRate=slow?.8:1; $('#slow').setAttribute('aria-pressed',slow); };
+$('#th').onclick=()=>{ const h=document.body.classList.toggle('noth'); $('#th').setAttribute('aria-pressed',!h); };
+addEventListener('hashchange',()=>{ const i=+location.hash.slice(2)-1; if(SONGS[i]&&i!==cur) open(i); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) au.pause(); });
+const h0=+location.hash.slice(2)-1; open(SONGS[h0]?h0:0);
+window.__test={au,paint,open,S};
+</script>
+<script src="../common/progress.js"></script>
+</body>
+</html>
