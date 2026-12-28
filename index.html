@@ -154,6 +154,14 @@ footer .parent{display:inline-block;margin-top:6px;color:var(--muted);text-decor
 .unit.chap .uv{font-size:1.7rem;color:var(--cd);transition:transform .15s}
 .unit.chap .uh[aria-expanded=true] .uv{transform:rotate(90deg)}
 .unit.chap .srow:last-child{margin-bottom:6px}
+.unit.toc h3{color:var(--ink);margin:2px 4px 6px}
+.tocr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:7px 8px;border:none;border-top:2px dotted #E4DBCB;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.unit.toc .tocr .ui{font:700 1.3rem 'Mali',sans-serif;color:var(--cd)}
+.tocr .tt{flex:1;min-width:0}.tocr b{display:block;font-family:'Mali',sans-serif;font-size:1.08rem;line-height:1.35;color:var(--cd)}
+.tocr small{display:block;font-size:.86rem;color:var(--muted);font-weight:600;line-height:1.4}
+.tocr .te{font-weight:700;font-size:.98rem;text-align:right}
+.tocr .uv{font-size:1.6rem;color:var(--cd)}
+@media(max-width:600px){.tocr{flex-wrap:nowrap}.tocr .te{display:none}}
 @media(max-width:480px){.bktabs{gap:6px}.bktabs button{font-size:.88rem;border-radius:16px}}
 .unit .uh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .unit .ui{width:46px;height:46px;border-radius:16px;background:var(--cl);display:grid;place-items:center;font-size:1.6rem;flex:none}
@@ -765,14 +773,14 @@ const SUBGROUPS = {
   'บทที่ 13 การลบ ตัวตั้งไม่เกิน 100': { book:'เล่ม 2', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'➖' },
   'บทที่ 14 โจทย์ปัญหาการบวกและการลบ': { book:'เล่ม 2', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'🧩' },
   'ข้อสอบเตรียมสอบ คณิต': { exam:true, c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🧮', note:'5 ชุด เรียงจากง่ายไปยาก ทุกชุดครบทุกเรื่อง ทำชุด 1 ก่อน' },
-  'Unit 1 At School ที่โรงเรียน': { book:'ตามหนังสือ', unit:'Unit 1', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🏫' },
-  "Unit 2 Let's Play ของเล่น": { book:'ตามหนังสือ', unit:'Unit 2', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🧸' },
-  'Unit 3 Pet Show สัตว์เลี้ยง': { book:'ตามหนังสือ', unit:'Unit 3', c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🐶' },
-  'Unit 4 Lunchtime มื้อกลางวัน': { book:'ตามหนังสือ', unit:'Unit 4', c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'🍱' },
-  'Unit 5 Free Time เวลาว่าง': { book:'ตามหนังสือ', unit:'Unit 5', c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'⚽' },
-  'พูดเป็นประโยค เรื่องของกิน': { book:'พูดและร้องเพลง', unit:'กับกิลด์และแกทเตอร์', c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'💬' },
-  'ร้องเพลงภาษาอังกฤษ': { book:'พูดและร้องเพลง', unit:'เลือกเพลงที่ชอบ', c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🎵' },
-  'ทบทวนรวมทุก Unit': { exam:true, c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'📝', note:'ทำหลังเรียนจบหลาย Unit หรือก่อนวันสอบ' },
+  'Unit 1 At School ที่โรงเรียน': { book:'ตามหนังสือ', unit:'Unit 1', toc:["ของในโรงเรียน สี ประสาทสัมผัส","What's this? It's a ruler."], c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'🏫' },
+  "Unit 2 Let's Play ของเล่น": { book:'ตามหนังสือ', unit:'Unit 2', toc:["ของเล่น รูปทรง คำบอกลักษณะ","It's a big white ball."], c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🧸' },
+  'Unit 3 Pet Show สัตว์เลี้ยง': { book:'ตามหนังสือ', unit:'Unit 3', toc:["สัตว์ ธรรมชาติ ใน บน ใต้","The frog's in my bag."], c:'#A5D6B0', d:'#25724A', l:'#E9F7EE', e:'🐶' },
+  'Unit 4 Lunchtime มื้อกลางวัน': { book:'ตามหนังสือ', unit:'Unit 4', toc:["อาหาร ตัวเลข 11 ถึง 20 พืช","I have a carrot."], c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'🍱' },
+  'Unit 5 Free Time เวลาว่าง': { book:'ตามหนังสือ', unit:'Unit 5', toc:["วันทั้ง 7 กีฬา กิจกรรมยามว่าง","I go swimming on Mondays."], c:'#C9B5EE', d:'#5B3E96', l:'#F4EEFF', e:'⚽' },
+  'พูดเป็นประโยค เรื่องของกิน': { book:'พูดและร้องเพลง', unit:'กับกิลด์และแกทเตอร์', toc:["ฟัง พูดตาม คุยกัน เกม เช็กความสามารถ","Do you like apples?"], c:'#F3A5B8', d:'#A23A5A', l:'#FFF0F4', e:'💬' },
+  'ร้องเพลงภาษาอังกฤษ': { book:'พูดและร้องเพลง', unit:'เลือกเพลงที่ชอบ', toc:["สะกดคำ ถามตอบ วัน เดือน สี ตัวเลข","C-A-K-E, cake!"], c:'#8FC9F2', d:'#2A6698', l:'#EAF4FF', e:'🎵' },
+  'ทบทวนรวมทุก Unit': { toc:["คำศัพท์ 5 Unit และใบทบทวน 6 ชุด",""], exam:true, c:'#F3C46B', d:'#8A5A15', l:'#FFF5DC', e:'📝', note:'ทำหลังเรียนจบหลาย Unit หรือก่อนวันสอบ' },
   'เกมฝึกสมอง': { c:'#8EE0D2', d:'#1F7A70', l:'#DDF6F2', e:'🧠', note:'เริ่มต้นตรงนี้ เล่นง่าย สนุก' },
   'เกมท้าทาย':  { c:'#FFB38A', d:'#B4551C', l:'#FFF2EA', e:'🔥', note:'ยากขึ้นอีกขั้น ต้องคิดหลายชั้น' },
   'เกมคณิตสร้างบล็อก': { c:'#C9A8FF', d:'#5E3FB8', l:'#F4EFFF', e:'🧱', note:'ตอบโจทย์เลขเพื่อสร้างของตามแบบ' },
@@ -909,7 +917,9 @@ function bookPage(g, items, want){
   const names = [...new Set(items.map(x => x.sub).filter(Boolean))], info = n => SUBGROUPS[n] || {};
   const books = [...new Set(names.map(n => info(n).book).filter(Boolean))].sort();
   const exams = names.filter(n => info(n).exam), extra = items.filter(x => !x.sub);
+  const TOC = 'สารบัญ', hasToc = names.some(n => info(n).toc);   /* ใส่ toc:[เรื่องที่เรียน, ประโยคตัวอย่าง] ใน SUBGROUPS แล้วแท็บสารบัญขึ้นเอง */
   const tabs = books.map((b,i) => [b, ['📗','📘','📙'][i%3]]);
+  if(hasToc) tabs.unshift([TOC,'📖']);
   if(exams.length) tabs.push(['ข้อสอบรวม','📝']);
   if(extra.length) tabs.push(['เสริม','🎵']);
   const st = shelf[g] = shelf[g] || {};
@@ -923,15 +933,26 @@ function bookPage(g, items, want){
       '<button type="button" class="uh" aria-expanded="'+on+'"><span class="ui">'+(chapNo(n)||info(n).e)+'</span><span class="un"><b>'+esc(n.replace(/^(บทที่|Unit) \d+ /,''))+'</b><small>'+(info(n).unit||'บทที่ '+chapNo(n))+' · '+list.length+' อย่าง</small></span><span class="uv" aria-hidden="true">›</span></button>'+
       (on ? list.map((x,i) => '<a class="srow" href="'+esc(x.url)+'"><span class="num">'+(i+1)+'</span><span class="sic">'+esc(x.icon||'')+'</span><span class="st"><small>'+esc(x.stn||STEPS[x.step||2])+'</small>'+esc(x.t)+'</span><span class="sgo">เริ่ม ▶</span></a>').join('') : '')+'</section>';
   };
+  const tocHTML = () => [...books, ...(exams.length?['ข้อสอบรวม']:[])].map(b => {
+    const list = b==='ข้อสอบรวม' ? exams : names.filter(n => info(n).book===b).sort((x,y) => chapNo(x)-chapNo(y));
+    return '<section class="unit toc"><h3>'+esc(b)+'</h3>'+list.map(n => { const sg = info(n), t = sg.toc||[];
+      return '<button type="button" class="tocr" data-to="'+esc(n)+'" style="'+vars(sg)+'"><span class="ui">'+(chapNo(n)||sg.e)+'</span>'+
+        '<span class="tt"><b>'+esc(n.replace(/^(บทที่|Unit) \d+ /,''))+'</b>'+(t[0]?'<small>'+esc(t[0])+'</small>':'')+'</span>'+
+        (t[1]?'<span class="te" lang="en">'+esc(t[1])+'</span>':'')+'<span class="uv" aria-hidden="true">›</span></button>'; }).join('')+'</section>';
+  }).join('');
   function draw(){
     save();
     const chs = names.filter(n => info(n).book===st.tab).sort((a,b) => chapNo(a)-chapNo(b));
     if(chs.length && st.ch!==null && !chs.includes(st.ch)) st.ch = chs[0];
     box.innerHTML = '<div class="bktabs">'+tabs.map(([t,e]) => '<button type="button" class="'+(t===st.tab?'on':'')+'" aria-pressed="'+(t===st.tab)+'"><i>'+e+'</i>'+t+'</button>').join('')+'</div>'+
-      (chs.length ? chs.map(n => chapter(n, n===st.ch)).join('')
+      (st.tab===TOC ? tocHTML() : chs.length ? chs.map(n => chapter(n, n===st.ch)).join('')
        : st.tab==='เสริม' ? '<div class="grid">'+extra.map(x => card(x)).join('')+'</div>'
        : exams.map(n => unitBox(g, n, items.filter(x => x.sub===n))).join(''));
     box.querySelectorAll('.bktabs button').forEach((b,i) => b.onclick = () => { st.tab = tabs[i][0]; st.ch = undefined; draw(); });
+    box.querySelectorAll('.tocr').forEach(b => b.onclick = () => {
+      const n = b.dataset.to; st.tab = info(n).book || 'ข้อสอบรวม'; st.ch = info(n).book ? n : undefined; draw();
+      const now = [...box.querySelectorAll('[data-unit]')].find(x => x.dataset.unit===n); now.scrollIntoView({block:'nearest'}); (now.querySelector('button,a')||now).focus({preventScroll:true});
+    });
     box.querySelectorAll('.chap').forEach(c => c.querySelector('.uh').onclick = () => {
       const n = c.dataset.unit; st.ch = st.ch===n ? null : n; draw();
       const now = [...box.querySelectorAll('.chap')].find(x => x.dataset.unit===n); now.querySelector('.uh').focus({preventScroll:true}); now.scrollIntoView({block:'nearest'});
