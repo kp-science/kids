@@ -4,7 +4,7 @@
    วิธีทำงาน: เปิดเว็บครั้งแรกตอนมีเน็ต → เก็บทุกไฟล์ไว้ในเครื่อง → ครั้งต่อไปเปิดจากในเครื่อง
    พออัปเดตเว็บ เลขรุ่นจะเปลี่ยน ตัวนี้จะโหลดชุดใหม่มาเก็บแล้วลบชุดเก่าทิ้ง
    ============================================================ */
-const VERSION = '2026-12-28-3fe976e2';
+const VERSION = '2026-12-30-64688ae3';
 const CACHE = 'kids-' + VERSION;
 const ASSETS = [
   "./",
@@ -181,6 +181,7 @@ const ASSETS = [
   "img/clips/30.webp",
   "img/clips/31.webp",
   "img/clips/32.webp",
+  "img/clips/gg-candy.webp",
   "img/clips/gg-duo.webp",
   "img/clips/gg-lion.webp",
   "img/clips/gg-mars.webp",
